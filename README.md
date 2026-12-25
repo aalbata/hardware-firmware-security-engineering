@@ -4,6 +4,8 @@
 
 [Read the textbook](https://aalbata.github.io/hardware-firmware-security-engineering/textbook/book.html) · [Start Lab 01](https://aalbata.github.io/hardware-firmware-security-engineering/Start%20Here.html#lab-01) · [Visual experiments](https://aalbata.github.io/hardware-firmware-security-engineering/experiments.html) · [Student workbook](https://aalbata.github.io/hardware-firmware-security-engineering/textbook/workbook.html) · [Instructor resources](https://aalbata.github.io/hardware-firmware-security-engineering/instructor/index.html)
 
+[Download the complete offline course (ZIP)](https://github.com/aalbata/hardware-firmware-security-engineering/releases/latest/download/hardware-firmware-security-engineering.zip) · [Verify the download (SHA-256)](https://github.com/aalbata/hardware-firmware-security-engineering/releases/latest/download/hardware-firmware-security-engineering.zip.sha256)
+
 *From Digital Logic to Advanced Embedded Security Through Virtual Laboratories*
 
 **Dr. Ali Al Bataineh**
@@ -44,7 +46,7 @@ For handwriting, [download the 32-page workbook](textbook/design-workbook.pdf). 
 
 ## First five minutes
 
-1. Download the ZIP and extract the entire folder. In Windows File Explorer choose **Extract All**. Open the extracted folder that contains README.md.
+1. [Download the ZIP](https://github.com/aalbata/hardware-firmware-security-engineering/releases/latest/download/hardware-firmware-security-engineering.zip) and extract the entire folder. In Windows File Explorer choose **Extract All**. Open the extracted folder that contains README.md.
 2. Double-click **Start Here.html**. Keep the webapp folder beside it. The page replays all 480 recorded settings, including the 60 default views, plus the two alternative recovery scenarios. No server, package installation or account is needed.
 3. Choose **Field guide** to see the steps. Return to **Experiment**, inspect **Raw observations** and select **Compare x = 7** in Lab 01. At case 3 the unauthorized approval should disappear. Case 7 must still work.
 4. Use **Save notes** and **CSV** to keep evidence. The exports identify the lab and setting. The browser can remember progress when local storage is available.

@@ -185,5 +185,4 @@ $("export").onclick=()=>{
   a.download=current.id+"-observations.txt";
   a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
 };
-try{document.documentElement.classList.toggle("dark",JSON.parse(localStorage.getItem("logger-dark"))??matchMedia("(prefers-color-scheme:dark)").matches);}catch{}
 start();

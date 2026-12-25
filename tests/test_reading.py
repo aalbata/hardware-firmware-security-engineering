@@ -48,6 +48,22 @@ def test_book_navigation():
     assert len({int(n) for n,label in entries})==50
 
 
+def test_reader_pages():
+    import re
+    from lab import ASSETS
+    from opening import folio
+
+    html=(ROOT/"textbook/book.html").read_text(encoding="utf-8")
+    pages=re.findall(r'<section data-folio="([^"]+)" id="s(\d+)">',html)
+    assert pages==[(folio(n),str(n)) for n in range(1,391)]
+    for name in ("display","reader"):
+        script=ROOT/ASSETS[f"/webapp/{name}.js"]
+        assert script.read_text(encoding="utf-8").strip() in html
+    assert (ROOT/"webapp/reader.css").read_text(encoding="utf-8").strip() in html
+    assert html.count('<figure>')==69
+    assert html.count('id="reading"')==1
+
+
 def test_diagram_examples():
     from decisions import PATHS,render
     for i,ch in enumerate(PATHS,1):

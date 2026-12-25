@@ -47,4 +47,6 @@ nav{border-top:1px solid var(--fine);justify-content:space-between}
   header .wrap{gap:.6rem 1.2rem}
   .pdf{margin-left:0}
 }
+#theme{margin:0;font-size:inherit;min-height:40px;padding:.35em .75em;background:transparent;color:var(--accent)}
+#theme[aria-pressed=true]{box-shadow:inset 0 -3px var(--accent)}
 @media print{header,#controls,.note,nav,.skip{display:none}main{display:block}aside{position:static}textarea{border:1px solid black}}

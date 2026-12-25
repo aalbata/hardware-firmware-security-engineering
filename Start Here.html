@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Virtual Hardware Security Lab</title><link rel="icon" href="data:,"><link rel="stylesheet" href="webapp/style.css"><script defer src="webapp/records.js"></script><script defer src="webapp/app.js"></script></head>
+<title>Virtual Hardware Security Lab</title><link rel="icon" href="data:,"><link rel="stylesheet" href="webapp/style.css"><script defer src="webapp/display.js"></script><script defer src="webapp/records.js"></script><script defer src="webapp/app.js"></script></head>
 <body>
 <a href="#main" class="skip">Skip to the experiment</a>
 <header><a class="brand" href="index.html"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="8" fill="#095853"/><path d="M5 23h6V12h7v11h7V12h6" stroke="white" stroke-width="2.3" fill="none"/></svg>Virtual Hardware Security Lab</a>
-<nav><a href="index.html#course">Course directory</a><a href="textbook/book.html" target="_blank" rel="noopener">Read the book ↗</a><a href="textbook/book.pdf" target="_blank" rel="noopener">PDF</a><a href="textbook/workbook.html" target="_blank" rel="noopener">Workbook ↗</a><a href="experiments.html" target="_blank" rel="noopener">Visual experiments ↗</a><span class="live">Offline replay</span></nav></header>
+<nav><a href="index.html#course">Course directory</a><a href="textbook/book.html" target="_blank" rel="noopener">Read the book ↗</a><a href="textbook/book.pdf" target="_blank" rel="noopener">PDF</a><a href="textbook/workbook.html" target="_blank" rel="noopener">Workbook ↗</a><a href="experiments.html" target="_blank" rel="noopener">Visual experiments ↗</a><button id="theme" type="button" aria-pressed="false" hidden>Dark mode</button><span class="live">Offline replay</span></nav></header>
 <div class="layout">
 <aside aria-label="Choose an investigation"><label for="module">Chapter</label><select id="module"></select><div class="between"><h2>Investigations</h2><span id="count"></span></div>
 <div id="lablist"></div><details><summary>Find a lab</summary><input id="filter" type="search" placeholder="Search by name or number" aria-label="Search by name or number"><div id="matches"></div></details>

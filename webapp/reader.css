@@ -1,0 +1,96 @@
+[hidden]{display:none!important}
+@media screen {
+  :root{color-scheme:light;--paper:#fbfbf7;--panel:#fff;--ink:#1c3532;--accent:#075e54;--wash:#eaf3ef;--line:#c8d9d2;--ring:#ab5309}
+  :root.dark{color-scheme:dark;--paper:#142221;--panel:#192d2a;--ink:#edf3ee;--accent:#8ce6d6;--wash:#243e39;--line:#476961;--ring:#ffb973}
+  html,html body{color:var(--ink);background:var(--paper);padding:0;margin:0;max-width:none}
+  h1,h2,h3{color:var(--ink)}
+  a{color:var(--accent);text-underline-offset:.18em}
+  pre{background:var(--wash)}
+  #reading,#reading :is(section,a,summary,button){scroll-margin-top:calc(var(--bar,6rem) + .5rem)}
+  #reading section{border-color:var(--line);padding-block:2rem 3rem}
+  #reading:focus,#reading section:focus{outline:none}
+  #reading section:focus-visible :is(h1,h2){text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:.22em}
+  #phrase::placeholder{color:var(--ink);opacity:.75}
+  #reading,#sample{font:calc(1.15rem * var(--text-scale,1))/1.65 Georgia,serif;overflow-wrap:anywhere}
+  #reading{max-width:43rem;margin:auto;padding-inline:clamp(1rem,4vw,2rem)}
+  .plain #reading,.plain #sample{font-family:Arial,sans-serif}
+  .spaced #reading,.spaced #sample{line-height:1.95}
+  #reading h2{font-size:1.7em}
+  #reading h1{font-size:2em}
+  #reading h3{font-size:1.23em}
+  #reading #s1{padding-top:clamp(1rem,6vh,4rem)}
+  #reading #s1 h1{font-size:clamp(1.65em,5vw,2.85em);text-wrap:balance}
+  #reading #s1 p:first-of-type{font-size:1.25em;text-wrap:balance}
+  #reading table{font:inherit;font-size:.9em}
+  #reading pre,#reading figcaption{font-size:.9em}
+  #reading code{font-size:.88em}
+  #reading pre code{font-size:inherit}
+  #reading small{font-size:.73em;color:var(--accent)}
+  #reading .entry>*{min-width:0}
+  #reading figure{overflow:visible}
+  #reading figure img{width:100%;min-width:0;background:white}
+  #reading .worked{border-color:var(--line)}
+  .reader,dialog,#reading-status,.skip-reading,button,input{font:1rem/1.4 system-ui,sans-serif;color:var(--ink)}
+  .skip-reading{position:fixed;top:-10rem;left:1rem;z-index:5;background:var(--panel);padding:.7rem}
+  .skip-reading:focus{top:1rem}
+  button,input{border:1px solid var(--line);border-radius:.5rem;background:var(--panel);padding:.45rem .75rem;min-height:2.65rem}
+  button{font-size:.93rem;font-weight:600;cursor:pointer;color:var(--accent)}
+  button[aria-pressed=true],.search-box button,#browse{background:var(--accent);color:var(--paper);border-color:var(--accent)}
+  button:disabled{cursor:default;opacity:.55}
+  button:hover:not(:disabled){border-color:var(--accent);text-decoration:underline}
+  html :is(a,button,input,summary,[tabindex="0"]):focus-visible{outline:3px solid var(--ring);outline-offset:2px}
+  .reader,.destinations,.reading-controls,.book-shortcuts,.dialog-title,.search-box,.size-control,.choices{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+  .reader{padding:.45rem .65rem .6rem;justify-content:space-evenly;background:var(--panel);border-color:var(--line);font-size:.93rem;font-weight:600}
+  .destinations,.book-shortcuts,.reading-controls{justify-content:center}
+  .destinations a,.book-shortcuts a{display:inline-flex;align-items:center;padding:.15rem .3rem;min-height:2.25rem}
+  #bookmark{min-width:6.65rem}
+  #folio{min-width:3.55em;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:center}
+  .meter{position:absolute;bottom:0;left:0;width:100%;height:3px;background:var(--wash)}
+  .meter span{height:100%;display:block;background:var(--accent)}
+  #reading-status:not(:empty){position:fixed;bottom:1rem;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:.7rem 1rem;border-radius:.5rem;width:max-content;max-width:80vw;z-index:2}
+  .enlarge{display:block;margin:.6rem auto}
+  dialog{box-sizing:border-box;width:min(42rem,calc(100vw - 1.25rem));max-width:none;max-height:90vh;max-height:90dvh;padding:clamp(.8rem,3vw,1.5rem);border-radius:1rem;border:1px solid var(--line);background:var(--panel);overscroll-behavior:contain;overflow-wrap:anywhere}
+  dialog::backdrop{background:rgb(2 17 16 / .62)}
+  .dialog-title{justify-content:space-between;margin-bottom:1rem}
+  .dialog-title h2{font-size:1.4rem;font-weight:650;margin:0}
+  .search-box{flex-wrap:nowrap;margin:.5rem 0}
+  #phrase{flex:1;min-width:0}
+  #saved-page{display:block;background:var(--wash);padding:.6rem;border-radius:.5rem;font-weight:600}
+  .book-shortcuts{gap:.15rem .45rem;justify-content:start;font-size:.93rem}
+  #match-count{font-weight:600;margin:.5rem 0}
+  #matches{max-height:43vh;max-height:43dvh;overflow:auto;padding:.3rem}
+  #matches a{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:2.8rem;border-top:1px solid var(--line);padding:.4rem;text-decoration:none}
+  #matches a:hover,#matches a:focus-visible{background:var(--wash);text-decoration:underline}
+  #matches a span:last-child{white-space:nowrap;font-size:.92rem;font-variant-numeric:tabular-nums}
+  .size-control{justify-content:center;background:var(--wash);padding:.6rem;border-radius:.6rem;margin:1rem auto}
+  .size-control button{font-size:1.1rem}
+  #size{min-width:5rem;text-align:center;font-weight:600}
+  #sample{padding:1rem;border-left:.2rem solid var(--accent);background:var(--wash)}
+  .fine-print{font-size:.94rem}
+  #diagram{width:min(90rem,96vw)}
+  .zoom{overflow:auto;max-height:65vh;background:white}
+  .zoom img{display:block;width:100%;min-width:1150px;max-width:none}
+  @media(max-width:64rem){
+    .reader{gap:0;padding:.1rem .25rem .45rem;justify-content:center}
+    .destinations{width:100%}
+  }
+  @media(max-width:43rem){
+    .reader:has(.reading-controls:not([hidden])) .destinations a:nth-child(n+5){display:none}
+    .reader,.reader button{font-size:.87rem}
+    .reading-controls,.destinations{gap:.3rem}
+    .reader button{padding:.4rem .55rem}
+    #bookmark{min-width:5.85rem}
+    #reading h2{font-size:1.45em}
+    #reading #s1 h1{font-size:1.7em}
+    .book-shortcuts{gap:0 .35rem}
+    .dialog-title{margin-bottom:.6rem}
+  }
+  @media(max-width:23rem){
+    .reader,.reader button{font-size:.8rem}
+    .reader button{padding:.3rem .35rem}
+    #bookmark{min-width:5rem}
+  }
+}
+@media print {
+  dialog,.skip-reading,.enlarge,#reading-status{display:none!important}
+}

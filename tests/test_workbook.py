@@ -42,7 +42,7 @@ def test_workbook_sheet(key):
     sheet = workbook.split(f'<section id="item-{key}"', 1)[1].split("</section>", 1)[0]
     assert f'href="textbook/workbook.html#item-{key}"' in home
     number = int(re.search(r'href="book.html#s(\d+)"', sheet)[1])
-    page = book.split(f'<section id="s{number}">', 1)[1].split("</section>", 1)[0]
+    page = book.split(f'<section data-folio="{folio(number)}" id="s{number}">', 1)[1].split("</section>", 1)[0]
     assert f'href="workbook.html#item-{key}"' in page
     assert f"Textbook page {folio(number)}" in sheet
     assert f"Workbook page {position+3}" in sheet

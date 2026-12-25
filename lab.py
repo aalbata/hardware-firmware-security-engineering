@@ -45,7 +45,8 @@ ASSETS = {"/":"webapp/index.html","/style.css":"webapp/style.css","/app.js":"web
           "/webapp/workbook.css":"webapp/workbook.css","/webapp/workbook.js":"webapp/workbook.js",
           "/experiments.html":"experiments.html","/museum-worksheets.pdf":"textbook/museum-worksheets.pdf",
           "/webapp/experiments.css":"webapp/experiments.css","/webapp/experiments.js":"webapp/experiments.js",
-          "/webapp/campus.css":"webapp/campus.css",
+          "/webapp/campus.css":"webapp/campus.css","/webapp/display.js":"webapp/display.js",
+          "/webapp/reader.js":"webapp/reader.js",
           "/book":"textbook/book.html","/image.bin":"firmware/logger2.bin","/book.pdf":"textbook/book.pdf"}
 TYPES = {".html":"text/html; charset=utf-8",".css":"text/css",".js":"text/javascript; charset=utf-8",
          ".pdf":"application/pdf",".bin":"application/octet-stream"}
@@ -65,6 +66,12 @@ class Handler(BaseHTTPRequestHandler):
                     payload=(payload.replace(b"Start%20Here.html#",b"/#").replace(b'Start%20Here.html"',b'/"')
                              .replace(b"textbook/book.html",b"/book").replace(b'href="index.html"',b'href="/"')
                              .replace(b"Course home",b"Live laboratory"))
+                if u.path=="/book":
+                    # The standalone book embeds the reader. The server permits only local script URLs.
+                    start,tag,rest=payload.partition(b"</main><script>")
+                    if tag:
+                        payload=(start+b'</main><script src="/webapp/display.js"></script>'
+                                 b'<script src="/webapp/reader.js"></script>'+rest.partition(b"</script>")[2])
                 if u.path in ("/book","/workbook.html"):
                     payload=(payload.replace(b"../Start%20Here.html#",b"/#")
                              .replace(b"../index.html",b"/").replace(b'href="book.html',b'href="/book').replace(b"Course home",b"Live laboratory"))

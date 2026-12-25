@@ -178,11 +178,11 @@ def write_browser(cases, prompts, results):
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Student workbook · {TITLE}</title><meta name="author" content="{escape(AUTHOR)}">
 <link rel="icon" href="data:,"><link rel="stylesheet" href="../webapp/workbook.css">
-<script defer src="../webapp/workbook.js"></script></head>
+<script defer src="../webapp/display.js"></script><script defer src="../webapp/workbook.js"></script></head>
 <body><a class="skip" href="#sheets">Skip to exercises</a>
 <header><div class="wrap"><a href="../index.html">← Course home</a>
 <a href="book.html" target="_blank" rel="noopener">Textbook ↗</a>
-<a class="pdf" download href="design-workbook.pdf">Download workbook PDF</a></div></header>
+<a class="pdf" download href="design-workbook.pdf">Download workbook PDF</a><button id="theme" type="button" aria-pressed="false" hidden>Dark mode</button></div></header>
 <main class="wrap"><aside><p class="meta">Companion to the textbook</p><h1>Student workbook</h1>
 <p class="byline">{escape(AUTHOR)}</p>
 <p>Choose a problem and make a prediction. Use the lab records to test it. Open the textbook to check your reasoning.</p>

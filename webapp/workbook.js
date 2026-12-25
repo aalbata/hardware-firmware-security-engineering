@@ -22,10 +22,6 @@ if (location.protocol === "file:") {
   pdf.removeAttribute("download");
   pdf.textContent = "Open workbook PDF";
 }
-try {
-  const theme = JSON.parse(localStorage.getItem("logger-dark"));
-  if (typeof theme === "boolean") document.documentElement.dataset.theme = theme ? "dark" : "light";
-} catch {}
 
 function showSheet(focus) {
   const selected = sheets.find(sheet => sheet.id === location.hash.slice(1));

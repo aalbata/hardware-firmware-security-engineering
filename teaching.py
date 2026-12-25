@@ -33,10 +33,10 @@ def experiment_page(P):
     write("experiments.html",f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Visual experiments</title>
 <meta name="author" content="{AUTHOR}"><link rel="icon" href="data:,"><link rel="stylesheet" href="webapp/campus.css"><link rel="stylesheet" href="webapp/experiments.css">
-<script defer src="webapp/experiments.js"></script></head>
+<script defer src="webapp/display.js"></script><script defer src="webapp/experiments.js"></script></head>
 <body><a class="skip" href="#experiment">Skip to experiment</a>
 <header><div class="bar wrap"><a href="index.html" class="brand">Course home</a>
-<nav aria-label="Study"><a id="read" href="textbook/book.html" target="_blank" rel="noopener">Textbook</a><a id="lab" data-base="Start%20Here.html#lab-" href="Start%20Here.html" target="_blank" rel="noopener">Laboratory</a></nav></div></header>
+<nav aria-label="Study"><a id="read" href="textbook/book.html" target="_blank" rel="noopener">Textbook</a><a id="lab" data-base="Start%20Here.html#lab-" href="Start%20Here.html" target="_blank" rel="noopener">Laboratory</a><button id="theme" type="button" aria-pressed="false" hidden>Dark mode</button></nav></div></header>
 <main class="wrap" id="experiment"><div class="topic"><label for="topic">Visual experiments</label><select id="topic"></select></div>
 <noscript>To vary the controls, enable JavaScript. The textbook includes printable versions of the field cases.</noscript>
 <h1 id="heading"></h1><p id="intro"></p>
@@ -205,7 +205,7 @@ def publish(P):
         lab,name,assign,w,scene=row[:5]
         line,plan,deck=lesson(row)
         menu+=f'<option value="{w}">Week {w}. {h(name)}</option>'
-        cards+=f"""<article id="week-{w}"><div><small>Week {w}</small><h3>{h(name)}</h3>
+        cards+=f"""<article id="week-{w}" tabindex="-1"><div><small>Week {w}</small><h3>{h(name)}</h3>
 <p>{h(row[6])}</p><a href="slides.html#week-{w}-1">Present five slides</a> &nbsp; <a href="../experiments.html#{scene}">Visual experiment</a></div>
 <div><a href="../Start%20Here.html#lab-{lab}">{h(line)}</a><details><summary>Lesson plan and marking notes</summary>{"".join("<p><strong>"+h(a)+"</strong><br>"+h(b)+"</p>" for a,b in plan)}</details></div></article>"""
         for k,slide in enumerate(deck,1):
@@ -226,12 +226,14 @@ def publish(P):
     for key,fields in tools:write("instructor/"+key+".csv",fields)
     write("instructor/index.html",f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Teaching guide</title><meta name="author" content="{AUTHOR}">
-<link rel="icon" href="data:,"><link rel="stylesheet" href="../webapp/campus.css"></head>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="../webapp/campus.css"><script defer src="../webapp/display.js"></script><script defer src="../webapp/teaching.js"></script></head>
 <body><a class="skip" href="#schedule">Skip to lesson plans</a><header><div class="bar wrap"><a href="../index.html" class="brand">Course home</a>
-<nav aria-label="Teaching resources"><a href="#schedule">16 weeks</a><a href="#short">6 weeks</a><a href="#review">Evaluation</a><a href="../textbook/book.html">Textbook</a></nav></div></header>
+<nav aria-label="Teaching resources"><a href="#schedule">16 weeks</a><a href="#short">6 weeks</a><a href="#review">Evaluation</a><a href="../textbook/book.html">Textbook</a><button id="theme" type="button" aria-pressed="false" hidden>Dark mode</button></nav></div></header>
 <main class="wrap"><section class="section"><small>Instructor resources</small><h1>Teaching guide</h1><p>{AUTHOR}</p>
 <p>Begin each class with a decision. Ask students to predict a result before opening the lab. Each week includes five classroom slides with speaker notes, a one-hour lesson plan, a sample response and an exit question. The times are planning estimates.</p>
-<div class="actions"><a class="primary" href="slides.html">Present slides</a><a download href="teaching-guide.pdf">Teaching guide PDF</a>{TEACHING_KIT}
+<form class="week-picker" id="pick-week" hidden><label for="lesson">Jump to a week</label>
+<select id="lesson">{menu}</select><button class="primary">Open plan</button></form>
+<div class="actions"><a id="present" class="primary" href="slides.html">Present slides</a><a download href="teaching-guide.pdf">Teaching guide PDF</a>{TEACHING_KIT}
 <a href="../textbook/museum-worksheets.pdf" download>Student sheets</a><a href="museum-audio-guide.pdf" download>Museum teaching copy</a></div>
 <p>All answers and rubrics are public. Use a fresh case for any confidential assessment. The course ZIP also contains the numbered worked solutions in the instructor folder.</p></section>
 <section class="section split" id="short"><div><small>Short course</small><h2>Six selected weeks</h2><p>Teach these sessions in order. The guide explains which background to introduce between sessions. Select a title to open its lesson plan.</p></div><ol>{compact}</ol></section>

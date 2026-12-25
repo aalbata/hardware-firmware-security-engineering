@@ -632,6 +632,7 @@ def publish():
         body.append("</section>")
         page="".join(body)
         epub.append(page)
+        page=page.replace("<section ",f'<section data-folio="{opening.folio(number)}" ',1)
         if study.is_exercise(tag):
             key = tag.split()[1] if tag.startswith("Chapter") else "R"+tag.split()[1]
             sheet = f'<p><a href="workbook.html#item-{key}" target="_blank" rel="noopener">Try this worksheet in a new tab ↗</a></p>'
@@ -654,7 +655,41 @@ def publish():
     (BOOK/"book.md").write_bytes(("\n\n".join(md)+"\n").encode())
     def document(content):
         return '<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="author" content="'+AUTHOR+'"/><title>'+TITLE+'</title><style>'+CSS+'</style></head><body>'+content+'</body></html>'
-    (BOOK/"book.html").write_bytes(("<!DOCTYPE html>"+document('<nav class="reader"><a href="../index.html">Course home</a><a href="#s3">Contents</a><a href="#s'+str(pointers["Laboratory directory"])+'">Labs</a><a href="#s'+str(pointers["Subject index"])+'">Index</a><a href="book.pdf">PDF</a><a href="workbook.html">Workbook</a><a href="#s'+str(next(i for i,(t,_,_) in enumerate(P,1) if t=="Case studies"))+'">Cases</a></nav>'+"".join(html))).encode())
+    # Add navigation to the web reader only. The print and EPUB editions share the original pages.
+    case_page=next(i for i,(t,_,_) in enumerate(P,1) if t=="Case studies")
+    tools=f"""<a class="skip-reading" href="#reading">Skip to the text</a>
+<nav class="reader" aria-label="Book navigation">
+<div class="destinations"><a href="../index.html">Course home</a><a href="#s3">Contents</a>
+<a href="#s{pointers['Laboratory directory']}">Labs</a><a href="#s{pointers['Subject index']}">Index</a>
+<a href="book.pdf">PDF</a><a href="workbook.html">Workbook</a><a href="#s{case_page}">Cases</a></div>
+<div class="reading-controls" hidden><button id="browse" aria-haspopup="dialog">Find in book</button>
+<button id="display" aria-haspopup="dialog">Display</button>
+<button id="bookmark" aria-pressed="false">Bookmark</button>
+<span id="folio" aria-label="Printed page"></span></div>
+<div class="meter" aria-hidden="true" hidden><span></span></div></nav>
+<div id="reading-status" role="status"></div>
+<dialog id="library" aria-labelledby="library-title"><div class="dialog-title"><h2 id="library-title">Find in book</h2>
+<button type="button" data-close="">Close</button></div>
+<form id="book-search" role="search"><label for="phrase">Search text or enter a printed page number</label>
+<div class="search-box"><input type="search" id="phrase" autocomplete="off" placeholder="Try Lab 7, parity or 144" autofocus=""/><button>Go</button></div></form>
+<a id="saved-page" hidden="" href="#s1">My bookmark</a>
+<div class="book-shortcuts"><a href="#s3">Contents</a><a href="#s{pointers['Laboratory directory']}">Labs</a><a href="#s{pointers['Subject index']}">Index</a>
+<a href="#s{case_page}">Cases</a><a href="workbook.html">Workbook</a><a href="book.pdf">PDF</a></div>
+<p id="match-count" role="status"></p><div id="matches" tabindex="0" role="region" aria-label="Book results"></div></dialog>
+<dialog id="settings" aria-labelledby="settings-title"><div class="dialog-title"><h2 id="settings-title">Reading display</h2><button data-close="">Close</button></div>
+<div class="size-control"><button id="smaller" aria-label="Decrease text size">A−</button><output id="size"></output><button id="larger" aria-label="Increase text size">A+</button></div>
+<div class="choices"><button id="theme" hidden="" aria-pressed="false">Dark mode</button><button id="plain" aria-pressed="false">Sans serif</button><button id="spacing" aria-pressed="false">More line spacing</button></div>
+<p id="sample">A valid setting can still come from the wrong person.</p>
+<p class="fine-print">The display settings and a single bookmark are saved in this browser when local storage is available.</p>
+<button id="defaults">Reset text style</button></dialog>
+<dialog id="diagram" aria-labelledby="diagram-title"><div class="dialog-title"><h2 id="diagram-title">Figure</h2><button data-close="">Close</button></div>
+<div class="zoom" tabindex="0" role="region" aria-label="Enlarged figure. Scroll to inspect details."></div></dialog>"""
+    # Keep book.html portable when it is read outside the course folder.
+    style=lines("webapp/reader.css")
+    scripts=lines("webapp/display.js")+"\n"+lines("webapp/reader.js")
+    webpage=document(tools+'<main id="reading" tabindex="-1">'+"".join(html)+'</main><script>'+scripts+'</script>')
+    webpage=webpage.replace('</style>',style+'</style><link rel="icon" href="data:,"/>',1)
+    (BOOK/"book.html").write_bytes(("<!DOCTYPE html>"+webpage).encode())
     with zipfile.ZipFile(BOOK/"book.epub","w") as z:
         def put(path,data):
             if path.endswith((".xml",".opf",".xhtml")):
