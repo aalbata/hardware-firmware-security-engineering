@@ -1,0 +1,322 @@
+[
+  {
+    "lab": 32,
+    "x": 0,
+    "kind": "Behavioral simulation",
+    "metric": "Mixed record",
+    "columns": [
+      "offset",
+      "old",
+      "in place",
+      "two slots"
+    ],
+    "rows": [
+      [
+        0,
+        8,
+        8,
+        8
+      ],
+      [
+        1,
+        8,
+        8,
+        8
+      ],
+      [
+        2,
+        8,
+        8,
+        8
+      ],
+      [
+        3,
+        8,
+        8,
+        8
+      ]
+    ],
+    "summary": 0,
+    "details": {}
+  },
+  {
+    "lab": 32,
+    "x": 1,
+    "kind": "Behavioral simulation",
+    "metric": "Mixed record",
+    "columns": [
+      "offset",
+      "old",
+      "in place",
+      "two slots"
+    ],
+    "rows": [
+      [
+        0,
+        8,
+        4,
+        8
+      ],
+      [
+        1,
+        8,
+        8,
+        8
+      ],
+      [
+        2,
+        8,
+        8,
+        8
+      ],
+      [
+        3,
+        8,
+        8,
+        8
+      ]
+    ],
+    "summary": 1,
+    "details": {}
+  },
+  {
+    "lab": 32,
+    "x": 2,
+    "kind": "Behavioral simulation",
+    "metric": "Mixed record",
+    "columns": [
+      "offset",
+      "old",
+      "in place",
+      "two slots"
+    ],
+    "rows": [
+      [
+        0,
+        8,
+        4,
+        8
+      ],
+      [
+        1,
+        8,
+        4,
+        8
+      ],
+      [
+        2,
+        8,
+        8,
+        8
+      ],
+      [
+        3,
+        8,
+        8,
+        8
+      ]
+    ],
+    "summary": 1,
+    "details": {}
+  },
+  {
+    "lab": 32,
+    "x": 3,
+    "kind": "Behavioral simulation",
+    "metric": "Mixed record",
+    "columns": [
+      "offset",
+      "old",
+      "in place",
+      "two slots"
+    ],
+    "rows": [
+      [
+        0,
+        8,
+        4,
+        8
+      ],
+      [
+        1,
+        8,
+        4,
+        8
+      ],
+      [
+        2,
+        8,
+        4,
+        8
+      ],
+      [
+        3,
+        8,
+        8,
+        8
+      ]
+    ],
+    "summary": 1,
+    "details": {}
+  },
+  {
+    "lab": 32,
+    "x": 4,
+    "kind": "Behavioral simulation",
+    "metric": "Mixed record",
+    "columns": [
+      "offset",
+      "old",
+      "in place",
+      "two slots"
+    ],
+    "rows": [
+      [
+        0,
+        8,
+        4,
+        8
+      ],
+      [
+        1,
+        8,
+        4,
+        8
+      ],
+      [
+        2,
+        8,
+        4,
+        8
+      ],
+      [
+        3,
+        8,
+        4,
+        8
+      ]
+    ],
+    "summary": 0,
+    "details": {}
+  },
+  {
+    "lab": 32,
+    "x": 5,
+    "kind": "Behavioral simulation",
+    "metric": "Mixed record",
+    "columns": [
+      "offset",
+      "old",
+      "in place",
+      "two slots"
+    ],
+    "rows": [
+      [
+        0,
+        8,
+        4,
+        4
+      ],
+      [
+        1,
+        8,
+        4,
+        4
+      ],
+      [
+        2,
+        8,
+        4,
+        4
+      ],
+      [
+        3,
+        8,
+        4,
+        4
+      ]
+    ],
+    "summary": 0,
+    "details": {}
+  },
+  {
+    "lab": 32,
+    "x": 6,
+    "kind": "Behavioral simulation",
+    "metric": "Mixed record",
+    "columns": [
+      "offset",
+      "old",
+      "in place",
+      "two slots"
+    ],
+    "rows": [
+      [
+        0,
+        8,
+        4,
+        4
+      ],
+      [
+        1,
+        8,
+        4,
+        4
+      ],
+      [
+        2,
+        8,
+        4,
+        4
+      ],
+      [
+        3,
+        8,
+        4,
+        4
+      ]
+    ],
+    "summary": 0,
+    "details": {}
+  },
+  {
+    "lab": 32,
+    "x": 7,
+    "kind": "Behavioral simulation",
+    "metric": "Mixed record",
+    "columns": [
+      "offset",
+      "old",
+      "in place",
+      "two slots"
+    ],
+    "rows": [
+      [
+        0,
+        8,
+        4,
+        4
+      ],
+      [
+        1,
+        8,
+        4,
+        4
+      ],
+      [
+        2,
+        8,
+        4,
+        4
+      ],
+      [
+        3,
+        8,
+        4,
+        4
+      ]
+    ],
+    "summary": 0,
+    "details": {}
+  }
+]

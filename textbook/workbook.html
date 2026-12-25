@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Student workbook · Hardware and Firmware Security Engineering</title><meta name="author" content="Dr. Ali Al Bataineh">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="../webapp/workbook.css">
+<script defer src="../webapp/workbook.js"></script></head>
+<body><a class="skip" href="#sheets">Skip to exercises</a>
+<header><div class="wrap"><a href="../index.html">← Course home</a>
+<a href="book.html" target="_blank" rel="noopener">Textbook ↗</a>
+<a class="pdf" download href="design-workbook.pdf">Download workbook PDF</a></div></header>
+<main class="wrap"><aside><p class="meta">Companion to the textbook</p><h1>Student workbook</h1>
+<p class="byline">Dr. Ali Al Bataineh</p>
+<p>Choose a problem and make a prediction. Use the lab records to test it. Open the textbook to check your reasoning.</p>
+<div id="controls" hidden><label for="choose">Choose a sheet</label><select id="choose"><option value="item-01">Chapter 1 · Which checks did the designer leave out?</option><option value="item-02">Chapter 2 · A counter that went backward</option><option value="item-03">Chapter 3 · How much waiting space is enough?</option><option value="item-04">Chapter 4 · When two correct writes lose an update</option><option value="item-05">Chapter 5 · How soon must the logger notice?</option><option value="item-R1">Part 1 review · What would count as a successful repair?</option><option value="item-06">Chapter 6 · Can a spare cell buy another month?</option><option value="item-07">Chapter 7 · Where should a reader look for byte 120?</option><option value="item-08">Chapter 8 · How many readings fit before the deadline?</option><option value="item-09">Chapter 9 · Two different meanings of a low wire</option><option value="item-10">Chapter 10 · What does the first scan tell you?</option><option value="item-R2">Part 2 review · Which bytes crossed the boundary?</option><option value="item-11">Chapter 11 · Which program is smaller?</option><option value="item-12">Chapter 12 · Can an error look like a small request?</option><option value="item-13">Chapter 13 · Which copy may the display edit?</option><option value="item-14">Chapter 14 · A correct record from the wrong journey</option><option value="item-15">Chapter 15 · When should the minimum version change?</option><option value="item-R3">Part 3 review · May the old logger return to service?</option><option value="item-16">Chapter 16 · Can you tell the two tones apart?</option><option value="item-17">Chapter 17 · Why did the interval move by exactly one?</option><option value="item-18">Chapter 18 · Can two timing ranges overlap without a tie?</option><option value="item-19">Chapter 19 · A smaller peak and a longer alarm</option><option value="item-20">Chapter 20 · Which test inputs are missing?</option><option value="item-R4">Part 4 review · Is a quiet trace evidence of improvement?</option><option value="item-21">Chapter 21 · How wide must the gap be?</option><option value="item-22">Chapter 22 · When should a voter raise an alarm?</option><option value="item-23">Chapter 23 · Who made the promise about tick three?</option><option value="item-24">Chapter 24 · Can four requests diagnose three omissions?</option><option value="item-25">Chapter 25 · Can two teams agree for different reasons?</option><option value="item-R5">Part 5 review · Should the class accept the logger?</option></select>
+<p id="hint">Answers stay in this tab. Save a text file before reloading or leaving. Nothing is sent to a server.</p>
+<button type="button" id="save" aria-describedby="hint">Save my answers (.txt)</button>
+<output id="message" aria-live="polite"></output></div>
+<noscript>All sheets appear below. Copy your notes before leaving or print the PDF. Saving a text file requires JavaScript.</noscript>
+<p class="note">Links marked ↗ open in a new tab.</p></aside>
+<div id="sheets"><section id="item-01" aria-labelledby="title-01">
+<div class="meta">Chapter 1 &nbsp; / &nbsp; Workbook page 3</div>
+<h2 tabindex="-1" id="title-01">Which checks did the designer leave out?</h2>
+<p>A technician tests three requests. The logger accepts cases 3 and 7 and refuses case 1. She concludes that it checks both validity and idleness. Does her evidence actually identify the rule?</p><p>Write each case as three bits in the order service, valid, idle. Use only the family of rules available in Lab 01. A selected condition must be true. An unselected condition places no restriction on the request. Find every rule that fits, then choose one more request that separates them.</p>
+<div class="records"><h3>Lab records</h3><a href="../Start%20Here.html#lab-01" target="_blank" rel="noopener">Lab 01 · Who changed the alarm threshold? ↗</a></div>
+<label for="q-01-1"><b>1.</b> Mark the service, validity and idle bits for each request.</label><textarea id="q-01-1" autocomplete="off" rows="3"></textarea><label for="q-01-2"><b>2.</b> List the masks still possible after each observation.</label><textarea id="q-01-2" autocomplete="off" rows="3"></textarea><label for="q-01-3"><b>3.</b> Choose a request and predict the response under each surviving rule.</label><textarea id="q-01-3" autocomplete="off" rows="3"></textarea>
+<div class="check"><h3>Check your reasoning</h3>
+<p>Find the first step where your answer differs. Did you use the same units, starting conditions and order of events?</p>
+<a href="book.html#s24" target="_blank" rel="noopener">Compare with the worked solution · Textbook page 12 ↗</a></div>
+<nav aria-label="Move between sheets"><a href="#item-02">Next sheet →</a></nav></section><section id="item-02" aria-labelledby="title-02">
+<div class="meta">Chapter 2 &nbsp; / &nbsp; Workbook page 4</div>
+<h2 tabindex="-1" id="title-02">A counter that went backward</h2>
+<p>A three-bit counter reads 6 before an inspection and 1 afterward. Each event adds one. A separate clock limits the number of events between inspections to ten. There was no reset. How many events occurred? Would the same argument work if the clock allowed eleven?</p>
+<div class="records"><h3>Lab records</h3><a href="../Start%20Here.html#lab-05" target="_blank" rel="noopener">Lab 05 · When a counter looks new ↗</a></div>
+<label for="q-02-1"><b>1.</b> List each reading from the first inspection to the next possible visit to 1.</label><textarea id="q-02-1" autocomplete="off" rows="3"></textarea><label for="q-02-2"><b>2.</b> Use the two event limits to rule histories in or out.</label><textarea id="q-02-2" autocomplete="off" rows="3"></textarea><label for="q-02-3"><b>3.</b> What inspection interval would guarantee a unique answer for any initial count?</label><textarea id="q-02-3" autocomplete="off" rows="3"></textarea>
+<div class="check"><h3>Check your reasoning</h3>
+<p>Find the first step where your answer differs. Did you use the same units, starting conditions and order of events?</p>
+<a href="book.html#s39" target="_blank" rel="noopener">Compare with the worked solution · Textbook page 27 ↗</a></div>
+<nav aria-label="Move between sheets"><a href="#item-01">← Previous sheet</a><a href="#item-03">Next sheet →</a></nav></section><section id="item-03" aria-labelledby="title-03">
+<div class="meta">Chapter 3 &nbsp; / &nbsp; Workbook page 5</div>
+<h2 tabindex="-1" id="title-03">How much waiting space is enough?</h2>
+<p>A sensor produces one event at ticks 1, 3 and 6. Service is disabled before tick 6. It can remove one event per tick beginning at tick 6. The design must preserve all three events. Decide whether a queue with space for two is sufficient.</p><p>Before calculating, state which operation takes place first when an arrival and service share a tick. Lab 08 records an arrival before service. Use that convention first.</p>
+<div class="records"><h3>Lab records</h3><a href="../Start%20Here.html#lab-08" target="_blank" rel="noopener">Lab 08 · Three arrivals and one pending bit ↗</a></div>
+<label for="q-03-1"><b>1.</b> Draw an occupancy trace just before and just after service.</label><textarea id="q-03-1" autocomplete="off" rows="3"></textarea><label for="q-03-2"><b>2.</b> Switch the order of simultaneous operations and find the new peak.</label><textarea id="q-03-2" autocomplete="off" rows="3"></textarea><label for="q-03-3"><b>3.</b> Explain what a pending bit, an event count and a queue each preserve.</label><textarea id="q-03-3" autocomplete="off" rows="3"></textarea>
+<div class="check"><h3>Check your reasoning</h3>
+<p>Find the first step where your answer differs. Did you use the same units, starting conditions and order of events?</p>
+<a href="book.html#s54" target="_blank" rel="noopener">Compare with the worked solution · Textbook page 42 ↗</a></div>
+<nav aria-label="Move between sheets"><a href="#item-02">← Previous sheet</a><a href="#item-04">Next sheet →</a></nav></section><section id="item-04" aria-labelledby="title-04">
+<div class="meta">Chapter 4 &nbsp; / &nbsp; Workbook page 6</div>
+<h2 tabindex="-1" id="title-04">When two correct writes lose an update</h2>
+<p>A register starts at 0xB4. The logger must set its three low bits to 3 while a separate routine sets bit 6. Both routines read the old byte, edit their own field and write a complete byte. Predict the intended result and the two results that can occur if both reads finish before either write.</p>
+<div class="records"><h3>Lab records</h3><a href="../Start%20Here.html#lab-10" target="_blank" rel="noopener">Lab 10 · Change one field and keep the rest ↗</a></div>
+<label for="q-04-1"><b>1.</b> Write the starting byte and each intended change in binary.</label><textarea id="q-04-1" autocomplete="off" rows="3"></textarea><label for="q-04-2"><b>2.</b> Draw both orders of the two writes, with the value after each write.</label><textarea id="q-04-2" autocomplete="off" rows="3"></textarea><label for="q-04-3"><b>3.</b> Specify a rule for updating the register and a test that would expose a lost change.</label><textarea id="q-04-3" autocomplete="off" rows="3"></textarea>
+<div class="check"><h3>Check your reasoning</h3>
+<p>Find the first step where your answer differs. Did you use the same units, starting conditions and order of events?</p>
+<a href="book.html#s66" target="_blank" rel="noopener">Compare with the worked solution · Textbook page 54 ↗</a></div>
+<nav aria-label="Move between sheets"><a href="#item-03">← Previous sheet</a><a href="#item-05">Next sheet →</a></nav></section><section id="item-05" aria-labelledby="title-05">
+<div class="meta">Chapter 5 &nbsp; / &nbsp; Workbook page 7</div>
+<h2 tabindex="-1" id="title-05">How soon must the logger notice?</h2>
+<p>A device becomes ready at an unknown integer tick and stays ready. The logger polls at ticks 0, 3, 6 and 9. A requirement says the logger must notice readiness within two ticks. Another says it must collect every ready indication, even if an indication lasts only one tick. Can the same evidence support both requirements?</p>
+<div class="records"><h3>Lab records</h3><a href="../Start%20Here.html#lab-11" target="_blank" rel="noopener">Lab 11 · Waiting for a ready bit ↗</a><a href="../Start%20Here.html#lab-08" target="_blank" rel="noopener">Lab 08 · Three arrivals and one pending bit ↗</a></div>
+<label for="q-05-1"><b>1.</b> List the readiness time, first observation and delay for each setting.</label><textarea id="q-05-1" autocomplete="off" rows="3"></textarea><label for="q-05-2"><b>2.</b> Draw a short indication that could fall between observations.</label><textarea id="q-05-2" autocomplete="off" rows="3"></textarea><label for="q-05-3"><b>3.</b> State the extra promise needed from the device or the observer.</label><textarea id="q-05-3" autocomplete="off" rows="3"></textarea>
+<div class="check"><h3>Check your reasoning</h3>
+<p>Find the first step where your answer differs. Did you use the same units, starting conditions and order of events?</p>
+<a href="book.html#s77" target="_blank" rel="noopener">Compare with the worked solution · Textbook page 65 ↗</a></div>
+<nav aria-label="Move between sheets"><a href="#item-04">← Previous sheet</a><a href="#item-R1">Next sheet →</a></nav></section><section id="item-R1" aria-labelledby="title-R1">
+<div class="meta">Part 1 review &nbsp; / &nbsp; Workbook page 8</div>
+<h2 tabindex="-1" id="title-R1">What would count as a successful repair?</h2>
+<p>An inspection team reports that it repaired the logger by requiring the service bit on every write. The team shows one refused visitor request and a screenshot of a quiet alarm. Decide whether a successful repair has been demonstrated. Design a short acceptance test that a second team could repeat.</p>
+<div class="records"><h3>Lab records</h3><a href="../Start%20Here.html#lab-01" target="_blank" rel="noopener">Lab 01 · Who changed the alarm threshold? ↗</a><a href="../Start%20Here.html#lab-02" target="_blank" rel="noopener">Lab 02 · Permission after reset ↗</a><a href="../Start%20Here.html#lab-11" target="_blank" rel="noopener">Lab 11 · Waiting for a ready bit ↗</a></div>
+<label for="q-R1-1"><b>1.</b> Choose two requests that expose both refusal and successful service.</label><textarea id="q-R1-1" autocomplete="off" rows="3"></textarea><label for="q-R1-2"><b>2.</b> Add a reset and specify which signal the observer must record.</label><textarea id="q-R1-2" autocomplete="off" rows="3"></textarea><label for="q-R1-3"><b>3.</b> Make an acceptance decision and name the connected test still needed.</label><textarea id="q-R1-3" autocomplete="off" rows="3"></textarea>
+<div class="check"><h3>Check your reasoning</h3>
+<p>Find the first step where your answer differs. Did you use the same units, starting conditions and order of events?</p>
+<a href="book.html#s78" target="_blank" rel="noopener">Compare with the worked solution · Textbook page 66 ↗</a></div>
+<nav aria-label="Move between sheets"><a href="#item-05">← Previous sheet</a><a href="#item-06">Next sheet →</a></nav></section><section id="item-06" aria-labelledby="title-06">
+<div class="meta">Chapter 6 &nbsp; / &nbsp; Workbook page 9</div>
+<h2 tabindex="-1" id="title-06">Can a spare cell buy another month?</h2>
+<p>A classroom logger has four cells. Each cell may receive six writes during the exercise. The logger saves one update a day for 24 days. A designer claims that rotating the writes leaves enough capacity for one more day because some cells must still be fresh. Decide whether that claim follows.</p>
+<div class="records"><h3>Lab records</h3><a href="../Start%20Here.html#lab-15" target="_blank" rel="noopener">Lab 15 · A worn settings cell ↗</a></div>
+<label for="q-06-1"><b>1.</b> Allocate the writes to cells and record each cell&#x27;s remaining allowance.</label><textarea id="q-06-1" autocomplete="off" rows="3"></textarea><label for="q-06-2"><b>2.</b> Consider one unusable cell before the first update.</label><textarea id="q-06-2" autocomplete="off" rows="3"></textarea><label for="q-06-3"><b>3.</b> Name a second operation that could change the lifetime estimate.</label><textarea id="q-06-3" autocomplete="off" rows="3"></textarea>
+<div class="check"><h3>Check your reasoning</h3>
+<p>Find the first step where your answer differs. Did you use the same units, starting conditions and order of events?</p>
+<a href="book.html#s93" target="_blank" rel="noopener">Compare with the worked solution · Textbook page 81 ↗</a></div>
+<nav aria-label="Move between sheets"><a href="#item-R1">← Previous sheet</a><a href="#item-07">Next sheet →</a></nav></section><section id="item-07" aria-labelledby="title-07">
+<div class="meta">Chapter 7 &nbsp; / &nbsp; Workbook page 10</div>
+<h2 tabindex="-1" id="title-07">Where should a reader look for byte 120?</h2>
+<p>A colleague opens the optimized executable, counts 120 bytes from its beginning and reports that the result disagrees with the flat image at offset 120. Is the image damaged? Find the corresponding file position and predict the character stored there before inspecting it.</p>
+<div class="records"><h3>Lab records</h3><a href="../Start%20Here.html#lab-16" target="_blank" rel="noopener">Lab 16 · Where does the code actually live? ↗</a><a href="../Start%20Here.html#lab-26" target="_blank" rel="noopener">Lab 26 · A label among instructions ↗</a></div>
+<label for="q-07-1"><b>1.</b> List the address, file offset and size of each allocated section.</label><textarea id="q-07-1" autocomplete="off" rows="3"></textarea><label for="q-07-2"><b>2.</b> Map the requested byte into the executable and the flat image.</label><textarea id="q-07-2" autocomplete="off" rows="3"></textarea><label for="q-07-3"><b>3.</b> Check the character and identify the first offset outside the image.</label><textarea id="q-07-3" autocomplete="off" rows="3"></textarea>
+<div class="check"><h3>Check your reasoning</h3>
+<p>Find the first step where your answer differs. Did you use the same units, starting conditions and order of events?</p>
+<a href="book.html#s107" target="_blank" rel="noopener">Compare with the worked solution · Textbook page 95 ↗</a></div>
+<nav aria-label="Move between sheets"><a href="#item-06">← Previous sheet</a><a href="#item-08">Next sheet →</a></nav></section><section id="item-08" aria-labelledby="title-08">
+<div class="meta">Chapter 8 &nbsp; / &nbsp; Workbook page 11</div>
+<h2 tabindex="-1" id="title-08">How many readings fit before the deadline?</h2>
+<p>The logger must send a report in at most 25 milliseconds. It sends 24 characters at 9,600 bits per second. Each character uses one start bit, eight data bits and one stop bit. A colleague proposes adding one parity bit to every character. Decide which design meets the deadline and how much room remains for a pause.</p>
+<div class="records"><h3>Lab records</h3><a href="../Start%20Here.html#lab-19" target="_blank" rel="noopener">Lab 19 · Read a letter from a wire ↗</a><a href="../Start%20Here.html#lab-20" target="_blank" rel="noopener">Lab 20 · A quiet parity alarm ↗</a></div>
+<label for="q-08-1"><b>1.</b> Express the time limit as a budget in bits.</label><textarea id="q-08-1" autocomplete="off" rows="3"></textarea><label for="q-08-2"><b>2.</b> Find the largest complete report and the unused time with parity.</label><textarea id="q-08-2" autocomplete="off" rows="3"></textarea><label for="q-08-3"><b>3.</b> Decide which transmission and error requirements are met.</label><textarea id="q-08-3" autocomplete="off" rows="3"></textarea>
+<div class="check"><h3>Check your reasoning</h3>
+<p>Find the first step where your answer differs. Did you use the same units, starting conditions and order of events?</p>
+<a href="book.html#s119" target="_blank" rel="noopener">Compare with the worked solution · Textbook page 107 ↗</a></div>
+<nav aria-label="Move between sheets"><a href="#item-07">← Previous sheet</a><a href="#item-09">Next sheet →</a></nav></section><section id="item-09" aria-labelledby="title-09">
+<div class="meta">Chapter 9 &nbsp; / &nbsp; Workbook page 12</div>
+<h2 tabindex="-1" id="title-09">Two different meanings of a low wire</h2>
+<p>Two traces contain a low data level while a clock is high. One observer calls it an acknowledgment. Another calls it the point where a controller lost arbitration. What information would distinguish these explanations? Reconstruct one example of each.</p>
+<div class="records"><h3>Lab records</h3><a href="../Start%20Here.html#lab-22" target="_blank" rel="noopener">Lab 22 · The ninth clock ↗</a><a href="../Start%20Here.html#lab-23" target="_blank" rel="noopener">Lab 23 · When both controllers begin ↗</a></div>
+<label for="q-09-1"><b>1.</b> Number the sampled levels and label the purpose of each position.</label><textarea id="q-09-1" autocomplete="off" rows="3"></textarea><label for="q-09-2"><b>2.</b> Align the two proposed bytes and mark the first differing position.</label><textarea id="q-09-2" autocomplete="off" rows="3"></textarea><label for="q-09-3"><b>3.</b> Which observations would distinguish a response from a competing controller?</label><textarea id="q-09-3" autocomplete="off" rows="3"></textarea>
+<div class="check"><h3>Check your reasoning</h3>
+<p>Find the first step where your answer differs. Did you use the same units, starting conditions and order of events?</p>
+<a href="book.html#s133" target="_blank" rel="noopener">Compare with the worked solution · Textbook page 121 ↗</a></div>
+<nav aria-label="Move between sheets"><a href="#item-08">← Previous sheet</a><a href="#item-10">Next sheet →</a></nav></section><section id="item-10" aria-labelledby="title-10">
+<div class="meta">Chapter 10 &nbsp; / &nbsp; Workbook page 13</div>
+<h2 tabindex="-1" id="title-10">What does the first scan tell you?</h2>
+<p>A four-bit register initially holds 1011. A student loads 0110, one bit at a time, starting with the least significant bit. The outgoing sequence is 1, 1, 0, 1. The student interprets this as a failed write. Decide which value the sequence describes and propose an independent readback.</p>
+<div class="records"><h3>Lab records</h3><a href="../Start%20Here.html#lab-25" target="_blank" rel="noopener">Lab 25 · A four-bit scan register ↗</a></div>
+<label for="q-10-1"><b>1.</b> Trace the old low bit, new high bit and stored value after each shift.</label><textarea id="q-10-1" autocomplete="off" rows="3"></textarea><label for="q-10-2"><b>2.</b> Construct a second scan that preserves the loaded value.</label><textarea id="q-10-2" autocomplete="off" rows="3"></textarea><label for="q-10-3"><b>3.</b> State which facts are observed and which depend on retaining the register.</label><textarea id="q-10-3" autocomplete="off" rows="3"></textarea>
+<div class="check"><h3>Check your reasoning</h3>
+<p>Find the first step where your answer differs. Did you use the same units, starting conditions and order of events?</p>
+<a href="book.html#s144" target="_blank" rel="noopener">Compare with the worked solution · Textbook page 132 ↗</a></div>
+<nav aria-label="Move between sheets"><a href="#item-09">← Previous sheet</a><a href="#item-R2">Next sheet →</a></nav></section><section id="item-R2" aria-labelledby="title-R2">
+<div class="meta">Part 2 review &nbsp; / &nbsp; Workbook page 14</div>
+<h2 tabindex="-1" id="title-R2">Which bytes crossed the boundary?</h2>
+<p>A student sends the seven characters COLD/07 from the supplied flat image to a display. The display shows the correct label. The student concludes that the correct firmware was loaded and that every byte arrived intact. Design a check that makes clear which parts of that claim can be tested.</p>
+<div class="records"><h3>Lab records</h3><a href="../Start%20Here.html#lab-16" target="_blank" rel="noopener">Lab 16 · Where does the code actually live? ↗</a><a href="../Start%20Here.html#lab-19" target="_blank" rel="noopener">Lab 19 · Read a letter from a wire ↗</a><a href="../Start%20Here.html#lab-20" target="_blank" rel="noopener">Lab 20 · A quiet parity alarm ↗</a></div>
+<label for="q-R2-1"><b>1.</b> Define the exact source byte range and any terminator.</label><textarea id="q-R2-1" autocomplete="off" rows="3"></textarea><label for="q-R2-2"><b>2.</b> Predict the first frame and the duration for each proposed length.</label><textarea id="q-R2-2" autocomplete="off" rows="3"></textarea><label for="q-R2-3"><b>3.</b> Identify the strongest conclusion supported by a correct display.</label><textarea id="q-R2-3" autocomplete="off" rows="3"></textarea>
+<div class="check"><h3>Check your reasoning</h3>
+<p>Find the first step where your answer differs. Did you use the same units, starting conditions and order of events?</p>
+<a href="book.html#s145" target="_blank" rel="noopener">Compare with the worked solution · Textbook page 133 ↗</a></div>
+<nav aria-label="Move between sheets"><a href="#item-10">← Previous sheet</a><a href="#item-11">Next sheet →</a></nav></section><section id="item-11" aria-labelledby="title-11">
+<div class="meta">Chapter 11 &nbsp; / &nbsp; Workbook page 15</div>
+<h2 tabindex="-1" id="title-11">Which program is smaller?</h2>
+<p>A reviewer says that the optimized build must fit in less memory because the function accept has fewer instructions. The logger team has reserved 112 bytes for the entire flat image. Determine which build fits and explain how both observations can be true.</p>
+<div class="records"><h3>Lab records</h3><a href="../Start%20Here.html#lab-16" target="_blank" rel="noopener">Lab 16 · Where does the code actually live? ↗</a><a href="../Start%20Here.html#lab-27" target="_blank" rel="noopener">Lab 27 · Recover the decision in accept ↗</a></div>
+<label for="q-11-1"><b>1.</b> Count instruction widths inside the function for each build.</label><textarea id="q-11-1" autocomplete="off" rows="3"></textarea><label for="q-11-2"><b>2.</b> Account separately for the rest of the code, vectors and data.</label><textarea id="q-11-2" autocomplete="off" rows="3"></textarea><label for="q-11-3"><b>3.</b> Choose a build under the stated budget and justify the boundary of your count.</label><textarea id="q-11-3" autocomplete="off" rows="3"></textarea>
+<div class="check"><h3>Check your reasoning</h3>
+<p>Find the first step where your answer differs. Did you use the same units, starting conditions and order of events?</p>
+<a href="book.html#s156" target="_blank" rel="noopener">Compare with the worked solution · Textbook page 144 ↗</a></div>
+<nav aria-label="Move between sheets"><a href="#item-R2">← Previous sheet</a><a href="#item-12">Next sheet →</a></nav></section><section id="item-12" aria-labelledby="title-12">
+<div class="meta">Chapter 12 &nbsp; / &nbsp; Workbook page 16</div>
+<h2 tabindex="-1" id="title-12">Can an error look like a small request?</h2>
+<p>A logger has room for 255 bytes. It already holds 250. An incoming record asks to append six more. A proposed implementation stores the total in one unsigned byte and then compares that total with the capacity. Predict the decision and write a rule that can refuse the request before changing any data.</p>
+<div class="records"><h3>Lab records</h3><a href="../Start%20Here.html#lab-28" target="_blank" rel="noopener">Lab 28 · One request beyond capacity ↗</a><a href="../Start%20Here.html#lab-29" target="_blank" rel="noopener">Lab 29 · The total becomes smaller ↗</a></div>
+<label for="q-12-1"><b>1.</b> Write the exact total, stored total and proposed comparison.</label><textarea id="q-12-1" autocomplete="off" rows="3"></textarea><label for="q-12-2"><b>2.</b> Give an order of checks that handles invalid occupancy as well as a large request.</label><textarea id="q-12-2" autocomplete="off" rows="3"></textarea><label for="q-12-3"><b>3.</b> Name the bytes and metadata you would compare before and after refusal.</label><textarea id="q-12-3" autocomplete="off" rows="3"></textarea>
+<div class="check"><h3>Check your reasoning</h3>
+<p>Find the first step where your answer differs. Did you use the same units, starting conditions and order of events?</p>
+<a href="book.html#s171" target="_blank" rel="noopener">Compare with the worked solution · Textbook page 159 ↗</a></div>
+<nav aria-label="Move between sheets"><a href="#item-11">← Previous sheet</a><a href="#item-13">Next sheet →</a></nav></section><section id="item-13" aria-labelledby="title-13">
+<div class="meta">Chapter 13 &nbsp; / &nbsp; Workbook page 17</div>
+<h2 tabindex="-1" id="title-13">Which copy may the display edit?</h2>
+<p>In a proposed extension of the logger, a display may write its own data page and read the current settings. To show progress during an update, a designer suggests letting the display write one status byte on the settings page. Can the three page permissions in Lab 31 express this exception precisely?</p>
+<div class="records"><h3>Lab records</h3><a href="../Start%20Here.html#lab-31" target="_blank" rel="noopener">Lab 31 · Protect the settings page ↗</a><a href="../Start%20Here.html#lab-32" target="_blank" rel="noopener">Lab 32 · Power fails halfway through a setting ↗</a></div>
+<label for="q-13-1"><b>1.</b> Show the addresses that change permission under the proposed mask.</label><textarea id="q-13-1" autocomplete="off" rows="3"></textarea><label for="q-13-2"><b>2.</b> Compare the granted set with the intended set. Propose a different layout.</label><textarea id="q-13-2" autocomplete="off" rows="3"></textarea><label for="q-13-3"><b>3.</b> Interrupt an update and state what the display and trusted routine may each change.</label><textarea id="q-13-3" autocomplete="off" rows="3"></textarea>
+<div class="check"><h3>Check your reasoning</h3>
+<p>Find the first step where your answer differs. Did you use the same units, starting conditions and order of events?</p>
+<a href="book.html#s182" target="_blank" rel="noopener">Compare with the worked solution · Textbook page 170 ↗</a></div>
+<nav aria-label="Move between sheets"><a href="#item-12">← Previous sheet</a><a href="#item-14">Next sheet →</a></nav></section><section id="item-14" aria-labelledby="title-14">
+<div class="meta">Chapter 14 &nbsp; / &nbsp; Workbook page 18</div>
+<h2 tabindex="-1" id="title-14">A correct record from the wrong journey</h2>
+<p>The receiver displays an intact temperature record from yesterday alongside today&#x27;s shipment. The record passed the library check when it was created. What would the receiving application have to know before it could use that record as evidence about today&#x27;s shipment?</p>
+<div class="records"><h3>Lab records</h3><a href="../Start%20Here.html#lab-34" target="_blank" rel="noopener">Lab 34 · Accept only an intact message ↗</a></div>
+<label for="q-14-1"><b>1.</b> List the evidence a positive library result supplies.</label><textarea id="q-14-1" autocomplete="off" rows="3"></textarea><label for="q-14-2"><b>2.</b> Write a rule for deciding which shipment and reading may be used.</label><textarea id="q-14-2" autocomplete="off" rows="3"></textarea><label for="q-14-3"><b>3.</b> Trace a duplicate, a gap and a restart under your rule.</label><textarea id="q-14-3" autocomplete="off" rows="3"></textarea>
+<div class="check"><h3>Check your reasoning</h3>
+<p>Find the first step where your answer differs. Did you use the same units, starting conditions and order of events?</p>
+<a href="book.html#s193" target="_blank" rel="noopener">Compare with the worked solution · Textbook page 181 ↗</a></div>
+<nav aria-label="Move between sheets"><a href="#item-13">← Previous sheet</a><a href="#item-15">Next sheet →</a></nav></section><section id="item-15" aria-labelledby="title-15">
+<div class="meta">Chapter 15 &nbsp; / &nbsp; Workbook page 19</div>
+<h2 tabindex="-1" id="title-15">When should the minimum version change?</h2>
+<p>The confirmed slot holds version 3. A version 4 candidate is available. The team proposes raising the minimum permitted version to 4 as soon as verification succeeds. A trial and a separate confirmation must still follow. Find the first interruption that makes this proposal unsafe for recovery.</p>
+<div class="records"><h3>Lab records</h3><a href="../Start%20Here.html#lab-36" target="_blank" rel="noopener">Lab 36 · Yesterday&#x27;s authentic update ↗</a><a href="../Start%20Here.html#lab-37" target="_blank" rel="noopener">Lab 37 · Pull the power at every step ↗</a></div>
+<label for="q-15-1"><b>1.</b> List the selected version and proposed minimum after each completed step.</label><textarea id="q-15-1" autocomplete="off" rows="3"></textarea><label for="q-15-2"><b>2.</b> Mark the first state that leaves no acceptable confirmed image.</label><textarea id="q-15-2" autocomplete="off" rows="3"></textarea><label for="q-15-3"><b>3.</b> State a recovery invariant and check both outcomes of the trial.</label><textarea id="q-15-3" autocomplete="off" rows="3"></textarea>
+<div class="check"><h3>Check your reasoning</h3>
+<p>Find the first step where your answer differs. Did you use the same units, starting conditions and order of events?</p>
+<a href="book.html#s208" target="_blank" rel="noopener">Compare with the worked solution · Textbook page 196 ↗</a></div>
+<nav aria-label="Move between sheets"><a href="#item-14">← Previous sheet</a><a href="#item-R3">Next sheet →</a></nav></section><section id="item-R3" aria-labelledby="title-R3">
+<div class="meta">Part 3 review &nbsp; / &nbsp; Workbook page 20</div>
+<h2 tabindex="-1" id="title-R3">May the old logger return to service?</h2>
+<p>An update request arrives while the logger is recording a shipment. Its length is acceptable, the signed candidate is version 4 and the confirmed installation is version 3. A power interruption follows a successful trial. The operator sees version 3 on restart. Decide whether to report a recovery failure.</p>
+<div class="records"><h3>Lab records</h3><a href="../Start%20Here.html#lab-28" target="_blank" rel="noopener">Lab 28 · One request beyond capacity ↗</a><a href="../Start%20Here.html#lab-36" target="_blank" rel="noopener">Lab 36 · Yesterday&#x27;s authentic update ↗</a><a href="../Start%20Here.html#lab-37" target="_blank" rel="noopener">Lab 37 · Pull the power at every step ↗</a></div>
+<label for="q-R3-1"><b>1.</b> Distinguish a successful trial from durable confirmation.</label><textarea id="q-R3-1" autocomplete="off" rows="3"></textarea><label for="q-R3-2"><b>2.</b> List the records that distinguish rejection, interruption and successful completion.</label><textarea id="q-R3-2" autocomplete="off" rows="3"></textarea><label for="q-R3-3"><b>3.</b> Write the disposition under each plausible interruption time.</label><textarea id="q-R3-3" autocomplete="off" rows="3"></textarea>
+<div class="check"><h3>Check your reasoning</h3>
+<p>Find the first step where your answer differs. Did you use the same units, starting conditions and order of events?</p>
+<a href="book.html#s209" target="_blank" rel="noopener">Compare with the worked solution · Textbook page 197 ↗</a></div>
+<nav aria-label="Move between sheets"><a href="#item-15">← Previous sheet</a><a href="#item-16">Next sheet →</a></nav></section><section id="item-16" aria-labelledby="title-16">
+<div class="meta">Chapter 16 &nbsp; / &nbsp; Workbook page 21</div>
+<h2 tabindex="-1" id="title-16">Can you tell the two tones apart?</h2>
+<p>A recorder samples eight times per second. Two proposed signals are sine waves at 2 and 10 hertz with the same amplitude and starting phase. The recorded columns in Lab 38 at x = 1 agree. A student proposes recording for twice as long. Will the extra samples distinguish the signals?</p>
+<div class="records"><h3>Lab records</h3><a href="../Start%20Here.html#lab-38" target="_blank" rel="noopener">Lab 38 · Two tones with identical samples ↗</a></div>
+<label for="q-16-1"><b>1.</b> Sketch the phase advance of each tone in one sample interval.</label><textarea id="q-16-1" autocomplete="off" rows="3"></textarea><label for="q-16-2"><b>2.</b> Find one extra observation time and predict both amplitudes.</label><textarea id="q-16-2" autocomplete="off" rows="3"></textarea><label for="q-16-3"><b>3.</b> Explain which assumptions are essential to telling the tones apart.</label><textarea id="q-16-3" autocomplete="off" rows="3"></textarea>
+<div class="check"><h3>Check your reasoning</h3>
+<p>Find the first step where your answer differs. Did you use the same units, starting conditions and order of events?</p>
+<a href="book.html#s221" target="_blank" rel="noopener">Compare with the worked solution · Textbook page 209 ↗</a></div>
+<nav aria-label="Move between sheets"><a href="#item-R3">← Previous sheet</a><a href="#item-17">Next sheet →</a></nav></section><section id="item-17" aria-labelledby="title-17">
+<div class="meta">Chapter 17 &nbsp; / &nbsp; Workbook page 22</div>
+<h2 tabindex="-1" id="title-17">Why did the interval move by exactly one?</h2>
+<p>A student runs Lab 41 at x = 0 and x = 4. The difference between the two group means rises by one unit, yet the widths of the displayed intervals agree. The student wonders whether the display has reused an old uncertainty estimate. Decide what the two runs imply.</p>
+<div class="records"><h3>Lab records</h3><a href="../Start%20Here.html#lab-41" target="_blank" rel="noopener">Lab 41 · A difference and its uncertainty ↗</a></div>
+<label for="q-17-1"><b>1.</b> Identify the observations that change between runs.</label><textarea id="q-17-1" autocomplete="off" rows="3"></textarea><label for="q-17-2"><b>2.</b> Calculate each interval width and the shift in both endpoints.</label><textarea id="q-17-2" autocomplete="off" rows="3"></textarea><label for="q-17-3"><b>3.</b> What evidence would a new, independent experiment add?</label><textarea id="q-17-3" autocomplete="off" rows="3"></textarea>
+<div class="check"><h3>Check your reasoning</h3>
+<p>Find the first step where your answer differs. Did you use the same units, starting conditions and order of events?</p>
+<a href="book.html#s236" target="_blank" rel="noopener">Compare with the worked solution · Textbook page 224 ↗</a></div>
+<nav aria-label="Move between sheets"><a href="#item-16">← Previous sheet</a><a href="#item-18">Next sheet →</a></nav></section><section id="item-18" aria-labelledby="title-18">
+<div class="meta">Chapter 18 &nbsp; / &nbsp; Workbook page 23</div>
+<h2 tabindex="-1" id="title-18">Can two timing ranges overlap without a tie?</h2>
+<p>Two simulated routines require 10 and 16 ticks before timing variation is added. In Lab 44 at x = 4 each trial adds the same disturbance to both routines. The possible disturbance is an integer from -4 to 4. Find the overlap of the timing ranges. Then decide whether the two times can agree in the same trial.</p>
+<div class="records"><h3>Lab records</h3><a href="../Start%20Here.html#lab-44" target="_blank" rel="noopener">Lab 44 · When timing ranges overlap ↗</a></div>
+<label for="q-18-1"><b>1.</b> Mark both ranges on one time axis and count the common readings.</label><textarea id="q-18-1" autocomplete="off" rows="3"></textarea><label for="q-18-2"><b>2.</b> Check the differences within rows and construct a possible tie under a different model.</label><textarea id="q-18-2" autocomplete="off" rows="3"></textarea><label for="q-18-3"><b>3.</b> State which disturbance assumption controls the conclusion.</label><textarea id="q-18-3" autocomplete="off" rows="3"></textarea>
+<div class="check"><h3>Check your reasoning</h3>
+<p>Find the first step where your answer differs. Did you use the same units, starting conditions and order of events?</p>
+<a href="book.html#s247" target="_blank" rel="noopener">Compare with the worked solution · Textbook page 235 ↗</a></div>
+<nav aria-label="Move between sheets"><a href="#item-17">← Previous sheet</a><a href="#item-19">Next sheet →</a></nav></section><section id="item-19" aria-labelledby="title-19">
+<div class="meta">Chapter 19 &nbsp; / &nbsp; Workbook page 24</div>
+<h2 tabindex="-1" id="title-19">A smaller peak and a longer alarm</h2>
+<p>A short disturbance has value 8 at tick 8 and zero at every other tick. The logger reports the mean of the last four inputs, including the current one. One alarm trips when a reported value reaches 5. Another trips after three consecutive reports of at least 2. Predict both alarms before and after filtering.</p>
+<div class="records"><h3>Lab records</h3><a href="../Start%20Here.html#lab-46" target="_blank" rel="noopener">Lab 46 · A smaller peak with a longer tail ↗</a></div>
+<label for="q-19-1"><b>1.</b> List the times of every nonzero value before and after averaging.</label><textarea id="q-19-1" autocomplete="off" rows="3"></textarea><label for="q-19-2"><b>2.</b> Evaluate each alarm rule and record the first qualifying tick, if any.</label><textarea id="q-19-2" autocomplete="off" rows="3"></textarea><label for="q-19-3"><b>3.</b> Check the sum over the whole record and explain what a shorter record would miss.</label><textarea id="q-19-3" autocomplete="off" rows="3"></textarea>
+<div class="check"><h3>Check your reasoning</h3>
+<p>Find the first step where your answer differs. Did you use the same units, starting conditions and order of events?</p>
+<a href="book.html#s258" target="_blank" rel="noopener">Compare with the worked solution · Textbook page 246 ↗</a></div>
+<nav aria-label="Move between sheets"><a href="#item-18">← Previous sheet</a><a href="#item-20">Next sheet →</a></nav></section><section id="item-20" aria-labelledby="title-20">
+<div class="meta">Chapter 20 &nbsp; / &nbsp; Workbook page 25</div>
+<h2 tabindex="-1" id="title-20">Which test inputs are missing?</h2>
+<p>A device processes eight-bit values. The test team tries every input from 0 through 15 and reports that a bit permanently held at zero was never observed to be wrong. Lab 48 at x = 4 produces this result. Find the smallest extra input that can expose the fault. Then design a short test for all eight single stuck-low faults.</p>
+<div class="records"><h3>Lab records</h3><a href="../Start%20Here.html#lab-48" target="_blank" rel="noopener">Lab 48 · The fault your tests miss ↗</a></div>
+<label for="q-20-1"><b>1.</b> Mark which bit positions can be high in the original test inputs.</label><textarea id="q-20-1" autocomplete="off" rows="3"></textarea><label for="q-20-2"><b>2.</b> Give a detection test for a full-byte observer and for a pass-or-fail observer.</label><textarea id="q-20-2" autocomplete="off" rows="3"></textarea><label for="q-20-3"><b>3.</b> Explain when the failing position can be identified.</label><textarea id="q-20-3" autocomplete="off" rows="3"></textarea>
+<div class="check"><h3>Check your reasoning</h3>
+<p>Find the first step where your answer differs. Did you use the same units, starting conditions and order of events?</p>
+<a href="book.html#s272" target="_blank" rel="noopener">Compare with the worked solution · Textbook page 260 ↗</a></div>
+<nav aria-label="Move between sheets"><a href="#item-19">← Previous sheet</a><a href="#item-R4">Next sheet →</a></nav></section><section id="item-R4" aria-labelledby="title-R4">
+<div class="meta">Part 4 review &nbsp; / &nbsp; Workbook page 26</div>
+<h2 tabindex="-1" id="title-R4">Is a quiet trace evidence of improvement?</h2>
+<p>The logger team adds a moving average to its display. The displayed peak drops from 8 to 1. A report says that the source disturbance has fallen by 87.5 percent and the alarm is more reliable. Review the two claims and propose a comparison that would separate them.</p>
+<div class="records"><h3>Lab records</h3><a href="../Start%20Here.html#lab-38" target="_blank" rel="noopener">Lab 38 · Two tones with identical samples ↗</a><a href="../Start%20Here.html#lab-42" target="_blank" rel="noopener">Lab 42 · An alarm with no injected effect ↗</a><a href="../Start%20Here.html#lab-46" target="_blank" rel="noopener">Lab 46 · A smaller peak with a longer tail ↗</a></div>
+<label for="q-R4-1"><b>1.</b> Reconstruct the reported percentage and identify what was measured.</label><textarea id="q-R4-1" autocomplete="off" rows="3"></textarea><label for="q-R4-2"><b>2.</b> Design a comparison that separates source behavior from display behavior.</label><textarea id="q-R4-2" autocomplete="off" rows="3"></textarea><label for="q-R4-3"><b>3.</b> Name the two kinds of alarm trial and the denominator for each.</label><textarea id="q-R4-3" autocomplete="off" rows="3"></textarea>
+<div class="check"><h3>Check your reasoning</h3>
+<p>Find the first step where your answer differs. Did you use the same units, starting conditions and order of events?</p>
+<a href="book.html#s273" target="_blank" rel="noopener">Compare with the worked solution · Textbook page 261 ↗</a></div>
+<nav aria-label="Move between sheets"><a href="#item-20">← Previous sheet</a><a href="#item-21">Next sheet →</a></nav></section><section id="item-21" aria-labelledby="title-21">
+<div class="meta">Chapter 21 &nbsp; / &nbsp; Workbook page 27</div>
+<h2 tabindex="-1" id="title-21">How wide must the gap be?</h2>
+<p>Two requests are meant to produce two pulses. In Lab 50 the first request begins at edge 1. The second begins at edge 8. The detector emits a pulse only when it sees a high sample immediately after a low sample. How long can the first request remain high without hiding the second?</p>
+<div class="records"><h3>Lab records</h3><a href="../Start%20Here.html#lab-50" target="_blank" rel="noopener">Lab 50 · One pulse for a long request ↗</a></div>
+<label for="q-21-1"><b>1.</b> Mark the edges on which the first request must be high or low.</label><textarea id="q-21-1" autocomplete="off" rows="3"></textarea><label for="q-21-2"><b>2.</b> Construct two request histories with the same sampled levels.</label><textarea id="q-21-2" autocomplete="off" rows="3"></textarea><label for="q-21-3"><b>3.</b> Write an interface rule that would make the count meaningful.</label><textarea id="q-21-3" autocomplete="off" rows="3"></textarea>
+<div class="check"><h3>Check your reasoning</h3>
+<p>Find the first step where your answer differs. Did you use the same units, starting conditions and order of events?</p>
+<a href="book.html#s284" target="_blank" rel="noopener">Compare with the worked solution · Textbook page 272 ↗</a></div>
+<nav aria-label="Move between sheets"><a href="#item-R4">← Previous sheet</a><a href="#item-22">Next sheet →</a></nav></section><section id="item-22" aria-labelledby="title-22">
+<div class="meta">Chapter 22 &nbsp; / &nbsp; Workbook page 28</div>
+<h2 tabindex="-1" id="title-22">When should a voter raise an alarm?</h2>
+<p>A display uses three copies of one bit. It presents the majority value and raises an alarm whenever the copies disagree. The operator asks whether the alarm means the displayed value is wrong. Answer for all seven nonzero fault masks in Lab 54, first with equally weighted masks and then with a different fault assumption.</p>
+<div class="records"><h3>Lab records</h3><a href="../Start%20Here.html#lab-54" target="_blank" rel="noopener">Lab 54 · When two copies agree on the wrong bit ↗</a></div>
+<label for="q-22-1"><b>1.</b> Classify each mask by alarm and vote correctness.</label><textarea id="q-22-1" autocomplete="off" rows="3"></textarea><label for="q-22-2"><b>2.</b> Calculate both conditional fractions, identifying the eligible masks for each.</label><textarea id="q-22-2" autocomplete="off" rows="3"></textarea><label for="q-22-3"><b>3.</b> Change the assumed distribution and reassess the alarm.</label><textarea id="q-22-3" autocomplete="off" rows="3"></textarea>
+<div class="check"><h3>Check your reasoning</h3>
+<p>Find the first step where your answer differs. Did you use the same units, starting conditions and order of events?</p>
+<a href="book.html#s300" target="_blank" rel="noopener">Compare with the worked solution · Textbook page 288 ↗</a></div>
+<nav aria-label="Move between sheets"><a href="#item-21">← Previous sheet</a><a href="#item-23">Next sheet →</a></nav></section><section id="item-23" aria-labelledby="title-23">
+<div class="meta">Chapter 23 &nbsp; / &nbsp; Workbook page 29</div>
+<h2 tabindex="-1" id="title-23">Who made the promise about tick three?</h2>
+<p>A specification says that every pending request will be served by tick three. An exhaustive search over three ready bits finds no failure after an assumption is enabled. A reviewer asks whether the controller or its environment supplied the guarantee. Reconstruct the search in Lab 56.</p>
+<div class="records"><h3>Lab records</h3><a href="../Start%20Here.html#lab-56" target="_blank" rel="noopener">Lab 56 · A promise to eventually respond ↗</a></div>
+<label for="q-23-1"><b>1.</b> Enumerate all three-tick histories and mark the first service.</label><textarea id="q-23-1" autocomplete="off" rows="3"></textarea><label for="q-23-2"><b>2.</b> Show what the assumption excludes, including histories that would have succeeded.</label><textarea id="q-23-2" autocomplete="off" rows="3"></textarea><label for="q-23-3"><b>3.</b> Assign responsibility for the guarantee and specify behavior on a timeout.</label><textarea id="q-23-3" autocomplete="off" rows="3"></textarea>
+<div class="check"><h3>Check your reasoning</h3>
+<p>Find the first step where your answer differs. Did you use the same units, starting conditions and order of events?</p>
+<a href="book.html#s311" target="_blank" rel="noopener">Compare with the worked solution · Textbook page 299 ↗</a></div>
+<nav aria-label="Move between sheets"><a href="#item-22">← Previous sheet</a><a href="#item-24">Next sheet →</a></nav></section><section id="item-24" aria-labelledby="title-24">
+<div class="meta">Chapter 24 &nbsp; / &nbsp; Workbook page 30</div>
+<h2 tabindex="-1" id="title-24">Can four requests diagnose three omissions?</h2>
+<p>A controller should require service authority, a valid value and an idle device. Consider four faulty alternatives. Three each omit exactly one of these checks. The fourth always refuses. Choose a small set of requests that distinguishes all four alternatives from the correct design and from one another.</p>
+<div class="records"><h3>Lab records</h3><a href="../Start%20Here.html#lab-57" target="_blank" rel="noopener">Lab 57 · Coverage that leaves out success ↗</a><a href="../Start%20Here.html#lab-58" target="_blank" rel="noopener">Lab 58 · Compare a candidate with the contract ↗</a></div>
+<label for="q-24-1"><b>1.</b> Select the requests. Predict each candidate&#x27;s response to each request.</label><textarea id="q-24-1" autocomplete="off" rows="3"></textarea><label for="q-24-2"><b>2.</b> Explain why dropping any one of your requests leaves an ambiguity.</label><textarea id="q-24-2" autocomplete="off" rows="3"></textarea><label for="q-24-3"><b>3.</b> Report input and fault coverage against their respective denominators.</label><textarea id="q-24-3" autocomplete="off" rows="3"></textarea>
+<div class="check"><h3>Check your reasoning</h3>
+<p>Find the first step where your answer differs. Did you use the same units, starting conditions and order of events?</p>
+<a href="book.html#s323" target="_blank" rel="noopener">Compare with the worked solution · Textbook page 311 ↗</a></div>
+<nav aria-label="Move between sheets"><a href="#item-23">← Previous sheet</a><a href="#item-25">Next sheet →</a></nav></section><section id="item-25" aria-labelledby="title-25">
+<div class="meta">Chapter 25 &nbsp; / &nbsp; Workbook page 31</div>
+<h2 tabindex="-1" id="title-25">Can two teams agree for different reasons?</h2>
+<p>Two teams both recommend holding a release. Team A used Lab 59 at x = 2. Team B used Lab 60 at x = 2. The same setting and decision appear in both reports. Decide whether the teams have independently confirmed the same defect.</p>
+<div class="records"><h3>Lab records</h3><a href="../Start%20Here.html#lab-59" target="_blank" rel="noopener">Lab 59 · A release decision with three vetoes ↗</a><a href="../Start%20Here.html#lab-60" target="_blank" rel="noopener">Lab 60 · Write the disposition ↗</a></div>
+<label for="q-25-1"><b>1.</b> Decode the control separately for each investigation.</label><textarea id="q-25-1" autocomplete="off" rows="3"></textarea><label for="q-25-2"><b>2.</b> Identify the row or condition that explains each hold decision.</label><textarea id="q-25-2" autocomplete="off" rows="3"></textarea><label for="q-25-3"><b>3.</b> Write two closure criteria and decide whether a common cause has been shown.</label><textarea id="q-25-3" autocomplete="off" rows="3"></textarea>
+<div class="check"><h3>Check your reasoning</h3>
+<p>Find the first step where your answer differs. Did you use the same units, starting conditions and order of events?</p>
+<a href="book.html#s334" target="_blank" rel="noopener">Compare with the worked solution · Textbook page 322 ↗</a></div>
+<nav aria-label="Move between sheets"><a href="#item-24">← Previous sheet</a><a href="#item-R5">Next sheet →</a></nav></section><section id="item-R5" aria-labelledby="title-R5">
+<div class="meta">Part 5 review &nbsp; / &nbsp; Workbook page 32</div>
+<h2 tabindex="-1" id="title-R5">Should the class accept the logger?</h2>
+<p>Return to the opening shipment. A valid threshold was entered by a visitor. The operator now offers a successful restart and a quiet alarm as evidence that the temperature record can be trusted. Write a decision for an instructor deciding whether to use this example in class. Then give the receiving team a separate answer.</p>
+<div class="records"><h3>Lab records</h3><a href="../Start%20Here.html#lab-01" target="_blank" rel="noopener">Lab 01 · Who changed the alarm threshold? ↗</a><a href="../Start%20Here.html#lab-37" target="_blank" rel="noopener">Lab 37 · Pull the power at every step ↗</a><a href="../Start%20Here.html#lab-54" target="_blank" rel="noopener">Lab 54 · When two copies agree on the wrong bit ↗</a></div>
+<label for="q-R5-1"><b>1.</b> Reconstruct the disputed threshold decision with a control case.</label><textarea id="q-R5-1" autocomplete="off" rows="3"></textarea><label for="q-R5-2"><b>2.</b> Identify the evidence missing between a quiet alarm and a complete history.</label><textarea id="q-R5-2" autocomplete="off" rows="3"></textarea><label for="q-R5-3"><b>3.</b> Write separate recommendations for the class and the receiving team.</label><textarea id="q-R5-3" autocomplete="off" rows="3"></textarea>
+<div class="check"><h3>Check your reasoning</h3>
+<p>Find the first step where your answer differs. Did you use the same units, starting conditions and order of events?</p>
+<a href="book.html#s335" target="_blank" rel="noopener">Compare with the worked solution · Textbook page 323 ↗</a></div>
+<nav aria-label="Move between sheets"><a href="#item-25">← Previous sheet</a></nav></section></div></main></body></html>

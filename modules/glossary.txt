@@ -1,0 +1,51 @@
+# Bits, memory and programs
+## Bit, byte and word
+A bit represents one of two values. Eight bits make a byte. A word is a group handled together. In the supplied mailbox a word occupies four bytes. See Chapters 2 and 4.
+## Mask and flag
+A mask selects bit positions. A flag reports one condition. In Lab 01 the mask chooses required checks and the unsafe flag records an unwanted decision.
+## State, clock and edge
+State is the information retained from earlier events. A clock provides repeated timing points. A rising edge is a change from low to high. Check whether the row records values before or after that edge in Lab 04.
+## Register and address
+A register holds a small value. An address identifies a location. A memory-mapped register has an address with a device-specific meaning. Chapter 3 separates storage, instructions and peripherals.
+## Offset and alignment
+An offset is a distance from a stated origin. Alignment restricts allowed starting positions. A four-byte boundary is an address divisible by four. In Chapter 7 distinguish file offsets from memory addresses.
+## Stack and frame
+The stack holds unfinished work. A frame is one call's allocation on that stack. An interrupt may require further storage while that allocation is still in use. See Lab 07.
+## Compiler, linker and symbol
+A compiler translates source into lower-level instructions. A linker arranges the program and connects references. A symbol associates a name with information such as the location of a function. See Labs 16 and 27.
+## Firmware, emulator and model
+Firmware is software for a device. An emulator can execute a compiled image for a modeled platform. A behavioral model can produce a decision without running that image. See Chapter 5.
+# Communication and integrity
+## Frame, payload and parity
+A frame groups transmitted information with the fields needed for interpretation. The payload is the carried data. A parity bit imposes an even or odd count of ones. See Labs 19 and 20.
+## Sampling edge and acknowledgment
+A sampling edge tells a receiver when to read a value. An acknowledgment indicates a particular protocol event. In Lab 22 the receiver can pull low on the ninth clock. This event alone supplies no sender identity.
+## Authentication and authorization
+Authentication checks evidence about a claimed source or identity. Authorization decides whether an operation is allowed. A genuine older package can fail the version policy in Lab 36.
+## Digest and signature
+A digest summarizes bytes. A signature is checked over a message using a public key. The verifier needs a reason to trust the key. See Chapters 14 and 15.
+## Nonce, tag and associated data
+A nonce is an input to an operation. Use a distinct nonce for every encryption with a given AES-GCM key. An authentication tag is checked with the protected data. Associated data is authenticated while remaining visible in Lab 34.
+## Commit and recovery
+A commit makes a candidate the durable choice. Recovery determines what to use after an interruption. In Lab 37 a running trial can precede a durable change.
+## Atomic operation
+For this book, a restart sees either the state before an atomic operation or the complete state after it. The two-slot examples assume an atomic selector change. They do not test an interrupted physical write.
+## Error mask and syndrome
+An error mask marks changed positions. A syndrome records which checks failed. Interpreting a syndrome as a unique error location needs an explicit limit on the possible errors. See Lab 14.
+# Measurement and verification
+## Trace, sample and sweep
+A trace is an ordered set of records. A sample is one observation. A sweep repeats an experiment over settings. The horizontal axis may mean time, input, location or trial. Check its label.
+## Mean, variance and standard error
+The mean is the arithmetic average. Variance describes squared departures from a center. A standard error estimates how a statistic would vary across repeated samples. Chapter 17 distinguishes the spread of readings from uncertainty in their mean.
+## Correlation and pairing
+Correlation here describes linear association. Pairing identifies measurements that share a trial or experimental unit. In Lab 44 paired jobs share a disturbance by construction.
+## Fault, error and failure
+A fault is a specified defect or disturbance. It may produce an incorrect value, an error. A service fails when it violates its required behavior. A fault can remain unobserved under a limited test set. See Lab 48.
+## Oracle and counterexample
+An oracle supplies an expected result. A counterexample is one allowed input or history that contradicts a claim. Save the complete witness, including its assumptions. See Labs 55 and 58.
+## Regression test and coverage
+A regression test repeats a named check to detect changes. Coverage reports a fraction of a defined set that was exercised. A passing test can correctly reproduce a demonstration of a defect. See Chapter 24.
+## Safety and progress
+A safety claim rules out a forbidden event. A progress claim requires a desired event eventually or by a deadline. A deadline can depend on another component's behavior. See Lab 56.
+## Evidence and scope
+Evidence is the record supporting a decision. Scope names the system, conditions and uses to which that decision applies. Chapter 25 asks you to preserve both when recommending another classroom trial.

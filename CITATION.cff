@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Please cite this educational software and its accompanying laboratory textbook."
+type: software
+title: "Hardware and Firmware Security Engineering"
+version: "1.4.0"
+license: MIT
+authors:
+  - family-names: "Al Bataineh"
+    given-names: "Ali"
+    affiliation: "Higher Colleges of Technology, Ras Al Khaimah, United Arab Emirate"
+    website: "https://hct.ac.ae/en/"
+    email: "aalbataineh@hct.ac.ae"
+    orcid: "https://orcid.org/0000-0001-9530-7950"
+abstract: "Dr. Ali Al Bataineh, Associate Professor, Computer Information Science (https://hct.ac.ae/en/programs/computer-information-science/), Chair, Research Committee, Ras Al Khaimah Campuses (RAKC). A CPU-based teaching environment for virtual embedded systems, firmware integrity, digital reliability and evidence-based defensive assessment."

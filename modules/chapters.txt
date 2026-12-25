@@ -1,0 +1,227 @@
+# Who may change a setting?|1|1
+The temperature logger has an alarm threshold of 8 degrees Celsius. In one test a technician requests 4 degrees. In a second test with the same initial setting, a visitor asks for 4 degrees. The two messages contain exactly the same number. The device needs one more piece of information to decide what to do.
+## Follow the write
+Start with the effect you care about. The logger stores a threshold in a settings register, a small piece of storage with a specific job. Firmware is the program that reads requests and decides when to write that register. Hardware includes the register, the wires that carry the new value and the logic that enables the write. A correct check in one program helps only if every path to the register respects it.
+Draw a line between the request and the device that accepts it. This is a trust boundary. The number may cross that line as data. A claim of authority needs independent evidence. For this chapter a service switch provides that evidence. Later we will ask what happens to the switch state after a reset.
+## Three different promises
+Confidentiality concerns who can read stored measurements. Integrity concerns who can change the threshold and whether changes are detectable. Availability concerns whether the alarm still works when a request fails. Refusing every write would protect one narrow property while making maintenance impossible.
+A threat model names the asset, the person or event that might affect it, the available paths and the assumptions behind a control. A visitor with a message interface and a technician holding a disconnected board have different opportunities. Our visitor can request a value. Only the model supplies the role bit. No physical access is assumed.
+## Work through a request
+Read 011 from left to right. The visitor lacks service authority, the proposed number is in range and the device is idle. If the program checks only the last two conditions it accepts this request. Now read 111. A repair must still accept this second request. This pair is a more useful test than a hundred copies of a valid service message.
+?A student proposes adding a second range check. Which test should you show them?|Show 011. It passes the range test twice. Compare it with 111 to isolate the missing service decision.
+# Build a decision from bits|3|2
+The permission code 011 looks like a small number. It is also three answers to three different questions. Mixing these interpretations explains many mistakes in embedded programs.
+## Add or combine
+Binary place values double from right to left. The rightmost bit contributes one, the next two, and the next four. Binary 101 therefore represents five. An unsigned three-bit register has eight possible patterns and can represent zero through seven.
+AND produces a one when both inputs are one. OR accepts either or both. Exclusive OR, written XOR, accepts exactly one. NOT reverses a bit. A half adder uses XOR for the low sum and AND for the carry. Adding one and one gives a low zero and a carry of one. Each higher position must add two input bits and the carry from its neighbor. A full adder handles those three inputs. Two half adders can do this by adding the incoming carry to the first low sum and combining the two carry outputs with OR.
+## Where time enters
+Combinational logic responds to present inputs. A multiplexer uses a select signal to choose one of several inputs. A D flip-flop samples its input D at a clock edge and holds that value at Q. A group of flip-flops can hold a word. Feed the incremented word back to the input and you have a counter.
+A finite-state machine stores a state and uses that state together with current inputs to choose what comes next. When drawing a trace, write the old state first. Then calculate the next state. Reading both from the same column can make a correct design look a cycle late.
+## Work with seven
+Increment 111. Each bit becomes zero and passes a carry upward. A wrapping counter stores 000. A saturating counter stays at 111. Ask whether the user needs elapsed events, a limit indication or both before choosing the circuit.
+?Why might a full counter need an extra flag?|The value seven cannot distinguish exactly seven events from a longer history after saturation. A separate overflow flag can record that distinction.
+# A processor reads the logger|6|3,21
+A software instruction can read a temperature, change a register or start an output transfer. To follow it, distinguish the number used as an address from the value stored there.
+## A small map
+The central processing unit fetches an instruction at its program counter, decodes the operation and reads its operands. A register file holds short-lived values. A bus carries addresses, control and data between components. A memory map gives each accessible region a meaning.
+The Cortex-M3 teaching image places its vector table at address zero. The QEMU board model maps random-access memory there [21]. Its test mailbox starts at hexadecimal 0x20000000 in static memory. A normal store changes a word there. At a memory-mapped peripheral address the same kind of store might acknowledge an event. A read may also have side effects. Always identify the region first.
+## Two starting points
+The Cortex-M example takes an initial stack pointer and reset entry from its vector table. The RISC-V exercise starts with a program counter and a register file for the base 32-bit integer instruction set, RV32I. It decodes three addition instructions. Register x0 always reads zero. The model increments the program counter by four for these particular instructions.
+An interrupt lets a processor respond to an event outside its ordinary sequence. The handler needs somewhere to preserve interrupted work. The stack is a last-in, first-out region used for saved state and local data. Its capacity has to include the deepest possible combination of normal calls and interrupts.
+## Count before you reserve
+Suppose four calls each need eight bytes. A 32-byte reserve is exactly full. An interrupt needing another eight bytes now matters even if the deepest routine runs only once a day.
+?Can more frequent polling recover two edges that became one pending bit?|Once the events have merged the bit holds no count. Preserve a count at arrival if every edge matters.
+# Read C alongside assembly|9|19,22
+Open firmware/logger.c and find the assignment to log_words[i]. It looks like a normal array write. The address gives it a special purpose. Another part of the experiment will read the value from the same location.
+## Objects, lifetimes and addresses
+A pointer holds an address associated with a type. Adding one to a pointer to a four-byte word advances four bytes. Indexing that pointer is valid only inside the corresponding region. A structure groups fields under one name, but alignment can introduce padding. Decode stored bytes explicitly when an external format has a fixed layout.
+An automatic local object ordinarily lasts until its block ends. A static object lasts for the program. Dynamic allocation obtains storage at runtime and introduces ownership and failure paths. This small firmware uses fixed storage so you can account for each write.
+The volatile qualifier asks the compiler to preserve observable accesses. It does not make a read followed by a write indivisible. If an interrupt updates a second field between those operations, an old copy can overwrite its change. Assign ownership or use an appropriate synchronization mechanism.
+## Follow one call
+The Arm calling convention for this example passes the first word argument in register r0 and returns the result there. A branch with link saves a return address. The instruction bx lr returns through the link register. At higher optimization the compiler may choose a different sequence for the same comparison.
+In accept, the expression flags & 7 keeps three bits. Subtracting seven from that result gives zero only for the accepted pattern. In the optimized listing count leading zeros and a right shift turn that zero test into a return value. Look for the effect of the instructions together.
+?Why can a source comparison produce no conditional branch?|A compiler can calculate a Boolean value directly from arithmetic or condition codes. Verify all inputs against the returned value.
+# Run the same image twice|11|5,6,21
+A blank terminal tells you almost nothing. The program may be waiting, the modeled serial port may be disconnected or the board may never have left reset. Our logger writes its answers into memory and places a completion word after them.
+## Give the processor a board
+An emulator models instructions and enough of a platform to run a program. The processor type alone cannot tell you where memory begins or which peripherals exist. QEMU uses a named board. Renode can read a platform description that specifies components and their connections.
+For the first comparison the program needs readable vectors at zero and executable memory for code, writable memory at 0x20000000 and a Cortex-M3 instruction set. Choose the MPS2 AN385 machine in QEMU. In firmware/logger.repl, flash names a mapped region. The QEMU board uses static random-access memory (RAM) at zero. Neither execution tests flash retention. The machines differ. The firmware uses their common subset.
+## Locate the last completed operation
+Write a prediction for each of the first eight words. After the program evaluates every permission pattern, it writes 0x53414645 to the ninth word. A row of zeros without that marker is inconclusive. With a marker, a wrong result directs you back to the predicate or the memory layout.
+A debugger can stop a virtual processor and expose its current instruction and registers. A trace preserves an ordered record. For a repeated problem, stop at reset, confirm the stack and instruction address, then inspect the last completed mailbox entry. This narrows the question without relying on elapsed host time.
+?Does agreement between two machines establish the real sensor response time?|Both models can agree on the stored values while using different clocks and peripheral abstractions. Timing requires a separate calibrated test.
+# What survives a power cut?|13|1
+A sample can live in a processor register, a queue and a permanent log during the same second. Each copy has a different lifetime. Identify the copy that must still exist after a restart.
+## Volatile and persistent storage
+Static random-access memory, or SRAM, holds a bit in a circuit while supplied with power. Dynamic random-access memory, or DRAM, uses charge that needs periodic refresh. Both normally lose working data when power is removed. Read-only memory fixes content. One-time programmable memory allows an irreversible configuration under its specified programming rules.
+Electrically erasable programmable read-only memory, usually called EEPROM, often exposes small updates. Flash organizes erase operations in larger blocks. NOR flash commonly supports direct reads of code. NAND flash commonly transfers pages through a controller that handles spare information, errors and unusable blocks. Consult the device specification for the actual unit sizes.
+## Think in blocks
+In our NOR model an erased byte contains eight ones. Programming can clear a one. It cannot restore a zero. If a desired byte needs even one restored bit, save the surrounding block before erasing. A power interruption between erase and restore can otherwise destroy unrelated settings.
+A page may need an error-correcting code in addition to a check on the complete log. A small Hamming code introduces the idea of a syndrome, a pattern of failed checks. The pattern identifies a position only within the assumed error model.
+## Count wear where it occurs
+Twenty-four writes to one cell and six writes each to four cells preserve the same number of updates. They stress individual cells differently. A rotating record also needs a way to identify the latest complete copy.
+?Why keep the old page until the replacement is verified?|If power disappears during programming, a separate committed page provides a known point from which to restart.
+# What is inside a firmware file?|16|7,19
+A student sees an executable file larger than the available flash. Before choosing a bigger part, ask how many of those bytes the processor actually needs.
+## Three representations
+An Executable and Linkable Format file, usually called an ELF file, has a header describing the target and tables describing its contents. Sections organize related bytes for tools. Program headers describe segments a loader can place in memory. A section may occupy space at runtime without storing that many bytes in the file.
+A BIN file in this course is a flat sequence of bytes. Its base address comes from a separate agreement. Intel HEX represents bytes as text records with a length, address, type and checksum. These encodings are useful for different jobs. Comparing their file lengths directly answers very little.
+## Read the map before the code
+The linker script places the vector table at zero followed by instructions and read-only data. A bootloader would normally select, verify and transfer control to a suitable application. Our small reset image starts directly. The update lab supplies the selection logic separately.
+The first four bytes 00 10 00 20 represent 0x20001000 when the least significant byte comes first. That is the initial stack pointer. Start decoding instructions at the reset destination, after accounting for the Thumb bit. Treating the vector table as code produces convincing nonsense.
+?What permission does the memory viewer have?|It displays only the supplied virtual image. Physical collection depends on ownership, device state and authorized interfaces and can alter the state being measured.
+# Read a serial message by eye|19|8
+The display shows A. On a wire the same character is a series of voltage levels held for carefully chosen intervals. Draw ten empty boxes and follow the frame from left to right.
+## Find the first data cell
+A universal asynchronous receiver and transmitter, or UART, uses an agreed rate instead of a shared clock wire. The line rests high in this example. A low start bit establishes the beginning. Eight data bits follow, least significant first. A high stop bit ends this frame.
+The American Standard Code for Information Interchange (ASCII) value for A is 65. Its data bits in time order are 1, 0, 0, 0, 0, 0, 1, 0. Give the first one weight one and the next one weight 64. The sum returns 65. Reading a binary number on paper from left to right would give the opposite ordering.
+## Pay for framing
+At 9600 binary symbols per second, ten symbols occupy about 1.042 milliseconds. A continuous eight-data-bit stream with this framing carries at most 960 characters per second. Add a parity bit and each character needs another interval.
+Even parity chooses an extra bit so that the total number of ones is even. A single flipped bit changes that parity. Two flips preserve it. A receiver can also flag a framing problem when the expected stop level is missing. These conditions say different things about the received frame.
+?A line stays high. Has the sender transmitted repeated ones?|With this framing, a start bit is necessary. A steady high level is consistent with an idle transmitter.
+# Two ways to share a clock|21|8
+A clock line makes the sampling instant visible. It still leaves several questions. Which edge matters? Which device drives the data? How do the two ends agree that a transfer has finished?
+## Separate directions
+The Serial Peripheral Interface, or SPI, commonly uses a controller clock, a select signal and separate outgoing and incoming data lines. MOSI (master out, slave in) labels data from the controller to the peripheral. MISO (master in, slave out) labels the return path. Clock polarity determines the resting level. Clock phase determines which edge captures data.
+Use mode zero here. The clock rests low and the receiver samples on rising edges. Draw a vertical mark at each rise. Assemble the eight outgoing bits and the eight incoming bits separately. Both bytes traveled during the same eight clocks.
+## Share a wire
+On the Inter-Integrated Circuit bus, commonly written I2C, the data line SDA and clock line SCL use pull-ups in the basic open-drain arrangement. Participants pull low or release. A low drive wins. A falling data edge while the clock is high begins a transfer. A rising data edge while high ends it.
+For our seven-bit write address, send seven bits followed by zero. The transmitter releases the data line for the ninth clock. A receiver can acknowledge by pulling low. Some protocol situations deliberately leave the line high, including the end of a read by a controller.
+?Why does a controller compare the driven value with the wire?|A controller releasing a one can observe another controller holding zero. It then yields arbitration while the winning message continues.
+# Follow the test controller|24|9
+A boundary scan design puts storage near selected input and output pins. A chain can shift observations through a serial interface. Before interpreting a shifted bit, find out which register is active.
+## States before data
+The Joint Test Action Group name, JTAG, is commonly used for an interface with a test access port or TAP. The controller samples a test mode select signal (TMS) on a test clock. Its state determines whether a clock selects a path, captures a value, shifts it or updates the selected function.
+The instruction register chooses an operation. A data register supplies the associated path. Capture copies an observation into shift storage. Shift moves the chain one bit. Update transfers the result where the selected operation defines it. A shifted value need not become active immediately.
+## A four-bit example
+Start with 1011. Shift toward the low end and insert a zero at the high end. The outgoing bit is one and the new contents are 0101. Repeat with a known input sequence. Record outgoing bits before changing the stored word.
+Serial Wire Debug, or SWD, uses a different serial debug protocol. A real debugger also depends on device configuration, lifecycle policy and authorization. In manufacturing, development and field service, the allowed operations may differ. Keep debug permissions specific to the intended role and lifecycle.
+?Can a successful TAP trace establish that a product permits memory access?|The trace establishes state transitions in an educational machine. Access depends on other hardware and policy that the exercise does not implement.
+
+# Reconstruct a function you can check|26|7,19
+Imagine receiving two builds of your own program with different file sizes. An engineer claims the larger one must do more work. You have the source, both images and a reproducible way to compare them.
+## Give each byte a role
+Start with the symbol table. It associates names with locations and, in this example, sizes. Find accept and identify its containing section. Convert its address into an offset within that section before asking a disassembler to decode bytes. A disassembler translates instruction encodings into assembly. A decompiler proposes a higher-level expression for the same behavior. Several expressions may lead to identical machine code.
+A control-flow graph groups straight-line instructions into blocks with edges for possible transfers. A cross-reference identifies a possible use of another location. Find the call from reset to accept and trace the return to a store. A printable run in read-only storage without a reference deserves a different interpretation from a string passed to an output routine.
+## Check a reconstruction
+For the optimized function, start with input seven. The mask leaves seven. Subtraction yields zero. Counting leading zeros in a 32-bit zero gives 32. Shifting right five places leaves one. For input six, subtraction yields a word of ones. Its leading-zero count is zero. The result now agrees with the rejected case.
+?Can recovered code reveal the original variable names?|Names may survive in symbols or debugging data. A plausible name invented by a decompiler is a hypothesis. Check the behavior independently.
+# An input can be legal and still not fit|28|4,18
+You have four bytes of space and a message claiming five bytes of data. Decide what should happen to the old setting before writing any C. The answer determines where the first check belongs.
+## Check the whole operation
+A length field describes what the sender claims. It cannot establish how many bytes arrived or how many the destination can hold. Require the claimed length to fit both. If a text field requires a terminating zero, reserve room for it as well. An unbounded string copy gives the destination size no role in that decision.
+For an unsigned counter, perform the capacity test before adding. A byte holding 250 has room for five more. Adding six and converting back to a byte produces zero. Testing that stored result against 255 can no longer reveal what happened.
+## Use different kinds of evidence
+Source review can expose a missing check even if no current test triggers it. A sanitizer adds checks to a compiled program and reports particular errors when the affected path executes. A regression test names a behavior that must continue to hold. Each answers a different question.
+Try lengths zero, one below capacity, exactly capacity and one above. Fill the destination with a recognizable old value first. On refusal compare every byte with its original value. Also check the returned status. A correct error code can hide a partial write.
+?How should a missing sample appear in a report?|Retain its time, mark it invalid and distinguish any cached value from a new observation.
+# Limit the damage of a mistake|31|1,18
+The display task formats measurements. Why can it write the alarm threshold? Start with a list of operations each task needs. Turn the list into a small permission map and test both sides of every boundary.
+## Separate duties
+Least privilege gives a component only the access it needs. A memory protection unit can enforce permissions for configured regions on supported processors. Region sizes, alignment, privilege modes and what happens on a fault all matter. A page diagram alone cannot enforce anything.
+Treat a new configuration as a candidate. Parse it without changing the active record, check ranges and relationships, then commit. Keep validity metadata and a sequence number alongside persistent contents. Detect invalid states explicitly. A default policy that grants access on an unknown state turns an error into a permission.
+## Survive an interrupted write
+Suppose a four-byte setting changes from four copies of eight to four copies of four. An in-place write interrupted after two bytes leaves a mixed record. With two slots the reader continues to use the old one while the writer fills and checks the new one. The small decision about which slot is active now deserves the same care as the data.
+Compiler warnings, bounds diagnostics and stack protection can expose mistakes or limit damage where supported. Keep a record of the actual build flags. A protection that depends on a runtime routine needs that routine in the embedded build.
+?Why keep an authorized write in a negative test suite?|A design that denies everything can pass every refusal test and still fail its service requirement.
+# What a checksum cannot tell you|33|10,20,23
+Two copies of a record have different fingerprints. You know they differ. You still do not know which copy came from the logger. Select the operation by the question you need answered.
+## Choose the evidence
+A cryptographic hash maps bytes to a fixed-length digest. An independently trusted expected digest helps identify a particular record. A message authentication code uses a shared secret to let holders check integrity and origin within that group. Anyone who can create the code needs appropriate authority.
+Symmetric encryption uses shared secret material to protect confidentiality. An authenticated encryption mode also checks integrity of the ciphertext and any associated data. In the exercise the version context is authenticated even though it is not encrypted. The receiver waits for successful verification before using the reading.
+Asymmetric systems separate public and private operations. A digital signature lets a holder of a private signing key endorse a message that others can verify with the corresponding public key. Some other asymmetric schemes support encryption or key agreement. These roles require appropriate algorithms and key management.
+## Follow a key through its life
+Use an established library and an operating system source of cryptographic randomness. Identify where keys are generated, who installs trusted public keys, how replacements arrive and what happens after retirement. A nonce is a per-operation value. For the authenticated encryption mode used here, use a different nonce for each encryption under a given key. Use the original nonce for decryption.
+?Why can a deterministic lesson use fresh keys?|The recorded outcome is the accept or reject decision. It is reproducible even when the ciphertext and signature vary.
+# The update that never finished|35|1,10,20
+The logger receives a correct update, starts it once and loses power. On restart the new file is still there. Has it earned the right to replace the old one?
+## Ask three questions in order
+First establish a root of trust, the initial key and code the design relies on. Each verified component can check the next component before passing control. This sequence is a chain of trust. In the laboratory a freshly generated key pair stands in for provisioning.
+Second, verify what was signed. Serialize the version as four bytes in a fixed order. Append the exact image bytes. Verify the signature over this record and only then interpret the version for policy. A file that was authentic last year may be below today's minimum permitted version.
+Third, distinguish the candidate from the last confirmed image. A verified file can still crash. Trial startup must test the functions needed for safe operation. A successful trial can authorize a durable commitment. Coordinate the version floor with recovery so that the last usable image does not become ineligible prematurely.
+## Investigate the narrow gap
+Version three is confirmed. Version four passes its signature check. The trial begins. Imagine a cut immediately before confirmation. A system that equates verification with confirmation selects four at the next boot. Our policy selects three. The difference concerns the evidence of health, even though the bytes and signature are identical.
+?Which evidence would justify the later switch to four?|A verified candidate meeting version policy, a successful health trial and a durable commit decision. The model assumes the last step is atomic.
+# What the sampler actually sees|38|11
+A colleague sends you a line of zeros and says the source was quiet. Could a changing signal have produced the same samples? Set the sample rate to eight per second and picture a sine wave crossing zero four times a second in each direction.
+## Start with units
+A sample is one recorded value. A sampling frequency of eight hertz means a spacing of one eighth of a second. A tone completing one extra full cycle between observations reaches the same phase at every observation. This ambiguity is called aliasing. Band limiting and a suitable sampling rate help control it.
+Physical equipment can show variations in current, electromagnetic fields and execution time. The observations depend on the implementation, environment, instrument bandwidth and trigger. Our signals use arbitrary amplitude units. We know the generating rule and can repeat the same random noise. A physical instrument would require calibration, uncertainty estimates and a description of the setup.
+## Compare two powers
+A symmetric sequence of positive and negative values can have an average of zero and still carry considerable energy. Square before averaging when estimating mean-square power. Compare signal power with noise power under the same convention. A ratio of one is zero decibels. A ratio of ten is ten decibels.
+?Can a smoother plot rescue information lost to sampling?|Interpolation can draw a curve between points. It cannot choose uniquely between two sources that produced identical samples.
+# How surprising is the difference?|40|11
+Two groups of public sensor readings have different averages. Generate both from the same distribution and you will usually see a difference anyway. We need a scale for judging the size of that difference.
+## Make the comparison explicit
+The mean describes the sample center. Sample variance summarizes squared departures from that center with one degree of freedom spent estimating the mean. Pearson correlation compares paired deviations after scaling each column by its spread. It measures linear association and is undefined for a constant column.
+Welch's two-sample statistic divides a difference in means by its estimated standard error. The two groups may have different variances. Independent observations are essential to the usual calculation. Repeated samples from the same device may need grouping before analysis.
+## Decide what an alarm means
+A null hypothesis specifies a reference case, here equal population means. A false positive is an alarm under that case. Power is the probability of detecting a specified alternative under a stated decision rule. A confidence interval describes uncertainty through a procedure whose repeated-sample coverage depends on its assumptions.
+For two labels coded zero and one, a difference in means and the correlation with that label are mathematically related. Their signs agree whenever both are defined. Computing both on the same readings provides two descriptions of one contrast. The exercises use fictional sensor labels and independent synthetic errors. They make no inference about secret data or a cryptographic implementation.
+?Why retain the null experiments when the effect is obvious?|They reveal how often the rule responds to noise alone. Testing many windows also increases opportunities for a chance alarm.
+# The loop finishes early|43|11
+A logger searches an eight-entry queue for a public event. When the event comes first, the search stops almost immediately. When it comes last, every entry is visited. What can someone infer from the amount of work?
+## Count first, time second
+Counting visited slots gives a deterministic observation tied to the algorithm. Timing a compiled program adds clock resolution, caches, branch prediction, interrupts and scheduling. A change in loop count may have a small effect on elapsed time. Equal counts can still use different addresses and instructions.
+Constant-time programming aims to keep relevant observable behavior independent of sensitive values. Use vetted routines for sensitive operations. A source-level loop with fixed bounds is only one design consideration. Data-dependent branches and memory access can remain after the loop count is fixed.
+## Pair the observations
+The timing model gives two public tasks the same disturbance on each trial. One needs ten ticks and the other sixteen before the disturbance. Their paired difference stays six even when the ranges overlap. With independent disturbances that cancellation would disappear. Choose the comparison before looking at the plot.
+?What does a failed statistical test establish about timing safety?|It describes the evidence under one workload and test. A lack of detected difference cannot establish the absence of other timing effects.
+# A pulse beside a wire|45|11
+A digital line changes level. A nearby trace briefly moves and returns to its former value. The receiving circuit never had a direct connection to the driver. Where might the disturbance come from?
+## Separate the model from the instrument
+Changing electric and magnetic fields can couple between conductors. Geometry, return paths and the speed of a transition matter. Close to a source, the electric and magnetic components can depend strongly on the local structure. Farther away, propagating fields can dominate. Distance alone has little meaning without frequency and source size.
+A near-field probe can reveal localized activity. A spectrum analyzer separates frequency components. An oscilloscope shows variation over time. Each measurement needs a reference, specified bandwidth and known instrument settings. For defensive design, reduce unnecessary loop area, give current a suitable return path and evaluate shielding as part of the assembled system.
+## Model one feature
+Our pickup value is proportional to the change between adjacent samples. A rising edge produces a positive pulse and a falling edge produces a negative one. Averaging can reduce the displayed peak and spread it over more samples. Neither step solves a physical field equation.
+?Which measurement would turn the arbitrary amplitude into volts per meter?|A calibrated field measurement with appropriate equipment, geometry and uncertainty is required. Relabeling a plot cannot supply that evidence.
+# Trace the consequences of a fault|47|12
+An engineer counts a single changed bit and rates the incident as small. In a byte, changing the lowest bit alters a value by one. Changing the highest can alter it by 128. The location and the use of the word matter.
+## Classify the effect
+A transient fault can affect one operation. A permanent fault persists, as when a signal remains at zero. The first question is whether the applied input makes the defect visible. The second is whether the resulting error reaches an output. Detection and recovery are separate events.
+Supply and clock disturbances, electromagnetic interference and radiation can affect electronics. Their physical effects depend on equipment and construction. Our experiments introduce a specified change in a numerical model without representing a physical mechanism.
+## Protect the next action
+A controller with three valid states can store them in two bits. This leaves one unused encoding. If the controller reads that encoding, it should suppress publication, report the condition and recover to a defined state. Also test a change from one valid encoding to another. An illegal-state check alone cannot recognize it.
+?A stuck line caused no differences. What should you inspect first?|Check whether the test ever requested the opposite level. A fault can be present throughout a test without being activated.
+# From a behavior to a circuit|50|12,13
+A sensor holds ready high for three successive clock edges. The logger should count one event. Sketch the ready line and mark the first high sample after a low sample. That mark is the output we want.
+## Describe concurrent work
+A field-programmable gate array, or FPGA, contains configurable logic, storage and routing. A hardware description language expresses connections and behavior. In a register-transfer level description, usually called RTL, clocked storage separates combinational calculations.
+Open hardware/monitor.sv. The always_ff block updates previous and pulse at a rising edge. Nonblocking assignments use the values sampled before the update. This lets pulse compare the current ready input with the earlier stored ready. The always_comb block computes a vote directly from the three current channel inputs.
+## Check the right representation
+A simulator evaluates the description for a sequence of inputs. Synthesis maps it to logic. A post-synthesis check can expose a mismatch in the resulting network. Timing analysis uses delay assumptions and constraints. Routing and physical measurements answer further questions about an implemented device.
+The Python test bench drives inputs before the active edge and reads after the outputs settle. Record both the stimulus and the observed response. A waveform that looks reasonable still needs an explicit check.
+?Why can a high signal lasting two events be counted only once?|With no intervening low sample, both events produce the same observed history as one long event. Use a handshake or a count when separation matters.
+# What will catch the next error?|52|12
+Three copies of a calculation agree. That sounds reassuring until you learn that all three read the same damaged input. A defense needs a stated fault model and a clear response when its assumptions fail.
+## Detection, correction and recovery
+A parity bit detects odd numbers of flips. A single-error-correcting code can identify the changed position within its assumptions. A majority voter can mask one faulty channel among three. The channel disagreement still deserves an alarm because the next fault may change the vote.
+A watchdog observes progress over time. Tie the heartbeat to completed work, define which event wins at the timeout boundary and verify that recovery cannot endlessly repeat a bad action. A fail-safe response depends on the application. For this logger a visible missing record is preferable to publishing a fabricated temperature.
+## Match the defense to the observation
+Integrity checks protect a record under specific assumptions about its reference. Restricted debug permissions reduce the set of permitted operations. Constant-time routines aim to reduce dependence on sensitive inputs. Evaluate each protection against its own failure model. A timing check provides little evidence about persistence after a reset.
+?How can redundancy make failure harder to notice?|The majority can keep the output correct while one channel fails. Preserve disagreement evidence and plan a maintenance response.
+# Ask a question a machine can check|55|2,13
+Write a precise rule for the publish output. While reset is asserted, publication must be low. A colleague claims the controller satisfies it. The input space is small enough to settle that claim exactly.
+## Search for a witness
+An assertion expresses a condition that must hold. An invariant holds in every reachable state under the stated model. A safety property excludes a bad event. One counterexample settles a violated safety claim. Save the inputs and the first failing step, then replay them after the correction.
+Our combinational controller has three binary inputs. Eight assignments exhaust this space. If the publish expression uses only valid and ready, the all-one assignment violates the rule. Adding a reset interlock removes that witness. Also check the valid, ready and reset-low case so that a disconnected output cannot pass unnoticed.
+## Waiting is a different question
+Liveness concerns eventual progress. A pending request cannot force a peripheral to become ready. If the environment guarantees readiness at the third tick, a bounded search can check that deadline. Without such an assumption a history of zeros can extend indefinitely.
+?Does a successful search to depth ten establish unbounded progress?|It checks the chosen bound. A general claim needs an argument about every reachable continuation and explicit assumptions about the environment.
+# Make a failure easy to repeat|57|5,12,15,18
+A report says the logger passed seven tests. Which seven? A missing approval case could conceal a system that denies every request. Let the requirement determine the cases before counting them.
+## Keep the expected decision independent
+For this logger the golden policy is a short statement. Only the all-one input can commit. An independent test can express that as a single comparison with seven. Reusing the implementation as the oracle would reproduce its mistakes.
+A parameterized test runs the same check on named cases. Save the exact case index, inputs, expected outcome and observation. Record the tool version and configuration beside the result. For a signal experiment include the data generator and initialization. For firmware preserve the image and compiler options.
+## Decide what should run when
+A quick check can run on every edit. A scheduled integration job can rebuild firmware, start emulators and run the hardware test bench. Continuous integration is useful when a failure leaves enough evidence for a second person to reproduce it offline. Keep generated results separate from working logs and measured durations.
+?Which is more useful, a coverage number or the missing cases?|Both answer different questions. The fraction summarizes reach. The missing cases show which requirements remain untested.
+# Decide whether to accept the logger|59|1,18
+You receive a folder containing a firmware image, a trace and a reassuring summary. Your task is to decide whether another class can use the logger. Start by defining what that decision would authorize.
+## Build an evidence trail
+Draw the path from request to settings, from sensor to report and from update file to active slot. For each boundary identify the assumption, expected decision and evidence that could show a violation. Confirm that the image inspected is the one used by the emulator. Preserve a checksum to identify that particular file.
+Check a valid transaction alongside a refusal. Compare a complete update with cuts before and after confirmation. Examine the response to an invalid frame. Repeat the public sensor comparison under the null condition. Test one faulty channel and two channels with a common problem. Keep each result tied to its original model.
+## Write the disposition
+A useful finding gives a condition, an observation, a consequence, a proposed correction and a specific retest. For example, a visitor could change the threshold when only value and device state were checked. Require service authority and repeat cases three and seven. Record the corrected outcomes and the remaining assumption about the origin of the role.
+A student can recommend another controlled trial once the relevant defects are corrected. A decision about field use needs a different body of evidence, including hardware, maintenance and operational requirements.
+?Which single score can replace this reasoning?|No aggregate count identifies the severity of the individual failures or the assumptions behind each check. Attach the evidence and give a scoped decision.

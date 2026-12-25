@@ -1,0 +1,482 @@
+[
+  {
+    "lab": 34,
+    "x": 0,
+    "kind": "Library verification",
+    "metric": "Accepted records",
+    "columns": [
+      "case",
+      "changed",
+      "accepted"
+    ],
+    "rows": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        2,
+        1,
+        0
+      ],
+      [
+        3,
+        1,
+        0
+      ],
+      [
+        4,
+        1,
+        0
+      ],
+      [
+        5,
+        1,
+        0
+      ],
+      [
+        6,
+        1,
+        0
+      ],
+      [
+        7,
+        1,
+        0
+      ],
+      [
+        8,
+        1,
+        0
+      ]
+    ],
+    "summary": 1,
+    "details": {}
+  },
+  {
+    "lab": 34,
+    "x": 1,
+    "kind": "Library verification",
+    "metric": "Accepted records",
+    "columns": [
+      "case",
+      "changed",
+      "accepted"
+    ],
+    "rows": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        2,
+        1,
+        0
+      ],
+      [
+        3,
+        1,
+        0
+      ],
+      [
+        4,
+        1,
+        0
+      ],
+      [
+        5,
+        1,
+        0
+      ],
+      [
+        6,
+        1,
+        0
+      ],
+      [
+        7,
+        1,
+        0
+      ],
+      [
+        8,
+        1,
+        0
+      ]
+    ],
+    "summary": 1,
+    "details": {}
+  },
+  {
+    "lab": 34,
+    "x": 2,
+    "kind": "Library verification",
+    "metric": "Accepted records",
+    "columns": [
+      "case",
+      "changed",
+      "accepted"
+    ],
+    "rows": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        2,
+        1,
+        0
+      ],
+      [
+        3,
+        1,
+        0
+      ],
+      [
+        4,
+        1,
+        0
+      ],
+      [
+        5,
+        1,
+        0
+      ],
+      [
+        6,
+        1,
+        0
+      ],
+      [
+        7,
+        1,
+        0
+      ],
+      [
+        8,
+        1,
+        0
+      ]
+    ],
+    "summary": 1,
+    "details": {}
+  },
+  {
+    "lab": 34,
+    "x": 3,
+    "kind": "Library verification",
+    "metric": "Accepted records",
+    "columns": [
+      "case",
+      "changed",
+      "accepted"
+    ],
+    "rows": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        2,
+        1,
+        0
+      ],
+      [
+        3,
+        1,
+        0
+      ],
+      [
+        4,
+        1,
+        0
+      ],
+      [
+        5,
+        1,
+        0
+      ],
+      [
+        6,
+        1,
+        0
+      ],
+      [
+        7,
+        1,
+        0
+      ],
+      [
+        8,
+        1,
+        0
+      ]
+    ],
+    "summary": 1,
+    "details": {}
+  },
+  {
+    "lab": 34,
+    "x": 4,
+    "kind": "Library verification",
+    "metric": "Accepted records",
+    "columns": [
+      "case",
+      "changed",
+      "accepted"
+    ],
+    "rows": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        2,
+        1,
+        0
+      ],
+      [
+        3,
+        1,
+        0
+      ],
+      [
+        4,
+        1,
+        0
+      ],
+      [
+        5,
+        1,
+        0
+      ],
+      [
+        6,
+        1,
+        0
+      ],
+      [
+        7,
+        1,
+        0
+      ],
+      [
+        8,
+        1,
+        0
+      ]
+    ],
+    "summary": 1,
+    "details": {}
+  },
+  {
+    "lab": 34,
+    "x": 5,
+    "kind": "Library verification",
+    "metric": "Accepted records",
+    "columns": [
+      "case",
+      "changed",
+      "accepted"
+    ],
+    "rows": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        2,
+        1,
+        0
+      ],
+      [
+        3,
+        1,
+        0
+      ],
+      [
+        4,
+        1,
+        0
+      ],
+      [
+        5,
+        1,
+        0
+      ],
+      [
+        6,
+        1,
+        0
+      ],
+      [
+        7,
+        1,
+        0
+      ],
+      [
+        8,
+        1,
+        0
+      ]
+    ],
+    "summary": 1,
+    "details": {}
+  },
+  {
+    "lab": 34,
+    "x": 6,
+    "kind": "Library verification",
+    "metric": "Accepted records",
+    "columns": [
+      "case",
+      "changed",
+      "accepted"
+    ],
+    "rows": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        2,
+        1,
+        0
+      ],
+      [
+        3,
+        1,
+        0
+      ],
+      [
+        4,
+        1,
+        0
+      ],
+      [
+        5,
+        1,
+        0
+      ],
+      [
+        6,
+        1,
+        0
+      ],
+      [
+        7,
+        1,
+        0
+      ],
+      [
+        8,
+        1,
+        0
+      ]
+    ],
+    "summary": 1,
+    "details": {}
+  },
+  {
+    "lab": 34,
+    "x": 7,
+    "kind": "Library verification",
+    "metric": "Accepted records",
+    "columns": [
+      "case",
+      "changed",
+      "accepted"
+    ],
+    "rows": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        2,
+        1,
+        0
+      ],
+      [
+        3,
+        1,
+        0
+      ],
+      [
+        4,
+        1,
+        0
+      ],
+      [
+        5,
+        1,
+        0
+      ],
+      [
+        6,
+        1,
+        0
+      ],
+      [
+        7,
+        1,
+        0
+      ],
+      [
+        8,
+        1,
+        0
+      ]
+    ],
+    "summary": 1,
+    "details": {}
+  }
+]

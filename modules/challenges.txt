@@ -1,0 +1,49 @@
+# One wrong register write
+A library checkout station keeps a flag for an open door and another for an item in transit. A 1 means active. Both start at zero. Two tasks each read both flags, alter their own local copy and replace the entire register. Starting from zero, the door task would write the binary value 10 and the transport task would write 01. Both events have occurred and neither has been cleared.
+## Challenge
+Which final values are possible when each task reads before it writes? Give a schedule that loses each event. Design a rule that preserves both. Then explain how a test could pass a faulty program.
+## Worked solution
+When both reads precede either write, the last writer replaces the entire earlier value. Writing 10 then 01 loses the door event. Reversing the two writes loses the transport event. These are the only outcomes when both copies start at zero.
+If each task sets its own bit in the value it reads, completing one task before the other reads gives 11. The second task then sees the first change and preserves it. These two serial schedules explain why a test can succeed even if the program allows the unsafe interleaving.
+## State the assumption
+The values 10 and 01 above describe writes from the initial zero value. A task that always wrote a constant would lose an event even in a serial schedule. Require each update to read, change and write as one indivisible action relative to the other updater. Check every order permitted by the implementation, including an interruption between the read and write. Use Lab 10 to explain the distinction.
+
+# A label printer with a finite queue
+A warehouse printer starts empty and can hold two waiting labels. At ticks 0, 1, 2 and 3, the numbers of incoming labels are 2, 1, 0 and 2. One waiting label can leave at each of ticks 1, 2 and 3. A label counts as waiting until it leaves. If a new label would exceed capacity, the printer rejects it immediately.
+## Challenge
+The supplier promises no losses because the four ticks bring five arrivals and allow three departures. Test the promise with departures first, then with arrivals first. Find the smallest capacity that makes the promise true for both orders.
+## Worked solution
+With departures first, tick 0 ends with two labels. At tick 1 one leaves and one arrives. At tick 2 one leaves. At tick 3 the last waiting label leaves before two arrive. The ending counts are 2, 2, 1 and 2. Every arrival succeeds.
+With arrivals first and only two places, tick 1 rejects its new label before serving one. Tick 2 empties the queue. At tick 3 two enter before one leaves. The ending counts are 2, 1, 0 and 1. One label was lost despite the smaller final count.
+## Prove the bound
+In an unlimited queue with arrivals first, the largest instantaneous count is three at ticks 1 and 3. Three places therefore suffice. Tick 1 alone proves that two cannot guarantee success. A log of ending counts misses both peaks. Label the point of observation when comparing the result with Lab 08.
+
+# A power cut during a ticket sale
+A ticket machine must issue at most one ticket for each sale number. It records a pending sale, tells the printer to print, then records completion. A restart preserves the sale record but erases memory. The printer initially keeps no history accessible to the machine.
+## Challenge
+The restart record says pending. Can software guarantee that a paid customer receives one ticket and never receives two? Give two histories that force different choices. Propose an additional observation that would separate them.
+## Worked solution
+The first power cut occurs before the printer receives the command. The second occurs after it prints but before the machine records completion. Both leave an identical pending record. Reprinting serves the first customer but duplicates the second ticket. Suppressing the retry avoids duplication but leaves the first customer without a ticket.
+## Change the contract
+A printer that durably associates a unique sale number with a completed job and can recognize repeated requests might support a retry. Its contract must settle what happens if power fails between marking the job and producing the physical ticket. A durable software flag alone does not settle that question.
+An alternative service policy holds an uncertain sale for reconciliation. It prevents an automatic duplicate at the price of delayed service. State which guarantee has been relaxed. Compare the distinction between a successful trial and a durable record with Lab 37.
+
+# Two clocks on a sorting line
+Two controllers record when a parcel passes each gate. The second timestamp is 8 milliseconds later than the first. Each clock can differ from a common reference by at most 3 milliseconds in either direction. Treat those individual bounds as exact limits. The requirement is a transit time of at most 10 milliseconds.
+## Challenge
+Does the observation establish compliance? Find the largest common error bound for each clock that would settle the question if the observed gap stays at 8 milliseconds. Consider separately what happens when both events use the same clock with a fixed offset.
+## Worked solution
+A fast first clock and slow second clock can hide 6 milliseconds. The true interval can reach 14 milliseconds. The opposite errors can reduce it to 2 milliseconds. Either endpoint is attainable. The data permit a duration on either side of the limit.
+Only 2 milliseconds of margin remain. If the two independent error bounds are equal, each may contribute at most 1 millisecond to guarantee a true interval no greater than 10. This includes equality. No averaging is justified by the given bounds.
+## Compare instruments
+With one clock and a constant offset, subtraction cancels the offset. Drift, timestamp quantization or a change of clock would require separate limits. To investigate the two-clock system, record a shared event on both devices and keep track of how far apart such checks occur. Contrast this bound with the sampling uncertainty studied in Chapter 17.
+
+# A shared error in two inspections
+Two packaging stations compare a carton label with a dispatch record. Both stations obtain the expected label from one shared file. A manager says two agreeing stations establish correctness. The acceptance rule concerns the actual order placed by the customer.
+## Challenge
+Describe a failure that both stations miss. Evaluate a proposed third station that uses the same file and the same comparison program. Construct the smallest set of yes or no observations needed to separate a wrong shared file from a single faulty station in the simplified model below.
+## Model and solution
+Assume exactly one of three faults. Either the shared file is wrong and both stations agree with it, station A alone gives a wrong label, or station B alone gives a wrong label. A trusted order record is available independently. Compare each station's proposed label with that record.
+Two mismatches identify the shared-file case under the assumptions. A mismatch only at A or only at B identifies the corresponding station. One yes or no comparison has only two possible results and cannot distinguish three cases. The two observations are sufficient and necessary.
+## Try to break the conclusion
+A third station using the same file can reproduce the common error. If both stations can fail independently at once, two mismatches no longer uniquely identify the file. Check the file against the order itself and preserve its revision number. In Lab 54, ask which errors change the voted value while leaving agreement intact.

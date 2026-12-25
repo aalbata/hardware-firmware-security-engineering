@@ -1,0 +1,498 @@
+[
+  {
+    "lab": 14,
+    "x": 0,
+    "kind": "Behavioral simulation",
+    "metric": "Syndrome",
+    "columns": [
+      "position",
+      "stored",
+      "read",
+      "corrected"
+    ],
+    "rows": [
+      [
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        1,
+        1,
+        1
+      ],
+      [
+        4,
+        0,
+        0,
+        0
+      ],
+      [
+        5,
+        1,
+        1,
+        1
+      ],
+      [
+        6,
+        0,
+        0,
+        0
+      ],
+      [
+        7,
+        1,
+        1,
+        1
+      ]
+    ],
+    "summary": 0,
+    "details": {
+      "restored": true,
+      "page_bytes": 16,
+      "erase_pages": 4
+    }
+  },
+  {
+    "lab": 14,
+    "x": 1,
+    "kind": "Behavioral simulation",
+    "metric": "Syndrome",
+    "columns": [
+      "position",
+      "stored",
+      "read",
+      "corrected"
+    ],
+    "rows": [
+      [
+        1,
+        1,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        1,
+        1,
+        1
+      ],
+      [
+        4,
+        0,
+        0,
+        0
+      ],
+      [
+        5,
+        1,
+        1,
+        1
+      ],
+      [
+        6,
+        0,
+        0,
+        0
+      ],
+      [
+        7,
+        1,
+        1,
+        1
+      ]
+    ],
+    "summary": 1,
+    "details": {
+      "restored": true,
+      "page_bytes": 16,
+      "erase_pages": 4
+    }
+  },
+  {
+    "lab": 14,
+    "x": 2,
+    "kind": "Behavioral simulation",
+    "metric": "Syndrome",
+    "columns": [
+      "position",
+      "stored",
+      "read",
+      "corrected"
+    ],
+    "rows": [
+      [
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        2,
+        0,
+        1,
+        0
+      ],
+      [
+        3,
+        1,
+        1,
+        1
+      ],
+      [
+        4,
+        0,
+        0,
+        0
+      ],
+      [
+        5,
+        1,
+        1,
+        1
+      ],
+      [
+        6,
+        0,
+        0,
+        0
+      ],
+      [
+        7,
+        1,
+        1,
+        1
+      ]
+    ],
+    "summary": 2,
+    "details": {
+      "restored": true,
+      "page_bytes": 16,
+      "erase_pages": 4
+    }
+  },
+  {
+    "lab": 14,
+    "x": 3,
+    "kind": "Behavioral simulation",
+    "metric": "Syndrome",
+    "columns": [
+      "position",
+      "stored",
+      "read",
+      "corrected"
+    ],
+    "rows": [
+      [
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        1,
+        0,
+        1
+      ],
+      [
+        4,
+        0,
+        0,
+        0
+      ],
+      [
+        5,
+        1,
+        1,
+        1
+      ],
+      [
+        6,
+        0,
+        0,
+        0
+      ],
+      [
+        7,
+        1,
+        1,
+        1
+      ]
+    ],
+    "summary": 3,
+    "details": {
+      "restored": true,
+      "page_bytes": 16,
+      "erase_pages": 4
+    }
+  },
+  {
+    "lab": 14,
+    "x": 4,
+    "kind": "Behavioral simulation",
+    "metric": "Syndrome",
+    "columns": [
+      "position",
+      "stored",
+      "read",
+      "corrected"
+    ],
+    "rows": [
+      [
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        1,
+        1,
+        1
+      ],
+      [
+        4,
+        0,
+        1,
+        0
+      ],
+      [
+        5,
+        1,
+        1,
+        1
+      ],
+      [
+        6,
+        0,
+        0,
+        0
+      ],
+      [
+        7,
+        1,
+        1,
+        1
+      ]
+    ],
+    "summary": 4,
+    "details": {
+      "restored": true,
+      "page_bytes": 16,
+      "erase_pages": 4
+    }
+  },
+  {
+    "lab": 14,
+    "x": 5,
+    "kind": "Behavioral simulation",
+    "metric": "Syndrome",
+    "columns": [
+      "position",
+      "stored",
+      "read",
+      "corrected"
+    ],
+    "rows": [
+      [
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        1,
+        1,
+        1
+      ],
+      [
+        4,
+        0,
+        0,
+        0
+      ],
+      [
+        5,
+        1,
+        0,
+        1
+      ],
+      [
+        6,
+        0,
+        0,
+        0
+      ],
+      [
+        7,
+        1,
+        1,
+        1
+      ]
+    ],
+    "summary": 5,
+    "details": {
+      "restored": true,
+      "page_bytes": 16,
+      "erase_pages": 4
+    }
+  },
+  {
+    "lab": 14,
+    "x": 6,
+    "kind": "Behavioral simulation",
+    "metric": "Syndrome",
+    "columns": [
+      "position",
+      "stored",
+      "read",
+      "corrected"
+    ],
+    "rows": [
+      [
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        1,
+        1,
+        1
+      ],
+      [
+        4,
+        0,
+        0,
+        0
+      ],
+      [
+        5,
+        1,
+        1,
+        1
+      ],
+      [
+        6,
+        0,
+        1,
+        0
+      ],
+      [
+        7,
+        1,
+        1,
+        1
+      ]
+    ],
+    "summary": 6,
+    "details": {
+      "restored": true,
+      "page_bytes": 16,
+      "erase_pages": 4
+    }
+  },
+  {
+    "lab": 14,
+    "x": 7,
+    "kind": "Behavioral simulation",
+    "metric": "Syndrome",
+    "columns": [
+      "position",
+      "stored",
+      "read",
+      "corrected"
+    ],
+    "rows": [
+      [
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        1,
+        1,
+        1
+      ],
+      [
+        4,
+        0,
+        0,
+        0
+      ],
+      [
+        5,
+        1,
+        1,
+        1
+      ],
+      [
+        6,
+        0,
+        0,
+        0
+      ],
+      [
+        7,
+        1,
+        0,
+        1
+      ]
+    ],
+    "summary": 7,
+    "details": {
+      "restored": true,
+      "page_bytes": 16,
+      "erase_pages": 4
+    }
+  }
+]

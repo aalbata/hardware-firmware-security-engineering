@@ -1,0 +1,61 @@
+objective,chapter,lab,action,evidence,test,questions,chapter_concept,chapter_case
+M01.L01,1,1,Explain unsafe writes as guard mask changes.,results/raw/01.json,test_models.py::test_lab[01],1..8,481,506
+M01.L02,1,2,Explain stale ticks as reset offset changes.,results/raw/02.json,test_models.py::test_lab[02],9..16,481,506
+M02.L03,2,3,Explain carries as operand a changes.,results/raw/03.json,test_models.py::test_lab[03],17..24,482,507
+M02.L04,2,4,Explain register changes as selection pattern changes.,results/raw/04.json,test_models.py::test_lab[04],25..32,482,507
+M02.L05,2,5,Explain ticks to wrap as initial count changes.,results/raw/05.json,test_models.py::test_lab[05],33..40,482,507
+M03.L06,3,6,Explain final x2 as immediate changes.,results/raw/06.json,test_models.py::test_lab[06],41..48,483,508
+M03.L07,3,7,Explain frames beyond limit as extra calls changes.,results/raw/07.json,test_models.py::test_lab[07],49..56,483,508
+M03.L08,3,8,Explain merged arrivals as masked ticks changes.,results/raw/08.json,test_models.py::test_lab[08],57..64,483,508
+M04.L09,4,9,Explain decoded word as start offset changes.,results/raw/09.json,test_models.py::test_lab[09],65..72,484,509
+M04.L10,4,10,Explain new register as field value changes.,results/raw/10.json,test_models.py::test_lab[10],73..80,484,509
+M05.L11,5,11,Explain wait ticks as ready tick changes.,results/raw/11.json,test_models.py::test_lab[11],81..88,485,510
+M05.L12,5,12,Explain distinct phases as interval less one changes.,results/raw/12.json,test_models.py::test_lab[12],89..96,485,510
+M06.L13,6,13,Explain wrong bits as initial low bits changes.,results/raw/13.json,test_models.py::test_lab[13],97..104,486,511
+M06.L14,6,14,Explain syndrome as flip position changes.,results/raw/14.json,test_models.py::test_lab[14],105..112,486,511
+M06.L15,6,15,Explain peak rotated writes as write batches changes.,results/raw/15.json,test_models.py::test_lab[15],113..120,486,511
+M07.L16,7,16,Explain text bytes as build selector changes.,results/raw/16.json,test_models.py::test_lab[16],121..128,487,512
+M07.L17,7,17,Explain ones in plane as bit plane changes.,results/raw/17.json,test_models.py::test_lab[17],129..136,487,512
+M07.L18,7,18,Explain failed records as changed byte number changes.,results/raw/18.json,test_models.py::test_lab[18],137..144,487,512
+M08.L19,8,19,Explain decoded byte as letter offset changes.,results/raw/19.json,test_models.py::test_lab[19],145..152,488,513
+M08.L20,8,20,Explain parity alarm as changed bits changes.,results/raw/20.json,test_models.py::test_lab[20],153..160,488,513
+M09.L21,9,21,Explain reply byte as command offset changes.,results/raw/21.json,test_models.py::test_lab[21],161..168,489,514
+M09.L22,9,22,Explain acknowledged as address offset changes.,results/raw/22.json,test_models.py::test_lab[22],169..176,489,514
+M09.L23,9,23,Explain remaining senders as address offset changes.,results/raw/23.json,test_models.py::test_lab[23],177..184,489,514
+M10.L24,10,24,Explain clocks to reset as start index offset changes.,results/raw/24.json,test_models.py::test_lab[24],185..192,490,515
+M10.L25,10,25,Explain new register as input nibble changes.,results/raw/25.json,test_models.py::test_lab[25],193..200,490,515
+M11.L26,11,26,Explain printable runs as minimum length less one changes.,results/raw/26.json,test_models.py::test_lab[26],201..208,491,516
+M11.L27,11,27,Explain instruction count as build selector changes.,results/raw/27.json,test_models.py::test_lab[27],209..216,491,516
+M12.L28,12,28,Explain excess bytes as length less one changes.,results/raw/28.json,test_models.py::test_lab[28],217..224,492,517
+M12.L29,12,29,Explain stored total as increment changes.,results/raw/29.json,test_models.py::test_lab[29],225..232,492,517
+M12.L30,12,30,Explain stale value as failure tick changes.,results/raw/30.json,test_models.py::test_lab[30],233..240,492,517
+M13.L31,13,31,Explain wrong permissions as write mask changes.,results/raw/31.json,test_models.py::test_lab[31],241..248,493,518
+M13.L32,13,32,Explain mixed record as completed steps changes.,results/raw/32.json,test_models.py::test_lab[32],249..256,493,518
+M14.L33,14,33,Explain different digest bits as appended byte changes.,results/raw/33.json,test_models.py::test_lab[33],257..264,494,519
+M14.L34,14,34,Explain accepted records as bit position changes.,results/raw/34.json,test_models.py::test_lab[34],265..272,494,519
+M15.L35,15,35,Explain accepted cases as signed version changes.,results/raw/35.json,test_models.py::test_lab[35],273..280,495,520
+M15.L36,15,36,Explain eligible versions as minimum version changes.,results/raw/36.json,test_models.py::test_lab[36],281..288,495,520
+M15.L37,15,37,Explain restart version as completed steps changes.,results/raw/37.json,test_models.py::test_lab[37],289..296,495,520
+M16.L38,16,38,Explain folded frequency in hz as frequency less one changes.,results/raw/38.json,test_models.py::test_lab[38],297..304,496,521
+M16.L39,16,39,Explain power ratio in db as amplitude less one changes.,results/raw/39.json,test_models.py::test_lab[39],305..312,496,521
+M17.L40,17,40,Explain pearson correlation as group offset in quarters changes.,results/raw/40.json,test_models.py::test_lab[40],313..320,497,522
+M17.L41,17,41,Explain welch t statistic as group offset in quarters changes.,results/raw/41.json,test_models.py::test_lab[41],321..328,497,522
+M17.L42,17,42,Explain null alarms as cutoff index changes.,results/raw/42.json,test_models.py::test_lab[42],329..336,497,522
+M18.L43,18,43,Explain early visits as marker position changes.,results/raw/43.json,test_models.py::test_lab[43],337..344,498,523
+M18.L44,18,44,Explain range overlap in ticks as jitter radius changes.,results/raw/44.json,test_models.py::test_lab[44],345..352,498,523
+M19.L45,19,45,Explain peak pickup as coupling index changes.,results/raw/45.json,test_models.py::test_lab[45],353..360,499,524
+M19.L46,19,46,Explain filtered peak as window less one changes.,results/raw/46.json,test_models.py::test_lab[46],361..368,499,524
+M20.L47,20,47,Explain maximum absolute error as bit index changes.,results/raw/47.json,test_models.py::test_lab[47],369..376,500,525
+M20.L48,20,48,Explain exposing inputs as stuck bit changes.,results/raw/48.json,test_models.py::test_lab[48],377..384,500,525
+M20.L49,20,49,Explain published samples as fault tick changes.,results/raw/49.json,test_models.py::test_lab[49],385..392,500,525
+M21.L50,21,50,Explain rising pulses as extra high ticks changes.,results/raw/50.json,test_models.py::test_lab[50],393..400,501,526
+M21.L51,21,51,Explain first vote as pattern xor mask changes.,results/raw/51.json,test_models.py::test_lab[51],401..408,501,526
+M22.L52,22,52,Explain resets as second beat offset changes.,results/raw/52.json,test_models.py::test_lab[52],409..416,502,527
+M22.L53,22,53,Explain missed nonzero masks as width less one changes.,results/raw/53.json,test_models.py::test_lab[53],417..424,502,527
+M22.L54,22,54,Explain wrong votes as fault mask changes.,results/raw/54.json,test_models.py::test_lab[54],425..432,502,527
+M23.L55,23,55,Explain violating assignments as interlock selector changes.,results/raw/55.json,test_models.py::test_lab[55],433..440,503,528
+M23.L56,23,56,Explain waiting under assumption as depth less one changes.,results/raw/56.json,test_models.py::test_lab[56],441..448,503,528
+M24.L57,24,57,Explain coverage percent as last executed case changes.,results/raw/57.json,test_models.py::test_lab[57],449..456,504,529
+M24.L58,24,58,Explain regressions as candidate mask changes.,results/raw/58.json,test_models.py::test_lab[58],457..464,504,529
+M25.L59,25,59,Explain committed versions as incident mask changes.,results/raw/59.json,test_models.py::test_lab[59],465..472,505,530
+M25.L60,25,60,Explain findings as incident mask changes.,results/raw/60.json,test_models.py::test_lab[60],473..480,505,530

@@ -1,0 +1,308 @@
+# 01|Which checks did the designer leave out?
+A technician tests three requests. The logger accepts cases 3 and 7 and refuses case 1. She concludes that it checks both validity and idleness. Does her evidence actually identify the rule?
+Write each case as three bits in the order service, valid, idle. Use only the family of rules available in Lab 01. A selected condition must be true. An unselected condition places no restriction on the request. Find every rule that fits, then choose one more request that separates them.
+## Worked solution
+Case 3 is 011. Since the request succeeded without service authority, the device cannot require service. Case 1 is 001. It differs from case 3 only in validity. Refusal therefore tells us that the validity check is present.
+All three requests have idle equal to one. An idle check would succeed every time, and its absence would produce exactly the same observations. Both mask 2, which requires validity alone, and mask 3, which also requires idle, fit.
+## One informative request
+Use case 2, or 010. Its value is valid and the device is busy. Mask 2 accepts and mask 3 refuses. Run both settings and read the accepted column. Another trial of case 7 would leave the uncertainty intact.
+## What remains unknown
+Identifying the implemented rule does not make it acceptable. Both candidates allow a visitor to change a setting. Test the intended mask 7 on cases 2, 3 and 7. Only the last should succeed. The exercise assumes that each supplied bit accurately represents its condition.
+
+# 02|A counter that went backward
+A three-bit counter reads 6 before an inspection and 1 afterward. Each event adds one. A separate clock limits the number of events between inspections to ten. There was no reset. How many events occurred? Would the same argument work if the clock allowed eleven?
+## Worked solution
+List the displayed values after each event. Starting at 6, the counter visits 7, then 0, then 1. The first possible answer is three. The next visit to 1 requires a complete turn through eight further values, so it would take eleven events. The ten-event limit rules that out.
+At a limit of eleven, both histories fit. Reading the last value again gives no information about which history occurred. A single flag saying that a wrap occurred is also insufficient. Both histories cross zero at least once.
+## Choose a representation
+Check Lab 05 at x = 6. After three ticks the wrapping column reads 1. The saturating column reads 7 and stays there. Saturation is useful for a question such as whether a limit has ever been reached. It cannot tell you exactly how many events followed.
+## Design a guarantee
+For a guarantee that works at every starting value, arrange inspections so that at most seven events can occur between them. The eight possible counts, zero through seven, end at eight different readings. Allow eight and the initial reading could mean either no events or a full turn. This guarantee also depends on detecting resets between inspections.
+
+# 03|How much waiting space is enough?
+A sensor produces one event at ticks 1, 3 and 6. Service is disabled before tick 6. It can remove one event per tick beginning at tick 6. The design must preserve all three events. Decide whether a queue with space for two is sufficient.
+Before calculating, state which operation takes place first when an arrival and service share a tick. Lab 08 records an arrival before service. Use that convention first.
+## Worked solution
+After ticks 1 and 3 there are one and two waiting events. Nothing leaves before tick 6. At the beginning of tick 6 a third place is needed. Service then removes one and leaves two. Ticks 7 and 8 empty the queue.
+A record taken only at the end of each tick never shows more than two events. Sizing the queue from those records would lose an event at tick 6. With the stated ordering, three places are necessary and sufficient for this trace.
+## Change the ordering
+Suppose an old item can depart just before the new arrival at tick 6. Occupancy falls from two to one and returns to two. Two places now suffice. A real implementation would need to guarantee that ordering when full.
+## Compare with the model
+Lab 08 uses one pending bit. At x = 6 the arrivals at 3 and 6 both find it set. One service occurs and two arrivals merge. Replacing the bit with a count can preserve multiplicity. If each event carries a different reading, the design also needs somewhere to keep those readings.
+
+# 04|When two correct writes lose an update
+A register starts at 0xB4. The logger must set its three low bits to 3 while a separate routine sets bit 6. Both routines read the old byte, edit their own field and write a complete byte. Predict the intended result and the two results that can occur if both reads finish before either write.
+## Worked solution
+Write 0xB4 as 10110100. Clearing the three low bits leaves 10110000. Inserting 011 gives 10110011, or 0xB3. This is the masked result in Lab 10 at x = 3.
+Bit 6 has weight 64. Setting it in the original byte gives 11110100, or 0xF4. Applying both edits to one current value would give 11110011, or 0xF3.
+## Reconstruct the two schedules
+If the logger writes 0xB3 and the second routine then writes its saved 0xF4, the low field reverts to 4. Reverse the writes and the byte ends at 0xB3. The request to set bit 6 has disappeared.
+The masks can be correct in both routines. The lost information comes from using an old copy as the basis of the last write.
+## Specify a repair
+In this paper design, give one routine exclusive ownership from its read through its write. The next routine must reread the resulting byte. Test both orders and require 0xF3 each time. Lab 10 checks a single field edit. Establishing exclusive ownership would need a separate scheduling test.
+
+# 05|How soon must the logger notice?
+A device becomes ready at an unknown integer tick and stays ready. The logger polls at ticks 0, 3, 6 and 9. A requirement says the logger must notice readiness within two ticks. Another says it must collect every ready indication, even if an indication lasts only one tick. Can the same evidence support both requirements?
+## Worked solution
+Split the possible arrival times into three groups. Arrival on a poll gives zero delay. Arrival one tick after a poll gives two ticks of waiting. Arrival two ticks after a poll gives one. In Lab 11 the eight settings therefore give delays of 0, 2, 1, 0, 2, 1, 0 and 2 ticks.
+The largest delay is two ticks. This supports the first requirement for the modeled range. It also explains why a run that happens to start on a poll would give an optimistic estimate.
+## A counterexample
+Let ready be high at tick 1 only. Both the poll at 0 and the poll at 3 see a low input. The record is identical to one in which ready never became high. Lab 11 cannot generate that short indication because it holds ready high.
+## Revise the interface
+One option is to retain an indication until the logger acknowledges it. Ask what should happen if another indication arrives while the first is waiting. Lab 08 gives a reason to specify a count or a queue when the events must remain distinct.
+
+# R1|What would count as a successful repair?
+An inspection team reports that it repaired the logger by requiring the service bit on every write. The team shows one refused visitor request and a screenshot of a quiet alarm. Decide whether a successful repair has been demonstrated. Design a short acceptance test that a second team could repeat.
+## Worked solution
+Begin with the failure the repair is meant to prevent. Use a valid value and an idle device. Lab 01 at x = 3 accepts case 3 and case 7. At x = 7 it refuses case 3 and still accepts case 7. The second result matters because a device that refuses every write would pass the visitor test alone.
+## Start a fresh session
+A correct decision can use an obsolete permission. Grant service at tick 0, reset at tick 2 and make the same request immediately after reset. In Lab 02 at x = 1 the sticky copy remains high for ticks 2 through 9. The cleared copy is low for those eight ticks. Specify which copy reaches the decision.
+## Inspect the observation path
+A quiet display can also mean that a short indication went unobserved. With polls at 0 and 3, an indication confined to tick 1 would disappear. For the acceptance test, record the write decision directly at the event, along with the supplied role, reset history and requested value.
+## Decision
+Accept the change to the three-input rule under the supplied inputs. Keep the complete repair open until one connected test demonstrates that reset clears the actual permission used by that rule. The three separate models motivate this test. None connects the entire path.
+
+# 06|Can a spare cell buy another month?
+A classroom logger has four cells. Each cell may receive six writes during the exercise. The logger saves one update a day for 24 days. A designer claims that rotating the writes leaves enough capacity for one more day because some cells must still be fresh. Decide whether that claim follows.
+## Worked solution
+Number the cells 0 through 3. On days 1 through 4 each receives one update. After six complete rounds, each has received six. Inspect Lab 15 at x = 4. All 24 writes went to cell 0 under the fixed policy. Rotation puts six in each cell.
+Day 25 must use a cell already at its assumed limit. A different order cannot help. Four groups of six can accommodate only 24 writes in total.
+## A different requirement
+Now suppose the logger must survive the loss of any one cell before the first day. How many cells must it have at installation? After losing one, it still needs four usable cells. Install at least five and rotate over the four that remain. With all five available, the first 24 writes divide into four groups of five and one group of four.
+## State the cost of the simplification
+This calculation counts one cell write per update. A design that also writes a location record after every update has a second source of wear. Draw the write schedule for that record before accepting the lifetime calculation. The six-write limit is an assumption of this exercise.
+
+# 07|Where should a reader look for byte 120?
+A colleague opens the optimized executable, counts 120 bytes from its beginning and reports that the result disagrees with the flat image at offset 120. Is the image damaged? Find the corresponding file position and predict the character stored there before inspecting it.
+## Worked solution
+Use the section rows in Lab 16 at x = 1. The first eight bytes contain vectors. The next 108 contain instructions and related code bytes. The read-only data section therefore starts at address 116 and extends through 123.
+Address 120 is four bytes beyond the start of that section. The section begins at file offset 65,652 in the executable. Move four more bytes, to 65,656. In the flat image the corresponding section starts at offset 116, so the requested byte really is at 120 there.
+## Check the prediction
+The label in the supplied image reads COLD/07. Count from zero. The first four characters occupy positions 116 to 119. The slash occupies 120. Compare that character in the flat image with the byte at position 65,656 in the executable. Both are hexadecimal 2F.
+## A useful boundary
+Position 124 is the first byte beyond this flat image. An executable may still contain information elsewhere in the file. Its presence cannot extend this particular section. Repeat the mapping from the section rows for a different build before reusing any offset.
+
+# 08|How many readings fit before the deadline?
+The logger must send a report in at most 25 milliseconds. It sends 24 characters at 9,600 bits per second. Each character uses one start bit, eight data bits and one stop bit. A colleague proposes adding one parity bit to every character. Decide which design meets the deadline and how much room remains for a pause.
+## Worked solution
+One second contains 1,000 milliseconds. In 25 milliseconds the line can carry 240 bits at this rate. Without parity, 24 groups of ten bits use all 240. The last stop bit finishes exactly at the deadline if transmission begins immediately and characters follow one another without a gap.
+Parity adds 24 more bits. Sending 264 bits takes 27.5 milliseconds. This misses the deadline by 2.5 milliseconds even before any pauses.
+## Work backward from the budget
+With eleven bits per character, 21 complete characters use 231 bits and leave nine bit times. Those nine bit times amount to 0.9375 milliseconds. A twenty-second character would require 242 bits. If the report cannot shrink, the line would need to carry at least 10,560 bits per second with no pauses.
+## Decide what parity buys
+Lab 20 flags the one-bit change and misses the two-bit change. If both must be detected, adding a parity bit fails the reliability requirement as well as the original time budget. Write the two requirements separately before changing the report format.
+
+# 09|Two different meanings of a low wire
+Two traces contain a low data level while a clock is high. One observer calls it an acknowledgment. Another calls it the point where a controller lost arbitration. What information would distinguish these explanations? Reconstruct one example of each.
+## Worked solution
+In Lab 22 choose x = 2. The seven-bit address is 0x4A. Appending a zero for a write gives the transmitted byte 0x94. Read only the rows marked sample. The first eight levels are 1, 0, 0, 1, 0, 1, 0, 0. The ninth is low. Its position identifies the acknowledgment slot. The model reports a response.
+## Reconstruct the contest
+In Lab 23 at x = 3, controller A offers 0x53 and B offers 0x54. Write the bytes as 01010011 and 01010100. They agree through the first five places. In the sixth place A drives zero and B releases the line for one. The observed zero matches A. B sees a different value from the one it intended and withdraws.
+At x = 4 both offer 0x54. Both remain active through the eight positions. The common trace cannot tell an observer how many controllers supplied the same sequence.
+## Minimum record
+Keep the clock position, the current phase of the exchange, each controller's intended level and the observed line. A single sampled low level without these labels cannot establish either explanation.
+
+# 10|What does the first scan tell you?
+A four-bit register initially holds 1011. A student loads 0110, one bit at a time, starting with the least significant bit. The outgoing sequence is 1, 1, 0, 1. The student interprets this as a failed write. Decide which value the sequence describes and propose an independent readback.
+## Worked solution
+Copy the old low bit to the output before shifting. The first incoming zero enters at the left. After the shift the register holds 0101. The next incoming one gives 1010. A second one gives 1101. The last zero gives 0110.
+Lab 25 at x = 6 shows these four register values as 5, 10, 13 and 6. The departing bits came from the initial contents. Read them in reverse order to recover 1011. The output observed during the load is exactly what a correct first scan predicts.
+## Read back without losing the value
+On paper, continue from 0110. Feed each departing low bit back into the high position. The four outputs are 0, 1, 1, 0. The successive states are 0011, 1001, 1100 and 0110. After one full rotation the stored value has returned.
+## Watch the starting state
+Running Lab 25 again initializes the register to 1011. That would repeat the first experiment. A physical readback claim would require evidence that state persisted between the load and readback. The second scan here is a calculation.
+
+# R2|Which bytes crossed the boundary?
+A student sends the seven characters COLD/07 from the supplied flat image to a display. The display shows the correct label. The student concludes that the correct firmware was loaded and that every byte arrived intact. Design a check that makes clear which parts of that claim can be tested.
+## Worked solution
+Begin at the source. For the optimized image, Lab 16 places read-only data at address 116. The seven printable bytes occupy 116 through 122. The section contains eight bytes. The last byte is zero. State whether the format sends seven characters or also sends the terminator.
+## Predict the wire record
+For the ten-bit frames in Lab 19, the seven characters take 70 bit times. At 9,600 bits per second this is about 7.292 milliseconds. Including the terminator takes 80 bit times, or about 8.333 milliseconds. These are calculated transmission times with no gaps.
+Check the first character independently. C has value 67. The set places have weights 64, 2 and 1. In time order the eight data levels are 1, 1, 0, 0, 0, 0, 1, 0. Keep the start and stop levels separate.
+## Decide what to accept
+Compare the number of complete frames with the declared length and compare every decoded byte with the chosen image range. If the display hides a trailing zero, both transmissions could look identical. Even exact agreement proves only that these bytes were conveyed in the proposed test. Two builds could carry the same label. Identify the complete build separately before making a claim about the program.
+
+# 11|Which program is smaller?
+A reviewer says that the optimized build must fit in less memory because the function accept has fewer instructions. The logger team has reserved 112 bytes for the entire flat image. Determine which build fits and explain how both observations can be true.
+## Worked solution
+Count bytes, first within the function. Lab 27 at x = 0 gives seven two-byte instructions and two four-byte instructions. That makes 22 bytes in nine instructions. At x = 1 there are three two-byte instructions and two four-byte instructions. That makes 14 bytes in five instructions.
+The function has shrunk by eight bytes. Now change the boundary of the count. Lab 16 gives code section sizes of 92 and 108 bytes respectively. The rest of that section therefore occupies 70 bytes in the first build and 94 in the second. Its growth of 24 bytes exceeds the saving of eight.
+## Check the whole image
+Add the eight vector bytes and eight read-only bytes to each code size. The two flat images occupy 108 and 124 bytes. The first leaves four bytes free. The second exceeds the reservation by twelve.
+## Explain the decision
+Keep the first build if the 112-byte budget is mandatory and both builds meet the functional requirements. The measurement locates the growth outside accept. Attributing it to one particular optimization would require inspecting the remaining instructions and layout. A count of instructions in one function cannot settle that question.
+
+# 12|Can an error look like a small request?
+A logger has room for 255 bytes. It already holds 250. An incoming record asks to append six more. A proposed implementation stores the total in one unsigned byte and then compares that total with the capacity. Predict the decision and write a rule that can refuse the request before changing any data.
+## Worked solution
+An unsigned byte has 256 different values, from 0 through 255. The exact total is 256. Lab 29 at x = 6 shows that the byte sum is zero. A comparison of that byte with 255 can never report a larger value. The information needed for the decision has already disappeared.
+## Compare before adding
+First verify that the recorded occupancy is between zero and the capacity. There are then five bytes free. Require a nonnegative request no larger than five. With a request of five, the last occupied index will be 254. With six, refuse the whole request and leave the prior occupancy and contents unchanged.
+If the occupancy record itself says 260, stop before subtracting it from 255. An invalid starting state needs its own error response.
+## Test the refusal
+Copy the principle from Lab 28. Preload the destination with recognizable bytes and save a copy. After the rejected request, compare every byte and the reported length with the saved state. Also run the five-byte case and verify the appended data. A routine that always refuses would otherwise pass the preservation test.
+
+# 13|Which copy may the display edit?
+In a proposed extension of the logger, a display may write its own data page and read the current settings. To show progress during an update, a designer suggests letting the display write one status byte on the settings page. Can the three page permissions in Lab 31 express this exception precisely?
+## Worked solution
+Addresses 0 through 3 hold data, 4 through 7 hold code and 8 through 11 hold settings. The display already needs mask 1 for its data. Giving it the settings permission adds 4, producing mask 5.
+Check addresses 8, 9, 10 and 11. All four become writable. Relative to the original policy this produces four disagreements. Even if the proposed policy permits address 8, three unintended permissions remain. No choice of the page mask can separate four addresses that share the same permission bit.
+## Move the boundary
+Suppose a spare byte exists on the data page. Put a request indicator there, keep mask 1 and let the trusted update routine decide whether to act. The routine owns the settings page. It must treat the indicator as a request from the display, never as proof of permission.
+## Test the handoff
+Set the indicator during an incomplete update. In the two-slot example of Lab 32, interrupt after two writes. The selected record should still contain four old bytes. A progress display may reflect work in flight. The selected settings must follow the commit decision.
+
+# 14|A correct record from the wrong journey
+The receiver displays an intact temperature record from yesterday alongside today's shipment. The record passed the library check when it was created. What would the receiving application have to know before it could use that record as evidence about today's shipment?
+## Worked solution
+Separate three questions. Did the record pass verification under the intended key and context? Which shipment did the sender associate with it? Has the receiver already accounted for this reading? A positive answer to the first question leaves the other two open.
+In Lab 34 the accompanying context is the fixed label v1. Inspect row 0 and rows 1 through 8 at one setting. Only the original is accepted. None of those rows carries a shipment number or a sequence history. The experiment therefore cannot demonstrate either association with today's shipment or freshness.
+## Specify the application rule
+For a paper design, bind a shipment identifier and reading number to the authenticated record. Maintain the expected shipment and next number at the receiver. Suppose it expects shipment 12, reading 41. A verified record for shipment 11 remains outside the current shipment. A second copy of reading 40 is already accounted for.
+## Handle a gap
+Reading 42 arrives first. Under a strict in-order rule, hold it and flag the missing 41. A policy that allows reordering needs a way to remember which numbers it has seen. State what happens to that memory after a restart. These are requirements for an extension to the application.
+
+# 15|When should the minimum version change?
+The confirmed slot holds version 3. A version 4 candidate is available. The team proposes raising the minimum permitted version to 4 as soon as verification succeeds. A trial and a separate confirmation must still follow. Find the first interruption that makes this proposal unsafe for recovery.
+## Worked solution
+Trace Lab 37 with a healthy candidate. Writing finishes at step 3. Verification succeeds at step 4. A trial is recorded at step 5. Confirmation first appears at step 6. After step 4 the selected version is still 3.
+Now apply the proposed rule on paper. Power fails just after the minimum is raised at step 4. Version 3 is the only confirmed image, but the new minimum excludes it. Version 4 has yet to pass its trial. Neither image satisfies both requirements.
+## State the invariant
+An invariant is a condition that must remain true after every completed operation. Require at least one confirmed image that meets the current minimum after every interruption.
+Keep the old minimum through the trial. Make the new image recoverably confirmed before raising the minimum. If the two decisions are separate, check the state between them as well. That interval could permit an older version longer than intended.
+## Test both outcomes
+At step 6 compare a healthy and a failed trial. The supplied model selects 4 and 3 respectively. A new persistent minimum would need its own interruption tests. The existing model does not store that extra decision.
+
+# R3|May the old logger return to service?
+An update request arrives while the logger is recording a shipment. Its length is acceptable, the signed candidate is version 4 and the confirmed installation is version 3. A power interruption follows a successful trial. The operator sees version 3 on restart. Decide whether to report a recovery failure.
+## Worked solution
+Ask for the last completed step. A successful trial alone does not identify the durable decision. Lab 37 selects version 3 at step 5 and version 4 at step 6 in the healthy case. For an interruption after step 5 the observed restart is expected. After a completed confirmation at step 6 it demands investigation.
+## Separate evidence at each boundary
+The length check addresses the receiving buffer. A record that fits could still belong to a different shipment. Verification addresses the designated bytes. A verified version can still fall below the installation minimum. A candidate that passes both checks can still fail its trial.
+Keep a separate record of the requested length, verification result, candidate version, applicable minimum, trial outcome and durable selection. Logging only the final version would make several different paths indistinguishable.
+## Make the decision conditional
+If the cut was after step 5 and the minimum remained 3, let the previous confirmed installation resume under the model. Preserve the pending update for review. If the receiving team cannot establish the minimum or confirmation state, record the uncertainty and withhold clearance. A successful restart alone cannot establish compliance with the version policy.
+
+# 16|Can you tell the two tones apart?
+A recorder samples eight times per second. Two proposed signals are sine waves at 2 and 10 hertz with the same amplitude and starting phase. The recorded columns in Lab 38 at x = 1 agree. A student proposes recording for twice as long. Will the extra samples distinguish the signals?
+## Worked solution
+Look at the first interval of one eighth of a second. The slower tone completes one quarter of a turn. The faster one completes one and a quarter turns. The two arrive at the same place on the cycle. After two intervals the faster tone has gained two complete turns. After any whole number of intervals its lead is a whole number of turns.
+At this sampling rate no longer record can separate this particular pair under the stated conditions. The repeated pattern begins 0, 1, 0, -1. Check both columns, including the signs of the nonzero samples.
+## Change the experiment
+Take one additional sample halfway between the first two original samples, at one sixteenth of a second. The slower tone has completed one eighth of a turn. The faster one has completed five eighths. Their predicted amplitudes are approximately +0.707 and -0.707 for a unit sine wave.
+## Bound the inference
+The additional sample separates these two ideal candidates. Its time and the starting phase were known. If either is uncertain, record that uncertainty before interpreting a difference. The eight-hertz trace itself contains no observation at the proposed time.
+
+# 17|Why did the interval move by exactly one?
+A student runs Lab 41 at x = 0 and x = 4. The difference between the two group means rises by one unit, yet the widths of the displayed intervals agree. The student wonders whether the display has reused an old uncertainty estimate. Decide what the two runs imply.
+## Worked solution
+The model uses the same 64 disturbances in both runs. Changing x from 0 to 4 adds one unit to every observation in group one. Group zero is unchanged. The mean of group one rises by one and each deviation from that new mean stays the same. Neither sample variance changes. Each group still contains 32 readings.
+## Check the endpoints
+The recorded differences are -0.065015 and 0.934985. Subtracting gives 1.000000. The first approximate interval runs from -0.51774 to 0.38771. The second runs from 0.48226 to 1.38771. Each endpoint has moved by one. Both displayed widths are 0.90545.
+The first interval includes zero. The second excludes zero under the stated normal approximation. Their equal widths are an expected consequence of the construction.
+## What would count as replication?
+Comparing corresponding observations in these two runs reveals the imposed shift exactly. It cannot show how much that estimate would vary with a new set of disturbances. For that question, generate independent records under a fixed condition, choose a summary in advance and report variation across those records. Replaying the same saved data does not increase the sample size.
+
+# 18|Can two timing ranges overlap without a tie?
+Two simulated routines require 10 and 16 ticks before timing variation is added. In Lab 44 at x = 4 each trial adds the same disturbance to both routines. The possible disturbance is an integer from -4 to 4. Find the overlap of the timing ranges. Then decide whether the two times can agree in the same trial.
+## Worked solution
+The shorter routine can take 6 through 14 ticks. The longer one can take 12 through 20. The common readings are 12, 13 and 14. The summary subtracts the smallest observed long time from the largest observed short time. In this record it gives 14 minus 12, or 2 ticks. The width is two ticks even though the overlap contains three integer readings.
+## Keep the pairing
+A short reading of 13 requires a disturbance of +3. In that trial the long routine takes 19. A long reading of 13 requires a disturbance of -3. In that trial the short routine takes 7. The two readings of 13 belong to different trials.
+Subtract the two columns within any single row. The common disturbance cancels. The difference is six ticks throughout the record.
+## Change one assumption
+If each routine experienced a separate disturbance, +3 on the short routine and -3 on the long one could produce a tie. The displayed experiment cannot estimate the frequency of that outcome. Report whether the observations were paired before using their ranges to make a decision.
+
+# 19|A smaller peak and a longer alarm
+A short disturbance has value 8 at tick 8 and zero at every other tick. The logger reports the mean of the last four inputs, including the current one. One alarm trips when a reported value reaches 5. Another trips after three consecutive reports of at least 2. Predict both alarms before and after filtering.
+## Worked solution
+Without filtering, the first alarm trips at tick 8. The second sees only one qualifying report, so it stays quiet.
+Set x = 3 in Lab 46 for a window of four. The first window containing the disturbance ends at tick 8. The sum is 8 and the mean is 2. The windows ending at ticks 9, 10 and 11 still contain the same input. The window ending at tick 12 no longer contains it.
+## Count duration as well as height
+The peak is now 2, so the first alarm never trips. The second reaches three consecutive reports at tick 10. The filtering has exchanged the outcomes of the two alarm rules.
+Add the reported values over the complete trace. Four reports of 2 give 8, equal to the unfiltered sum. Ending the record at tick 9 would leave a reported sum of only 4.
+## Interpret the total
+These are sums of sampled amplitudes. Physical energy would require a definition of the measured quantity and a different calculation. When evaluating the design, keep enough of the record to see the tail and state which alarm rule the filtered samples will feed.
+
+# 20|Which test inputs are missing?
+A device processes eight-bit values. The test team tries every input from 0 through 15 and reports that a bit permanently held at zero was never observed to be wrong. Lab 48 at x = 4 produces this result. Find the smallest extra input that can expose the fault. Then design a short test for all eight single stuck-low faults.
+## Worked solution
+Bit 4 carries weight 16. Every input from 0 through 15 has a zero there. Forcing that bit low leaves every tested value unchanged. Input 16 should return 16 from a correct identity device. With bit 4 held low, it returns zero.
+## Choose the observation first
+If a tester sees the whole output byte, a single input of 255 exercises all eight positions at once. Each single stuck-low fault removes its own weight from 255. An output of 239, for example, is short by 16 and identifies bit 4 under the stated fault model.
+If the tester records only whether the output was wrong, all eight faults give the same failure indication for input 255. Detection is still possible. Identification now needs more information.
+## Design for a one-bit result
+Test 1, 2, 4, 8, 16, 32, 64 and 128 separately. Each test raises exactly one input bit. A failure identifies the position that could not pass a one. The extra inputs are proposed tests beyond the supplied sweep. Neither design establishes coverage for unrelated arithmetic faults or several interacting defects.
+
+# R4|Is a quiet trace evidence of improvement?
+The logger team adds a moving average to its display. The displayed peak drops from 8 to 1. A report says that the source disturbance has fallen by 87.5 percent and the alarm is more reliable. Review the two claims and propose a comparison that would separate them.
+## Worked solution
+The arithmetic describes the displayed peak. The drop is seven units relative to the original eight. In Lab 46 an eight-sample window produces exactly this result from the same input. The single input of 8 remains. Its contribution appears as eight consecutive reports of 1.
+## Keep an observation before the filter
+Record the input and output on a common time scale. Compare both channels with and without the filter under the same input. Lab 38 shows why the sampling times also matter. Two different continuous signals can agree at every point on one sampling grid.
+## Test both costs of an alarm
+Define the events the alarm must report and the time allowed for a response. Include trials with no event and trials with short events. Count false alarms in the first set and missed or late detections in the second.
+In Lab 42, changing the cutoff from 2 to 3 reduces the number of flags from four to zero in 80 simulated trials without an injected effect. The observed fraction drops from 5 percent to zero. Those trials contain no positive examples from which to estimate missed detections.
+## Decision
+Report the reduced displayed peak. Withhold the claims about the source and the alarm until the input comparison and both kinds of alarm trials are available.
+
+# 21|How wide must the gap be?
+Two requests are meant to produce two pulses. In Lab 50 the first request begins at edge 1. The second begins at edge 8. The detector emits a pulse only when it sees a high sample immediately after a low sample. How long can the first request remain high without hiding the second?
+## Worked solution
+For the pulse at edge 8, the detector needs a low value at edge 7. The first request may therefore occupy edges 1 through 6 inclusive. That is six consecutive high samples. At x = 5, inspect edges 6, 7 and 8. The sampled levels are 1, 0 and 1. The pulses occur at 1 and 8.
+At x = 6 the first request includes edge 7. The sampled sequence now remains high from the first request into the second. Only the pulse at edge 1 survives. A longer request has reduced the event count.
+## Draw a different history
+One long request and two requests with a brief low gap entirely between sampling edges could supply the same sequence of high samples. A detector using only those samples must give the same answer to both histories.
+## Write an interface condition
+Require at least one sampled low level between consecutive requests and ensure that each request reaches a sampling edge. If the sender cannot guarantee these conditions, the two sides could instead exchange an explicit acknowledgment. That design would need a test for a second request arriving before the first acknowledgment.
+
+# 22|When should a voter raise an alarm?
+A display uses three copies of one bit. It presents the majority value and raises an alarm whenever the copies disagree. The operator asks whether the alarm means the displayed value is wrong. Answer for all seven nonzero fault masks in Lab 54, first with equally weighted masks and then with a different fault assumption.
+## Worked solution
+Use a correct bit of zero. Masks 1, 2 and 4 flip one copy. The other two remain zero. All three masks raise an alarm and the majority is correct.
+Masks 3, 5 and 6 flip two copies. They also raise an alarm, but the majority is wrong. Mask 7 flips every copy. The three ones agree, the alarm stays quiet and the majority is wrong. Reversing the intended bit leaves these classifications unchanged.
+## Choose the denominator
+Among the six masks that raise an alarm, three give a wrong vote. Among the four masks that give a wrong vote, three raise an alarm. One half and three quarters answer different questions. Both fractions assume that each nonzero mask has the same weight.
+## Change the assumption
+Suppose the only possible disturbance affects all three copies together. The only nonzero mask in that model is 7. Every such event is silent and wrong. A claim about field performance would need evidence about shared and independent disturbances. The gate truth table supplies neither frequency.
+Use the alarm to trigger investigation of disagreement. A quiet alarm alone cannot certify the displayed value.
+
+# 23|Who made the promise about tick three?
+A specification says that every pending request will be served by tick three. An exhaustive search over three ready bits finds no failure after an assumption is enabled. A reviewer asks whether the controller or its environment supplied the guarantee. Reconstruct the search in Lab 56.
+## Worked solution
+Each tick admits two ready values. There are eight histories of length three. Under the rule that service occurs at the first one, only 000 leaves the request waiting. With no restriction, one counterexample is enough to reject the unconditional claim.
+The assumption fixes the third bit to one. It admits 001, 011, 101 and 111. All four succeed. It also excludes 010, 100 and 110, even though they already received service. A test that reports only zero failures conceals this loss of scope.
+## Weaken the assumption
+It suffices to require at least one ready tick among the three. That admits seven histories and excludes only 000. The controller must still serve on the first ready tick. Check 100 to distinguish it from a controller that ignores early opportunities and checks only the last tick.
+## Allocate responsibility
+Ask the supplier of the ready signal to justify the timing guarantee. If no such promise is available, specify the required behavior for 000. Reporting a timeout may be appropriate, but it is a different outcome from successful service. Count it separately in a requirements test.
+
+# 24|Can four requests diagnose three omissions?
+A controller should require service authority, a valid value and an idle device. Consider four faulty alternatives. Three each omit exactly one of these checks. The fourth always refuses. Choose a small set of requests that distinguishes all four alternatives from the correct design and from one another.
+## Worked solution
+Begin with case 7, where all conditions are true. The correct rule and the three single omissions accept. The always-refusing design fails here. Every other case should be refused by the correct rule.
+Now remove one true condition at a time. Case 3 lacks service authority, case 5 lacks validity and case 6 lacks idleness. Among the alternatives, each is accepted only by the design missing that particular check. In Lab 58 compare masks 3, 5 and 6 with mask 7.
+## Why four are necessary
+The always-refusing design differs from the correct rule only at case 7. Each single omission likewise differs from the correct rule at just one of cases 3, 5 and 6. Leaving out any of those four requests leaves one faulty design indistinguishable from the correct one.
+## Report coverage precisely
+These four requests cover half the eight inputs and detect all four specified alternatives. Lab 57 can instead reach seven inputs while still omitting case 7. Its 87.5 percent input coverage would leave the always-refusing design undetected. A defect confined to case 0 would escape the four-request suite. List the fault assumptions next to the coverage claim.
+
+# 25|Can two teams agree for different reasons?
+Two teams both recommend holding a release. Team A used Lab 59 at x = 2. Team B used Lab 60 at x = 2. The same setting and decision appear in both reports. Decide whether the teams have independently confirmed the same defect.
+## Worked solution
+Start with the names of the controls. Lab 59 treats bit 1 of the incident mask as a framing failure. At x = 2 the frame check is false for every version. Even the five signed versions meeting the minimum fail to commit. The result is zero committed versions.
+Lab 60 assigns a different meaning to that bit. It selects the shifted public sensor groups. The magnitude of the statistic from Lab 41 at x = 6 exceeds the classroom cutoff of 3. The review records one finding at check 4. It has not tested the frame failure from Lab 59.
+## Request two retests
+For Team A, restore the frame condition while preserving the version rule and check that versions 3 through 7 can commit. For Team B, keep the group labels and compare the unshifted and shifted sensor records. Explain why the exercise treats the shift as grounds for investigation.
+## Record a defensible decision
+Keep two separate entries, each with a lab number, input meaning, failing row and closure condition. A common recommendation can be justified by distinct evidence. Combining the entries into one confirmed cause would erase the distinction the next reviewer needs.
+
+# R5|Should the class accept the logger?
+Return to the opening shipment. A valid threshold was entered by a visitor. The operator now offers a successful restart and a quiet alarm as evidence that the temperature record can be trusted. Write a decision for an instructor deciding whether to use this example in class. Then give the receiving team a separate answer.
+## Worked solution
+For the class, reconstruct the disputed decision with Lab 01. At mask 3, case 3 is accepted despite the missing service role. At mask 7 the same request is refused, while case 7 is still accepted. This is a repeatable example of how a requirement can be violated even when the value itself is legal.
+## Connect the evidence
+A successful restart tells us which image was selected under the modeled update rule. It cannot reconstruct the earlier threshold. A correct majority vote cannot establish the independence of three channels. A sampled trace cannot recover every event between observations. Each of those limits leaves a different question open.
+## Two decisions
+Use the logger as a classroom example, with the failure visible and the control case preserved. Ask students to predict which observation would change their conclusion before they run the next test.
+For the receiving team, the supplied information is insufficient to establish the shipment's temperature history. Seek an independently identified record covering the journey, evidence of the threshold in force over time and the status of missing readings. The virtual experiments demonstrate why those records matter. They cannot determine the condition of an actual shipment.

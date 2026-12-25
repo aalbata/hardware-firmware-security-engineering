@@ -1,0 +1,274 @@
+[
+  {
+    "lab": 54,
+    "x": 0,
+    "kind": "Behavioral simulation",
+    "metric": "Wrong votes",
+    "columns": [
+      "correct bit",
+      "A",
+      "B",
+      "C",
+      "vote",
+      "alarm"
+    ],
+    "rows": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        0
+      ]
+    ],
+    "summary": 0,
+    "details": {}
+  },
+  {
+    "lab": 54,
+    "x": 1,
+    "kind": "Behavioral simulation",
+    "metric": "Wrong votes",
+    "columns": [
+      "correct bit",
+      "A",
+      "B",
+      "C",
+      "vote",
+      "alarm"
+    ],
+    "rows": [
+      [
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1
+      ]
+    ],
+    "summary": 0,
+    "details": {}
+  },
+  {
+    "lab": 54,
+    "x": 2,
+    "kind": "Behavioral simulation",
+    "metric": "Wrong votes",
+    "columns": [
+      "correct bit",
+      "A",
+      "B",
+      "C",
+      "vote",
+      "alarm"
+    ],
+    "rows": [
+      [
+        0,
+        0,
+        1,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0,
+        1,
+        1,
+        1
+      ]
+    ],
+    "summary": 0,
+    "details": {}
+  },
+  {
+    "lab": 54,
+    "x": 3,
+    "kind": "Behavioral simulation",
+    "metric": "Wrong votes",
+    "columns": [
+      "correct bit",
+      "A",
+      "B",
+      "C",
+      "vote",
+      "alarm"
+    ],
+    "rows": [
+      [
+        0,
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        0,
+        1,
+        0,
+        1
+      ]
+    ],
+    "summary": 2,
+    "details": {}
+  },
+  {
+    "lab": 54,
+    "x": 4,
+    "kind": "Behavioral simulation",
+    "metric": "Wrong votes",
+    "columns": [
+      "correct bit",
+      "A",
+      "B",
+      "C",
+      "vote",
+      "alarm"
+    ],
+    "rows": [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        0,
+        1,
+        1
+      ]
+    ],
+    "summary": 0,
+    "details": {}
+  },
+  {
+    "lab": 54,
+    "x": 5,
+    "kind": "Behavioral simulation",
+    "metric": "Wrong votes",
+    "columns": [
+      "correct bit",
+      "A",
+      "B",
+      "C",
+      "vote",
+      "alarm"
+    ],
+    "rows": [
+      [
+        0,
+        1,
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        1,
+        0,
+        0,
+        1
+      ]
+    ],
+    "summary": 2,
+    "details": {}
+  },
+  {
+    "lab": 54,
+    "x": 6,
+    "kind": "Behavioral simulation",
+    "metric": "Wrong votes",
+    "columns": [
+      "correct bit",
+      "A",
+      "B",
+      "C",
+      "vote",
+      "alarm"
+    ],
+    "rows": [
+      [
+        0,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        0,
+        0,
+        0,
+        1
+      ]
+    ],
+    "summary": 2,
+    "details": {}
+  },
+  {
+    "lab": 54,
+    "x": 7,
+    "kind": "Behavioral simulation",
+    "metric": "Wrong votes",
+    "columns": [
+      "correct bit",
+      "A",
+      "B",
+      "C",
+      "vote",
+      "alarm"
+    ],
+    "rows": [
+      [
+        0,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "summary": 2,
+    "details": {}
+  }
+]

@@ -1,0 +1,30 @@
+01|Mark the service, validity and idle bits for each request.|List the masks still possible after each observation.|Choose a request and predict the response under each surviving rule.
+02|List each reading from the first inspection to the next possible visit to 1.|Use the two event limits to rule histories in or out.|What inspection interval would guarantee a unique answer for any initial count?
+03|Draw an occupancy trace just before and just after service.|Switch the order of simultaneous operations and find the new peak.|Explain what a pending bit, an event count and a queue each preserve.
+04|Write the starting byte and each intended change in binary.|Draw both orders of the two writes, with the value after each write.|Specify a rule for updating the register and a test that would expose a lost change.
+05|List the readiness time, first observation and delay for each setting.|Draw a short indication that could fall between observations.|State the extra promise needed from the device or the observer.
+R1|Choose two requests that expose both refusal and successful service.|Add a reset and specify which signal the observer must record.|Make an acceptance decision and name the connected test still needed.
+06|Allocate the writes to cells and record each cell's remaining allowance.|Consider one unusable cell before the first update.|Name a second operation that could change the lifetime estimate.
+07|List the address, file offset and size of each allocated section.|Map the requested byte into the executable and the flat image.|Check the character and identify the first offset outside the image.
+08|Express the time limit as a budget in bits.|Find the largest complete report and the unused time with parity.|Decide which transmission and error requirements are met.
+09|Number the sampled levels and label the purpose of each position.|Align the two proposed bytes and mark the first differing position.|Which observations would distinguish a response from a competing controller?
+10|Trace the old low bit, new high bit and stored value after each shift.|Construct a second scan that preserves the loaded value.|State which facts are observed and which depend on retaining the register.
+R2|Define the exact source byte range and any terminator.|Predict the first frame and the duration for each proposed length.|Identify the strongest conclusion supported by a correct display.
+11|Count instruction widths inside the function for each build.|Account separately for the rest of the code, vectors and data.|Choose a build under the stated budget and justify the boundary of your count.
+12|Write the exact total, stored total and proposed comparison.|Give an order of checks that handles invalid occupancy as well as a large request.|Name the bytes and metadata you would compare before and after refusal.
+13|Show the addresses that change permission under the proposed mask.|Compare the granted set with the intended set. Propose a different layout.|Interrupt an update and state what the display and trusted routine may each change.
+14|List the evidence a positive library result supplies.|Write a rule for deciding which shipment and reading may be used.|Trace a duplicate, a gap and a restart under your rule.
+15|List the selected version and proposed minimum after each completed step.|Mark the first state that leaves no acceptable confirmed image.|State a recovery invariant and check both outcomes of the trial.
+R3|Distinguish a successful trial from durable confirmation.|List the records that distinguish rejection, interruption and successful completion.|Write the disposition under each plausible interruption time.
+16|Sketch the phase advance of each tone in one sample interval.|Find one extra observation time and predict both amplitudes.|Explain which assumptions are essential to telling the tones apart.
+17|Identify the observations that change between runs.|Calculate each interval width and the shift in both endpoints.|What evidence would a new, independent experiment add?
+18|Mark both ranges on one time axis and count the common readings.|Check the differences within rows and construct a possible tie under a different model.|State which disturbance assumption controls the conclusion.
+19|List the times of every nonzero value before and after averaging.|Evaluate each alarm rule and record the first qualifying tick, if any.|Check the sum over the whole record and explain what a shorter record would miss.
+20|Mark which bit positions can be high in the original test inputs.|Give a detection test for a full-byte observer and for a pass-or-fail observer.|Explain when the failing position can be identified.
+R4|Reconstruct the reported percentage and identify what was measured.|Design a comparison that separates source behavior from display behavior.|Name the two kinds of alarm trial and the denominator for each.
+21|Mark the edges on which the first request must be high or low.|Construct two request histories with the same sampled levels.|Write an interface rule that would make the count meaningful.
+22|Classify each mask by alarm and vote correctness.|Calculate both conditional fractions, identifying the eligible masks for each.|Change the assumed distribution and reassess the alarm.
+23|Enumerate all three-tick histories and mark the first service.|Show what the assumption excludes, including histories that would have succeeded.|Assign responsibility for the guarantee and specify behavior on a timeout.
+24|Select the requests. Predict each candidate's response to each request.|Explain why dropping any one of your requests leaves an ambiguity.|Report input and fault coverage against their respective denominators.
+25|Decode the control separately for each investigation.|Identify the row or condition that explains each hold decision.|Write two closure criteria and decide whether a common cause has been shown.
+R5|Reconstruct the disputed threshold decision with a control case.|Identify the evidence missing between a quiet alarm and a complete history.|Write separate recommendations for the class and the receiving team.

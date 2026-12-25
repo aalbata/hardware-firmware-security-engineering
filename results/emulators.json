@@ -1,0 +1,35 @@
+{
+  "image_sha256": "b605f07e9af2d0ac049f0cf807608871db4e2fa2b95fff3649b6f91a822cc0f5",
+  "observations": [
+    {
+      "simulator": "qemu",
+      "base_address": "0x20000000",
+      "mailbox": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1396786757
+      ]
+    },
+    {
+      "simulator": "renode",
+      "base_address": "0x20000000",
+      "mailbox": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1396786757
+      ]
+    }
+  ]
+}

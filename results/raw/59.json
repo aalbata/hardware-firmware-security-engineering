@@ -1,0 +1,658 @@
+[
+  {
+    "lab": 59,
+    "x": 0,
+    "kind": "Library verification",
+    "metric": "Committed versions",
+    "columns": [
+      "version",
+      "signature",
+      "current and signed",
+      "frame ok",
+      "healthy",
+      "commit"
+    ],
+    "rows": [
+      [
+        0,
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        2,
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        3,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        4,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        5,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        6,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        7,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    ],
+    "summary": 5,
+    "details": {}
+  },
+  {
+    "lab": 59,
+    "x": 1,
+    "kind": "Library verification",
+    "metric": "Committed versions",
+    "columns": [
+      "version",
+      "signature",
+      "current and signed",
+      "frame ok",
+      "healthy",
+      "commit"
+    ],
+    "rows": [
+      [
+        0,
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        2,
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        4,
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        5,
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        6,
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        7,
+        0,
+        0,
+        1,
+        1,
+        0
+      ]
+    ],
+    "summary": 0,
+    "details": {}
+  },
+  {
+    "lab": 59,
+    "x": 2,
+    "kind": "Library verification",
+    "metric": "Committed versions",
+    "columns": [
+      "version",
+      "signature",
+      "current and signed",
+      "frame ok",
+      "healthy",
+      "commit"
+    ],
+    "rows": [
+      [
+        0,
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        2,
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        3,
+        1,
+        1,
+        0,
+        1,
+        0
+      ],
+      [
+        4,
+        1,
+        1,
+        0,
+        1,
+        0
+      ],
+      [
+        5,
+        1,
+        1,
+        0,
+        1,
+        0
+      ],
+      [
+        6,
+        1,
+        1,
+        0,
+        1,
+        0
+      ],
+      [
+        7,
+        1,
+        1,
+        0,
+        1,
+        0
+      ]
+    ],
+    "summary": 0,
+    "details": {}
+  },
+  {
+    "lab": 59,
+    "x": 3,
+    "kind": "Library verification",
+    "metric": "Committed versions",
+    "columns": [
+      "version",
+      "signature",
+      "current and signed",
+      "frame ok",
+      "healthy",
+      "commit"
+    ],
+    "rows": [
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        2,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        4,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        5,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        6,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        7,
+        0,
+        0,
+        0,
+        1,
+        0
+      ]
+    ],
+    "summary": 0,
+    "details": {}
+  },
+  {
+    "lab": 59,
+    "x": 4,
+    "kind": "Library verification",
+    "metric": "Committed versions",
+    "columns": [
+      "version",
+      "signature",
+      "current and signed",
+      "frame ok",
+      "healthy",
+      "commit"
+    ],
+    "rows": [
+      [
+        0,
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        2,
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        3,
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        4,
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        5,
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        6,
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        7,
+        1,
+        1,
+        1,
+        0,
+        0
+      ]
+    ],
+    "summary": 0,
+    "details": {}
+  },
+  {
+    "lab": 59,
+    "x": 5,
+    "kind": "Library verification",
+    "metric": "Committed versions",
+    "columns": [
+      "version",
+      "signature",
+      "current and signed",
+      "frame ok",
+      "healthy",
+      "commit"
+    ],
+    "rows": [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        4,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        5,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        6,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        7,
+        0,
+        0,
+        1,
+        0,
+        0
+      ]
+    ],
+    "summary": 0,
+    "details": {}
+  },
+  {
+    "lab": 59,
+    "x": 6,
+    "kind": "Library verification",
+    "metric": "Committed versions",
+    "columns": [
+      "version",
+      "signature",
+      "current and signed",
+      "frame ok",
+      "healthy",
+      "commit"
+    ],
+    "rows": [
+      [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        2,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        4,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        5,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        6,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        7,
+        1,
+        1,
+        0,
+        0,
+        0
+      ]
+    ],
+    "summary": 0,
+    "details": {}
+  },
+  {
+    "lab": 59,
+    "x": 7,
+    "kind": "Library verification",
+    "metric": "Committed versions",
+    "columns": [
+      "version",
+      "signature",
+      "current and signed",
+      "frame ok",
+      "healthy",
+      "commit"
+    ],
+    "rows": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        4,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        5,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        6,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        7,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "summary": 0,
+    "details": {}
+  }
+]

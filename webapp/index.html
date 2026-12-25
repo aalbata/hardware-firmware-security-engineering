@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Virtual Hardware Security Lab</title><link rel="icon" href="data:,"><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head>
+<body>
+<a href="#main" class="skip">Skip to the experiment</a>
+<header><a class="brand" href="/"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="8" fill="#095853"/><path d="M5 23h6V12h7v11h7V12h6" stroke="white" stroke-width="2.3" fill="none"/></svg>Virtual Hardware Security Lab</a>
+<nav><a href="/book" target="_blank" rel="noopener">Read the book ↗</a><a href="/book.pdf" target="_blank" rel="noopener">PDF</a><a href="/workbook.html" target="_blank" rel="noopener">Workbook ↗</a><a href="/experiments.html" target="_blank" rel="noopener">Visual experiments ↗</a><span class="live">Local CPU</span></nav></header>
+<div class="layout">
+<aside aria-label="Choose an investigation"><label for="module">Chapter</label><select id="module"></select><div class="between"><h2>Investigations</h2><span id="count"></span></div>
+<div id="lablist"></div><details><summary>Find a lab</summary><input id="filter" type="search" placeholder="Search by name or number" aria-label="Search by name or number"><div id="matches"></div></details>
+<h2>Instruments</h2><div id="tools"></div>
+<div class="progress"><div id="readout"></div><progress aria-label="Completed labs" id="progress" max="60" value="0"></progress></div></aside>
+<main id="main"><div class="between"><span class="eyebrow" id="eyebrow"></span><button id="done">Mark complete</button></div>
+<h1 id="title" tabindex="-1">Opening the lab…</h1><p id="problem"></p><div id="error" role="alert"></div><p id="storage" role="status"></p>
+<div class="tabs" role="group" aria-label="Learning activities"><button data-view="bench" class="selected">Experiment</button><button data-view="guide">Field guide</button><button data-view="code">Source</button><button data-view="quiz">Chapter quiz</button></div>
+<section id="bench">
+<div class="panel"><div class="between"><h2 id="instrument">Signal viewer</h2><span id="kind"></span></div>
+<p id="instructions"></p>
+<div class="controls"><div class="range"><label for="x" id="control"></label> <output for="x" id="xout"></output><input type="range" id="x" min="0" max="7" step="1" value="3"></div>
+<button id="run" class="primary">Run experiment</button><button id="swap">Compare</button></div>
+<div id="specific"></div><div id="result" role="status"></div>
+<div id="chart" tabindex="0" aria-label="Trace. Use the Record slider below to inspect values." role="group" class="scroll"></div>
+<div class="controls playback"><button id="play">Play trace</button><input type="range" id="frame" aria-label="Record" min="0" max="7" value="0"><output id="step" for="frame"></output></div>
+<div id="values" class="cells"></div>
+<div class="between toolbar"><span>Ordered samples · independent scales</span><div><button id="csv">CSV</button> <button id="json">JSON</button> <button id="svg">SVG</button></div></div></div>
+<div id="details"></div>
+<details open><summary>Compare all eight settings</summary><div id="sweep" tabindex="0" class="scroll"></div></details>
+<details id="data"><summary>Raw observations</summary><div id="rows" class="scroll" tabindex="0"></div></details>
+<div class="panel"><h2>Make the decision</h2><p id="challenge"></p><label for="notes">My observations</label><textarea id="notes" aria-label="My observations" placeholder="My prediction, evidence and recommendation…"></textarea>
+<div class="between"><small>Notes stay in this browser.</small><button id="export">Save notes</button></div>
+<details><summary>Check your reasoning</summary><p id="solution"></p><p id="limit"></p></details></div>
+</section>
+<section id="guide" class="panel" hidden></section><section id="code" hidden><h2>From models.py</h2><p id="explain"></p><pre id="source"></pre><p>All helper functions are in the same file. The command line and this viewer call the same function.</p></section>
+<section id="quiz" class="panel" hidden><div class="between"><h2>Practice</h2><label for="qselect">Choose a question</label><select id="qselect"></select><span id="score"></span></div><p id="qtype"></p><h3 id="prompt"></h3><div id="choices"></div><p><label><input type="checkbox" id="guided" checked> Give a hint before revealing a missed choice</label></p><button id="hint">Hint</button> <button id="reveal">Show answer</button><p id="coach" role="status"></p><div role="status" id="feedback"></div><button id="nextq" class="primary">Next question</button></section>
+<footer class="between"><button id="prev">← Previous</button><button id="next">Next investigation →</button></footer></main></div>
+</body></html>

@@ -1,0 +1,481 @@
+lab,setting,metric,value
+1,0,Unsafe writes,7
+1,1,Unsafe writes,3
+1,2,Unsafe writes,3
+1,3,Unsafe writes,1
+1,4,Unsafe writes,3
+1,5,Unsafe writes,1
+1,6,Unsafe writes,1
+1,7,Unsafe writes,0
+2,0,Stale ticks,9
+2,1,Stale ticks,8
+2,2,Stale ticks,7
+2,3,Stale ticks,6
+2,4,Stale ticks,5
+2,5,Stale ticks,4
+2,6,Stale ticks,3
+2,7,Stale ticks,2
+3,0,Carries,0
+3,1,Carries,1
+3,2,Carries,2
+3,3,Carries,3
+3,4,Carries,4
+3,5,Carries,5
+3,6,Carries,6
+3,7,Carries,7
+4,0,Register changes,7
+4,1,Register changes,5
+4,2,Register changes,5
+4,3,Register changes,3
+4,4,Register changes,3
+4,5,Register changes,3
+4,6,Register changes,3
+4,7,Register changes,3
+5,0,Ticks to wrap,8
+5,1,Ticks to wrap,7
+5,2,Ticks to wrap,6
+5,3,Ticks to wrap,5
+5,4,Ticks to wrap,4
+5,5,Ticks to wrap,3
+5,6,Ticks to wrap,2
+5,7,Ticks to wrap,1
+6,0,Final x2,3
+6,1,Final x2,4
+6,2,Final x2,5
+6,3,Final x2,6
+6,4,Final x2,7
+6,5,Final x2,8
+6,6,Final x2,9
+6,7,Final x2,10
+7,0,Frames beyond limit,0
+7,1,Frames beyond limit,0
+7,2,Frames beyond limit,0
+7,3,Frames beyond limit,0
+7,4,Frames beyond limit,1
+7,5,Frames beyond limit,2
+7,6,Frames beyond limit,3
+7,7,Frames beyond limit,4
+8,0,Merged arrivals,0
+8,1,Merged arrivals,0
+8,2,Merged arrivals,0
+8,3,Merged arrivals,1
+8,4,Merged arrivals,1
+8,5,Merged arrivals,1
+8,6,Merged arrivals,2
+8,7,Merged arrivals,2
+9,0,Decoded word,12592
+9,1,Decoded word,12849
+9,2,Decoded word,13106
+9,3,Decoded word,13363
+9,4,Decoded word,13620
+9,5,Decoded word,13877
+9,6,Decoded word,14134
+9,7,Decoded word,-1
+10,0,New register,176
+10,1,New register,177
+10,2,New register,178
+10,3,New register,179
+10,4,New register,180
+10,5,New register,181
+10,6,New register,182
+10,7,New register,183
+11,0,Wait ticks,0
+11,1,Wait ticks,2
+11,2,Wait ticks,1
+11,3,Wait ticks,0
+11,4,Wait ticks,2
+11,5,Wait ticks,1
+11,6,Wait ticks,0
+11,7,Wait ticks,2
+12,0,Distinct phases,4
+12,1,Distinct phases,2
+12,2,Distinct phases,4
+12,3,Distinct phases,1
+12,4,Distinct phases,4
+12,5,Distinct phases,2
+12,6,Distinct phases,4
+12,7,Distinct phases,1
+13,0,Wrong bits,2
+13,1,Wrong bits,1
+13,2,Wrong bits,2
+13,3,Wrong bits,1
+13,4,Wrong bits,1
+13,5,Wrong bits,0
+13,6,Wrong bits,1
+13,7,Wrong bits,0
+14,0,Syndrome,0
+14,1,Syndrome,1
+14,2,Syndrome,2
+14,3,Syndrome,3
+14,4,Syndrome,4
+14,5,Syndrome,5
+14,6,Syndrome,6
+14,7,Syndrome,7
+15,0,Peak rotated writes,2
+15,1,Peak rotated writes,3
+15,2,Peak rotated writes,4
+15,3,Peak rotated writes,5
+15,4,Peak rotated writes,6
+15,5,Peak rotated writes,7
+15,6,Peak rotated writes,8
+15,7,Peak rotated writes,9
+16,0,Text bytes,92
+16,1,Text bytes,108
+16,2,Text bytes,92
+16,3,Text bytes,108
+16,4,Text bytes,92
+16,5,Text bytes,108
+16,6,Text bytes,92
+16,7,Text bytes,108
+17,0,Ones in plane,1
+17,1,Ones in plane,0
+17,2,Ones in plane,0
+17,3,Ones in plane,1
+17,4,Ones in plane,2
+17,5,Ones in plane,1
+17,6,Ones in plane,0
+17,7,Ones in plane,0
+18,0,Failed records,0
+18,1,Failed records,1
+18,2,Failed records,1
+18,3,Failed records,1
+18,4,Failed records,1
+18,5,Failed records,1
+18,6,Failed records,1
+18,7,Failed records,1
+19,0,Decoded byte,65
+19,1,Decoded byte,66
+19,2,Decoded byte,67
+19,3,Decoded byte,68
+19,4,Decoded byte,69
+19,5,Decoded byte,70
+19,6,Decoded byte,71
+19,7,Decoded byte,72
+20,0,Parity alarm,0
+20,1,Parity alarm,1
+20,2,Parity alarm,0
+20,3,Parity alarm,1
+20,4,Parity alarm,0
+20,5,Parity alarm,1
+20,6,Parity alarm,0
+20,7,Parity alarm,1
+21,0,Reply byte,50
+21,1,Reply byte,51
+21,2,Reply byte,52
+21,3,Reply byte,53
+21,4,Reply byte,54
+21,5,Reply byte,55
+21,6,Reply byte,56
+21,7,Reply byte,57
+22,0,Acknowledged,0
+22,1,Acknowledged,0
+22,2,Acknowledged,1
+22,3,Acknowledged,0
+22,4,Acknowledged,0
+22,5,Acknowledged,0
+22,6,Acknowledged,0
+22,7,Acknowledged,0
+23,0,Remaining senders,1
+23,1,Remaining senders,1
+23,2,Remaining senders,1
+23,3,Remaining senders,1
+23,4,Remaining senders,2
+23,5,Remaining senders,1
+23,6,Remaining senders,1
+23,7,Remaining senders,1
+24,0,Clocks to reset,5
+24,1,Clocks to reset,5
+24,2,Clocks to reset,4
+24,3,Clocks to reset,5
+24,4,Clocks to reset,4
+24,5,Clocks to reset,3
+24,6,Clocks to reset,1
+24,7,Clocks to reset,5
+25,0,New register,0
+25,1,New register,1
+25,2,New register,2
+25,3,New register,3
+25,4,New register,4
+25,5,New register,5
+25,6,New register,6
+25,7,New register,7
+26,0,Printable runs,28
+26,1,Printable runs,11
+26,2,Printable runs,1
+26,3,Printable runs,1
+26,4,Printable runs,1
+26,5,Printable runs,1
+26,6,Printable runs,1
+26,7,Printable runs,0
+27,0,Instruction count,9
+27,1,Instruction count,5
+27,2,Instruction count,9
+27,3,Instruction count,5
+27,4,Instruction count,9
+27,5,Instruction count,5
+27,6,Instruction count,9
+27,7,Instruction count,5
+28,0,Excess bytes,0
+28,1,Excess bytes,0
+28,2,Excess bytes,0
+28,3,Excess bytes,0
+28,4,Excess bytes,1
+28,5,Excess bytes,2
+28,6,Excess bytes,3
+28,7,Excess bytes,4
+29,0,Stored total,250
+29,1,Stored total,251
+29,2,Stored total,252
+29,3,Stored total,253
+29,4,Stored total,254
+29,5,Stored total,255
+29,6,Stored total,0
+29,7,Stored total,1
+30,0,Stale value,2
+30,1,Stale value,2
+30,2,Stale value,3
+30,3,Stale value,4
+30,4,Stale value,5
+30,5,Stale value,6
+30,6,Stale value,7
+30,7,Stale value,8
+31,0,Wrong permissions,4
+31,1,Wrong permissions,0
+31,2,Wrong permissions,8
+31,3,Wrong permissions,4
+31,4,Wrong permissions,8
+31,5,Wrong permissions,4
+31,6,Wrong permissions,12
+31,7,Wrong permissions,8
+32,0,Mixed record,0
+32,1,Mixed record,1
+32,2,Mixed record,1
+32,3,Mixed record,1
+32,4,Mixed record,0
+32,5,Mixed record,0
+32,6,Mixed record,0
+32,7,Mixed record,0
+33,0,Different digest bits,122
+33,1,Different digest bits,154
+33,2,Different digest bits,138
+33,3,Different digest bits,131
+33,4,Different digest bits,123
+33,5,Different digest bits,132
+33,6,Different digest bits,139
+33,7,Different digest bits,111
+34,0,Accepted records,1
+34,1,Accepted records,1
+34,2,Accepted records,1
+34,3,Accepted records,1
+34,4,Accepted records,1
+34,5,Accepted records,1
+34,6,Accepted records,1
+34,7,Accepted records,1
+35,0,Accepted cases,1
+35,1,Accepted cases,1
+35,2,Accepted cases,1
+35,3,Accepted cases,1
+35,4,Accepted cases,1
+35,5,Accepted cases,1
+35,6,Accepted cases,1
+35,7,Accepted cases,1
+36,0,Eligible versions,8
+36,1,Eligible versions,7
+36,2,Eligible versions,6
+36,3,Eligible versions,5
+36,4,Eligible versions,4
+36,5,Eligible versions,3
+36,6,Eligible versions,2
+36,7,Eligible versions,1
+37,0,Restart version,3
+37,1,Restart version,3
+37,2,Restart version,3
+37,3,Restart version,3
+37,4,Restart version,3
+37,5,Restart version,3
+37,6,Restart version,4
+37,7,Restart version,4
+38,0,Folded frequency in Hz,1
+38,1,Folded frequency in Hz,2
+38,2,Folded frequency in Hz,3
+38,3,Folded frequency in Hz,4
+38,4,Folded frequency in Hz,3
+38,5,Folded frequency in Hz,2
+38,6,Folded frequency in Hz,1
+38,7,Folded frequency in Hz,0
+39,0,Power ratio in dB,0.8052
+39,1,Power ratio in dB,6.8258
+39,2,Power ratio in dB,10.3476
+39,3,Power ratio in dB,12.8464
+39,4,Power ratio in dB,14.7846
+39,5,Power ratio in dB,16.3682
+39,6,Power ratio in dB,17.7072
+39,7,Power ratio in dB,18.867
+40,0,Pearson correlation,-0.035724
+40,1,Pearson correlation,0.101187
+40,2,Pearson correlation,0.232605
+40,3,Pearson correlation,0.352453
+40,4,Pearson correlation,0.457201
+40,5,Pearson correlation,0.545891
+40,6,Pearson correlation,0.61941
+40,7,Pearson correlation,0.679613
+41,0,Welch t statistic,-0.281469
+41,1,Welch t statistic,0.80086
+41,2,Welch t statistic,1.88319
+41,3,Welch t statistic,2.965519
+41,4,Welch t statistic,4.047849
+41,5,Welch t statistic,5.130178
+41,6,Welch t statistic,6.212508
+41,7,Welch t statistic,7.294837
+42,0,Null alarms,52
+42,1,Null alarms,22
+42,2,Null alarms,10
+42,3,Null alarms,4
+42,4,Null alarms,3
+42,5,Null alarms,0
+42,6,Null alarms,0
+42,7,Null alarms,0
+43,0,Early visits,1
+43,1,Early visits,2
+43,2,Early visits,3
+43,3,Early visits,4
+43,4,Early visits,5
+43,5,Early visits,6
+43,6,Early visits,7
+43,7,Early visits,8
+44,0,Range overlap in ticks,-6
+44,1,Range overlap in ticks,-4
+44,2,Range overlap in ticks,-2
+44,3,Range overlap in ticks,0
+44,4,Range overlap in ticks,2
+44,5,Range overlap in ticks,4
+44,6,Range overlap in ticks,6
+44,7,Range overlap in ticks,8
+45,0,Peak pickup,1
+45,1,Peak pickup,2
+45,2,Peak pickup,3
+45,3,Peak pickup,4
+45,4,Peak pickup,5
+45,5,Peak pickup,6
+45,6,Peak pickup,7
+45,7,Peak pickup,8
+46,0,Filtered peak,8.0
+46,1,Filtered peak,4.0
+46,2,Filtered peak,2.66667
+46,3,Filtered peak,2.0
+46,4,Filtered peak,1.6
+46,5,Filtered peak,1.33333
+46,6,Filtered peak,1.14286
+46,7,Filtered peak,1.0
+47,0,Maximum absolute error,1
+47,1,Maximum absolute error,2
+47,2,Maximum absolute error,4
+47,3,Maximum absolute error,8
+47,4,Maximum absolute error,16
+47,5,Maximum absolute error,32
+47,6,Maximum absolute error,64
+47,7,Maximum absolute error,128
+48,0,Exposing inputs,8
+48,1,Exposing inputs,8
+48,2,Exposing inputs,8
+48,3,Exposing inputs,8
+48,4,Exposing inputs,0
+48,5,Exposing inputs,0
+48,6,Exposing inputs,0
+48,7,Exposing inputs,0
+49,0,Published samples,3
+49,1,Published samples,2
+49,2,Published samples,2
+49,3,Published samples,3
+49,4,Published samples,2
+49,5,Published samples,2
+49,6,Published samples,3
+49,7,Published samples,2
+50,0,Rising pulses,2
+50,1,Rising pulses,2
+50,2,Rising pulses,2
+50,3,Rising pulses,2
+50,4,Rising pulses,2
+50,5,Rising pulses,2
+50,6,Rising pulses,1
+50,7,Rising pulses,1
+51,0,First vote,0
+51,1,First vote,0
+51,2,First vote,0
+51,3,First vote,1
+51,4,First vote,0
+51,5,First vote,1
+51,6,First vote,1
+51,7,First vote,1
+52,0,Resets,2
+52,1,Resets,1
+52,2,Resets,1
+52,3,Resets,1
+52,4,Resets,2
+52,5,Resets,1
+52,6,Resets,1
+52,7,Resets,1
+53,0,Missed nonzero masks,0
+53,1,Missed nonzero masks,1
+53,2,Missed nonzero masks,3
+53,3,Missed nonzero masks,7
+53,4,Missed nonzero masks,15
+53,5,Missed nonzero masks,31
+53,6,Missed nonzero masks,63
+53,7,Missed nonzero masks,127
+54,0,Wrong votes,0
+54,1,Wrong votes,0
+54,2,Wrong votes,0
+54,3,Wrong votes,2
+54,4,Wrong votes,0
+54,5,Wrong votes,2
+54,6,Wrong votes,2
+54,7,Wrong votes,2
+55,0,Violating assignments,1
+55,1,Violating assignments,0
+55,2,Violating assignments,1
+55,3,Violating assignments,0
+55,4,Violating assignments,1
+55,5,Violating assignments,0
+55,6,Violating assignments,1
+55,7,Violating assignments,0
+56,0,Waiting under assumption,1
+56,1,Waiting under assumption,1
+56,2,Waiting under assumption,0
+56,3,Waiting under assumption,0
+56,4,Waiting under assumption,0
+56,5,Waiting under assumption,0
+56,6,Waiting under assumption,0
+56,7,Waiting under assumption,0
+57,0,Coverage percent,12.5
+57,1,Coverage percent,25.0
+57,2,Coverage percent,37.5
+57,3,Coverage percent,50.0
+57,4,Coverage percent,62.5
+57,5,Coverage percent,75.0
+57,6,Coverage percent,87.5
+57,7,Coverage percent,100.0
+58,0,Regressions,7
+58,1,Regressions,3
+58,2,Regressions,3
+58,3,Regressions,1
+58,4,Regressions,3
+58,5,Regressions,1
+58,6,Regressions,1
+58,7,Regressions,0
+59,0,Committed versions,5
+59,1,Committed versions,0
+59,2,Committed versions,0
+59,3,Committed versions,0
+59,4,Committed versions,0
+59,5,Committed versions,0
+59,6,Committed versions,0
+59,7,Committed versions,0
+60,0,Findings,0
+60,1,Findings,1
+60,2,Findings,1
+60,3,Findings,2
+60,4,Findings,1
+60,5,Findings,2
+60,6,Findings,2
+60,7,Findings,3

@@ -1,0 +1,682 @@
+[
+  {
+    "lab": 37,
+    "x": 0,
+    "kind": "Library verification",
+    "metric": "Restart version",
+    "columns": [
+      "cut after step",
+      "written",
+      "checked",
+      "trial",
+      "confirmed",
+      "restart version"
+    ],
+    "rows": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        3
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        3
+      ],
+      [
+        2,
+        0,
+        0,
+        0,
+        0,
+        3
+      ],
+      [
+        3,
+        1,
+        0,
+        0,
+        0,
+        3
+      ],
+      [
+        4,
+        1,
+        1,
+        0,
+        0,
+        3
+      ],
+      [
+        5,
+        1,
+        1,
+        1,
+        0,
+        3
+      ],
+      [
+        6,
+        1,
+        1,
+        1,
+        1,
+        4
+      ],
+      [
+        7,
+        1,
+        1,
+        1,
+        1,
+        4
+      ]
+    ],
+    "summary": 3,
+    "details": {
+      "selected_cut": 0,
+      "active": "A"
+    }
+  },
+  {
+    "lab": 37,
+    "x": 1,
+    "kind": "Library verification",
+    "metric": "Restart version",
+    "columns": [
+      "cut after step",
+      "written",
+      "checked",
+      "trial",
+      "confirmed",
+      "restart version"
+    ],
+    "rows": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        3
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        3
+      ],
+      [
+        2,
+        0,
+        0,
+        0,
+        0,
+        3
+      ],
+      [
+        3,
+        1,
+        0,
+        0,
+        0,
+        3
+      ],
+      [
+        4,
+        1,
+        1,
+        0,
+        0,
+        3
+      ],
+      [
+        5,
+        1,
+        1,
+        1,
+        0,
+        3
+      ],
+      [
+        6,
+        1,
+        1,
+        1,
+        1,
+        4
+      ],
+      [
+        7,
+        1,
+        1,
+        1,
+        1,
+        4
+      ]
+    ],
+    "summary": 3,
+    "details": {
+      "selected_cut": 1,
+      "active": "A"
+    }
+  },
+  {
+    "lab": 37,
+    "x": 2,
+    "kind": "Library verification",
+    "metric": "Restart version",
+    "columns": [
+      "cut after step",
+      "written",
+      "checked",
+      "trial",
+      "confirmed",
+      "restart version"
+    ],
+    "rows": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        3
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        3
+      ],
+      [
+        2,
+        0,
+        0,
+        0,
+        0,
+        3
+      ],
+      [
+        3,
+        1,
+        0,
+        0,
+        0,
+        3
+      ],
+      [
+        4,
+        1,
+        1,
+        0,
+        0,
+        3
+      ],
+      [
+        5,
+        1,
+        1,
+        1,
+        0,
+        3
+      ],
+      [
+        6,
+        1,
+        1,
+        1,
+        1,
+        4
+      ],
+      [
+        7,
+        1,
+        1,
+        1,
+        1,
+        4
+      ]
+    ],
+    "summary": 3,
+    "details": {
+      "selected_cut": 2,
+      "active": "A"
+    }
+  },
+  {
+    "lab": 37,
+    "x": 3,
+    "kind": "Library verification",
+    "metric": "Restart version",
+    "columns": [
+      "cut after step",
+      "written",
+      "checked",
+      "trial",
+      "confirmed",
+      "restart version"
+    ],
+    "rows": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        3
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        3
+      ],
+      [
+        2,
+        0,
+        0,
+        0,
+        0,
+        3
+      ],
+      [
+        3,
+        1,
+        0,
+        0,
+        0,
+        3
+      ],
+      [
+        4,
+        1,
+        1,
+        0,
+        0,
+        3
+      ],
+      [
+        5,
+        1,
+        1,
+        1,
+        0,
+        3
+      ],
+      [
+        6,
+        1,
+        1,
+        1,
+        1,
+        4
+      ],
+      [
+        7,
+        1,
+        1,
+        1,
+        1,
+        4
+      ]
+    ],
+    "summary": 3,
+    "details": {
+      "selected_cut": 3,
+      "active": "A"
+    }
+  },
+  {
+    "lab": 37,
+    "x": 4,
+    "kind": "Library verification",
+    "metric": "Restart version",
+    "columns": [
+      "cut after step",
+      "written",
+      "checked",
+      "trial",
+      "confirmed",
+      "restart version"
+    ],
+    "rows": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        3
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        3
+      ],
+      [
+        2,
+        0,
+        0,
+        0,
+        0,
+        3
+      ],
+      [
+        3,
+        1,
+        0,
+        0,
+        0,
+        3
+      ],
+      [
+        4,
+        1,
+        1,
+        0,
+        0,
+        3
+      ],
+      [
+        5,
+        1,
+        1,
+        1,
+        0,
+        3
+      ],
+      [
+        6,
+        1,
+        1,
+        1,
+        1,
+        4
+      ],
+      [
+        7,
+        1,
+        1,
+        1,
+        1,
+        4
+      ]
+    ],
+    "summary": 3,
+    "details": {
+      "selected_cut": 4,
+      "active": "A"
+    }
+  },
+  {
+    "lab": 37,
+    "x": 5,
+    "kind": "Library verification",
+    "metric": "Restart version",
+    "columns": [
+      "cut after step",
+      "written",
+      "checked",
+      "trial",
+      "confirmed",
+      "restart version"
+    ],
+    "rows": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        3
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        3
+      ],
+      [
+        2,
+        0,
+        0,
+        0,
+        0,
+        3
+      ],
+      [
+        3,
+        1,
+        0,
+        0,
+        0,
+        3
+      ],
+      [
+        4,
+        1,
+        1,
+        0,
+        0,
+        3
+      ],
+      [
+        5,
+        1,
+        1,
+        1,
+        0,
+        3
+      ],
+      [
+        6,
+        1,
+        1,
+        1,
+        1,
+        4
+      ],
+      [
+        7,
+        1,
+        1,
+        1,
+        1,
+        4
+      ]
+    ],
+    "summary": 3,
+    "details": {
+      "selected_cut": 5,
+      "active": "A"
+    }
+  },
+  {
+    "lab": 37,
+    "x": 6,
+    "kind": "Library verification",
+    "metric": "Restart version",
+    "columns": [
+      "cut after step",
+      "written",
+      "checked",
+      "trial",
+      "confirmed",
+      "restart version"
+    ],
+    "rows": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        3
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        3
+      ],
+      [
+        2,
+        0,
+        0,
+        0,
+        0,
+        3
+      ],
+      [
+        3,
+        1,
+        0,
+        0,
+        0,
+        3
+      ],
+      [
+        4,
+        1,
+        1,
+        0,
+        0,
+        3
+      ],
+      [
+        5,
+        1,
+        1,
+        1,
+        0,
+        3
+      ],
+      [
+        6,
+        1,
+        1,
+        1,
+        1,
+        4
+      ],
+      [
+        7,
+        1,
+        1,
+        1,
+        1,
+        4
+      ]
+    ],
+    "summary": 4,
+    "details": {
+      "selected_cut": 6,
+      "active": "B"
+    }
+  },
+  {
+    "lab": 37,
+    "x": 7,
+    "kind": "Library verification",
+    "metric": "Restart version",
+    "columns": [
+      "cut after step",
+      "written",
+      "checked",
+      "trial",
+      "confirmed",
+      "restart version"
+    ],
+    "rows": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        3
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        3
+      ],
+      [
+        2,
+        0,
+        0,
+        0,
+        0,
+        3
+      ],
+      [
+        3,
+        1,
+        0,
+        0,
+        0,
+        3
+      ],
+      [
+        4,
+        1,
+        1,
+        0,
+        0,
+        3
+      ],
+      [
+        5,
+        1,
+        1,
+        1,
+        0,
+        3
+      ],
+      [
+        6,
+        1,
+        1,
+        1,
+        1,
+        4
+      ],
+      [
+        7,
+        1,
+        1,
+        1,
+        1,
+        4
+      ]
+    ],
+    "summary": 4,
+    "details": {
+      "selected_cut": 7,
+      "active": "B"
+    }
+  }
+]

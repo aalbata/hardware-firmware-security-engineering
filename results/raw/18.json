@@ -1,0 +1,562 @@
+[
+  {
+    "lab": 18,
+    "x": 0,
+    "kind": "Compiled teaching image",
+    "metric": "Failed records",
+    "columns": [
+      "record",
+      "data bytes",
+      "residue",
+      "bad"
+    ],
+    "rows": [
+      [
+        0,
+        16,
+        0,
+        0
+      ],
+      [
+        1,
+        16,
+        0,
+        0
+      ],
+      [
+        2,
+        16,
+        0,
+        0
+      ],
+      [
+        3,
+        16,
+        0,
+        0
+      ],
+      [
+        4,
+        16,
+        0,
+        0
+      ],
+      [
+        5,
+        16,
+        0,
+        0
+      ],
+      [
+        6,
+        16,
+        0,
+        0
+      ],
+      [
+        7,
+        12,
+        0,
+        0
+      ],
+      [
+        8,
+        0,
+        0,
+        0
+      ]
+    ],
+    "summary": 0,
+    "details": {}
+  },
+  {
+    "lab": 18,
+    "x": 1,
+    "kind": "Compiled teaching image",
+    "metric": "Failed records",
+    "columns": [
+      "record",
+      "data bytes",
+      "residue",
+      "bad"
+    ],
+    "rows": [
+      [
+        0,
+        16,
+        1,
+        1
+      ],
+      [
+        1,
+        16,
+        0,
+        0
+      ],
+      [
+        2,
+        16,
+        0,
+        0
+      ],
+      [
+        3,
+        16,
+        0,
+        0
+      ],
+      [
+        4,
+        16,
+        0,
+        0
+      ],
+      [
+        5,
+        16,
+        0,
+        0
+      ],
+      [
+        6,
+        16,
+        0,
+        0
+      ],
+      [
+        7,
+        12,
+        0,
+        0
+      ],
+      [
+        8,
+        0,
+        0,
+        0
+      ]
+    ],
+    "summary": 1,
+    "details": {}
+  },
+  {
+    "lab": 18,
+    "x": 2,
+    "kind": "Compiled teaching image",
+    "metric": "Failed records",
+    "columns": [
+      "record",
+      "data bytes",
+      "residue",
+      "bad"
+    ],
+    "rows": [
+      [
+        0,
+        16,
+        1,
+        1
+      ],
+      [
+        1,
+        16,
+        0,
+        0
+      ],
+      [
+        2,
+        16,
+        0,
+        0
+      ],
+      [
+        3,
+        16,
+        0,
+        0
+      ],
+      [
+        4,
+        16,
+        0,
+        0
+      ],
+      [
+        5,
+        16,
+        0,
+        0
+      ],
+      [
+        6,
+        16,
+        0,
+        0
+      ],
+      [
+        7,
+        12,
+        0,
+        0
+      ],
+      [
+        8,
+        0,
+        0,
+        0
+      ]
+    ],
+    "summary": 1,
+    "details": {}
+  },
+  {
+    "lab": 18,
+    "x": 3,
+    "kind": "Compiled teaching image",
+    "metric": "Failed records",
+    "columns": [
+      "record",
+      "data bytes",
+      "residue",
+      "bad"
+    ],
+    "rows": [
+      [
+        0,
+        16,
+        1,
+        1
+      ],
+      [
+        1,
+        16,
+        0,
+        0
+      ],
+      [
+        2,
+        16,
+        0,
+        0
+      ],
+      [
+        3,
+        16,
+        0,
+        0
+      ],
+      [
+        4,
+        16,
+        0,
+        0
+      ],
+      [
+        5,
+        16,
+        0,
+        0
+      ],
+      [
+        6,
+        16,
+        0,
+        0
+      ],
+      [
+        7,
+        12,
+        0,
+        0
+      ],
+      [
+        8,
+        0,
+        0,
+        0
+      ]
+    ],
+    "summary": 1,
+    "details": {}
+  },
+  {
+    "lab": 18,
+    "x": 4,
+    "kind": "Compiled teaching image",
+    "metric": "Failed records",
+    "columns": [
+      "record",
+      "data bytes",
+      "residue",
+      "bad"
+    ],
+    "rows": [
+      [
+        0,
+        16,
+        1,
+        1
+      ],
+      [
+        1,
+        16,
+        0,
+        0
+      ],
+      [
+        2,
+        16,
+        0,
+        0
+      ],
+      [
+        3,
+        16,
+        0,
+        0
+      ],
+      [
+        4,
+        16,
+        0,
+        0
+      ],
+      [
+        5,
+        16,
+        0,
+        0
+      ],
+      [
+        6,
+        16,
+        0,
+        0
+      ],
+      [
+        7,
+        12,
+        0,
+        0
+      ],
+      [
+        8,
+        0,
+        0,
+        0
+      ]
+    ],
+    "summary": 1,
+    "details": {}
+  },
+  {
+    "lab": 18,
+    "x": 5,
+    "kind": "Compiled teaching image",
+    "metric": "Failed records",
+    "columns": [
+      "record",
+      "data bytes",
+      "residue",
+      "bad"
+    ],
+    "rows": [
+      [
+        0,
+        16,
+        255,
+        1
+      ],
+      [
+        1,
+        16,
+        0,
+        0
+      ],
+      [
+        2,
+        16,
+        0,
+        0
+      ],
+      [
+        3,
+        16,
+        0,
+        0
+      ],
+      [
+        4,
+        16,
+        0,
+        0
+      ],
+      [
+        5,
+        16,
+        0,
+        0
+      ],
+      [
+        6,
+        16,
+        0,
+        0
+      ],
+      [
+        7,
+        12,
+        0,
+        0
+      ],
+      [
+        8,
+        0,
+        0,
+        0
+      ]
+    ],
+    "summary": 1,
+    "details": {}
+  },
+  {
+    "lab": 18,
+    "x": 6,
+    "kind": "Compiled teaching image",
+    "metric": "Failed records",
+    "columns": [
+      "record",
+      "data bytes",
+      "residue",
+      "bad"
+    ],
+    "rows": [
+      [
+        0,
+        16,
+        1,
+        1
+      ],
+      [
+        1,
+        16,
+        0,
+        0
+      ],
+      [
+        2,
+        16,
+        0,
+        0
+      ],
+      [
+        3,
+        16,
+        0,
+        0
+      ],
+      [
+        4,
+        16,
+        0,
+        0
+      ],
+      [
+        5,
+        16,
+        0,
+        0
+      ],
+      [
+        6,
+        16,
+        0,
+        0
+      ],
+      [
+        7,
+        12,
+        0,
+        0
+      ],
+      [
+        8,
+        0,
+        0,
+        0
+      ]
+    ],
+    "summary": 1,
+    "details": {}
+  },
+  {
+    "lab": 18,
+    "x": 7,
+    "kind": "Compiled teaching image",
+    "metric": "Failed records",
+    "columns": [
+      "record",
+      "data bytes",
+      "residue",
+      "bad"
+    ],
+    "rows": [
+      [
+        0,
+        16,
+        1,
+        1
+      ],
+      [
+        1,
+        16,
+        0,
+        0
+      ],
+      [
+        2,
+        16,
+        0,
+        0
+      ],
+      [
+        3,
+        16,
+        0,
+        0
+      ],
+      [
+        4,
+        16,
+        0,
+        0
+      ],
+      [
+        5,
+        16,
+        0,
+        0
+      ],
+      [
+        6,
+        16,
+        0,
+        0
+      ],
+      [
+        7,
+        12,
+        0,
+        0
+      ],
+      [
+        8,
+        0,
+        0,
+        0
+      ]
+    ],
+    "summary": 1,
+    "details": {}
+  }
+]

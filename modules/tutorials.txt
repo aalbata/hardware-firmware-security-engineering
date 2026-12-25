@@ -1,0 +1,214 @@
+# 01|Turn a complaint into a test
+Imagine the service desk receives two photographs. The first shows a setting of 8 degrees Celsius and the second shows 4. Can you tell whether anything went wrong? A technician could have made an approved change. You need a record of the request, the conditions when it arrived and the result.
+## Write a rule that someone else can test
+Divide a sheet into three columns headed Before, Request and After. Under Before write 8 and idle. Under Request write visitor and 4. Now cover the After column. Decide what a well-designed logger should do, then write 8 there. This expected result is sometimes called an oracle. Write it independently of the program you plan to check.
+A bit is a symbol with two possible values. Here 1 means yes and 0 means no. Put the answers to three questions in order. Does the sender have service authority? Is the number allowed? Is the device idle? The visitor in this example gives 0, 1, 1. Keeping the zero on the left preserves the position of the answer.
+## Change one fact at a time
+Make a second line for a technician asking for 4 under the same conditions. Only the first answer changes. If both requests succeed, the system has failed to distinguish the two people. If both fail, the technician cannot do the job. Recording the new value alone also misses a write of 8 over 8. Observe the permission to write as well as the contents.
+## Put time back into the story
+Suppose a technician finishes a repair and the power returns with the old permission still set. A correct rule applied to an out-of-date fact can still authorize the visitor. Lab 01 checks the rule for every input. Lab 02 asks how long the input can remain wrong. Keep those two diagnoses separate in your notebook.
+# 02|Read a word one column at a time
+Write 4, 2 and 1 across the top of three squares. To represent six, take four, take two and skip one. Put a mark in each square you used. Reading a mark as 1 and a blank as 0 gives 110. For zero leave all three squares empty and write 000. The width of a word tells you how many places are available.
+## Make the difference between gates visible
+Place 110 above 011. Circle a column only if both marks are present. The result is 010. Next use a fresh copy and circle any occupied column. You get 111. Finally cancel any pair of marks in the same column. The marks left are 101. These are the results of AND, OR and XOR in that order.
+For addition do something different with a pair. Exchange two units of one weight for a single unit of the next weight. The middle pair makes another four. Two fours make an eight, which lies outside the three squares. Six plus three gives a stored 001 with a carry of one. Check the full value by adding the eight back to the low word.
+## Separate a choice from a memory
+Draw two boxes with a pencil line between them. The first chooses input A or B. The second stores that choice when a clock edge occurs. Imagine A is 1, B is 0 and the old stored value is 0. Select A. The wire now carries 1 while storage still holds 0. Immediately after the edge storage holds 1. If the trace is labeled before edge, you see that new value on the next line.
+Now connect the stored value to an incrementer. A carry can be discarded, saved as a flag or used to hold the count at its limit. The right choice depends on what the operator must know after the count reaches seven.
+# 03|Keep addresses, names and values separate
+A processor follows a list of instructions. An instruction names an operation and says where to find its inputs. For this exercise imagine a row of boxes named x0, x1, x2 and so on. A box name can stay the same while its contents change. The slider labeled x supplies a number. The label x1 identifies a particular box.
+## Act out one instruction
+Write three zeros under the first three box names. Write the program counter, abbreviated PC, in a separate column. At PC 0 copy the value in x0 onto scrap paper, add five and write the result to x1. This is the idea behind ADDI, add immediate. The immediate is a number included in the instruction itself. Advance the PC by four because this instruction occupies four bytes. A byte contains eight bits.
+At PC 4 read x1, add three and put eight in x2. At PC 8 read x2 and add one. The destination is x0, whose value is fixed. Discard nine. A useful trace records the attempted destination even when the stored values do not change.
+## What if work is interrupted?
+A routine may ask another routine to do something before it can finish. Write each unfinished routine on a separate card and stack the newest on top. When the top routine finishes, the card below tells you whose work resumes. Each card costs storage. Count the cards present at the same instant, including any interrupt that can arrive then.
+A pending bit answers a different question. It records whether any work is waiting. Imagine a doorbell lamp that stays lit until acknowledged. Ringing twice while it is lit cannot make the lamp more lit. If a logger must account for every sample, compare the arrival count with the service count and what remains pending.
+# 04|Read the C file without a compiler
+Use a plain text editor to open firmware/logger.c in the extracted course. Leave the file unchanged. A line surrounded by slash-star and star-slash is a comment for humans. Braces group statements. The word typedef gives a type a convenient name. Here word means an unsigned integer, four bytes on this teaching target.
+## Start at reset
+Find void reset(void). The first void says the function returns no value. The second says it takes no arguments. Read the for line in three stages. Start i at zero. Continue while i is less than eight. After each body, increase i by one. The body therefore runs for 0 through 7. Square brackets select a numbered element starting at zero.
+Trace i equal to three. The expression accept(i) passes three to a function whose local name for it is flags. The single ampersand in flags & 7u keeps the low three bits. The u marks an unsigned constant. Two equal signs compare values. Three is unequal to seven, so the returned answer is zero. A single equal sign in the caller stores that answer in log_words[3].
+## Locate the result in memory
+The prefix 0x denotes hexadecimal. After 9 come A through F for ten through fifteen. Each digit covers four bits. Starting at 0x20000000, move three groups of four bytes. Twelve bytes is C in hexadecimal, so the store starts at 0x2000000C. The next word starts at 0x20000010.
+A compiler translates the C instructions into machine instructions. An assembly listing gives those operations short names. Compare the inputs and the returned value first. Lab 27 lets you see why counting source lines is a poor guide to the number of instructions executed.
+# 05|Decide what counts as a completed run
+Imagine seeing a row of eight zeros in the logger's test area. Seven of them are exactly what you expected. One should have been a one. Before blaming the permission rule, ask whether the processor has reached the eighth test yet. Unwritten storage that started at zero can make the first seven answers look correct.
+## Build a paper copy of the mailbox
+Number nine squares from 0 to 8. Put a question mark in each square. For the first eight, write the expected acceptance decisions in pencil above them. Put the word complete above square 8. Now imitate reset in firmware/logger.c. Replace a question mark only when the corresponding store executes.
+Pause after the seventh store. You can account for seven zeros. The last test and the marker are still unknown. Resume for two more stores. Square 7 becomes one and square 8 receives the constant 0x53414645. With four bytes per word, the marker starts 32 bytes beyond the base, at 0x20000020. If you repeat the experiment, use a fresh machine or clear the previous evidence first. An old marker can be misleading.
+## Separate the timing question
+Suppose the processor looks for the marker at ticks 0, 3 and 6. If it appears at tick 4, the first observation is at tick 6. Two ticks of the apparent delay belong to observation. If a status flag disappears at tick 5, the observer may miss it entirely.
+Lab 11 assumes a persistent flag. Lab 12 changes the spacing between observations. Neither runs a board emulator. To compare the two virtual processors separately, follow Extension A in docs/instruments.md. A paper check can establish the expected mailbox even when the optional tools are unavailable.
+# 06|A record is more than its newest byte
+Write a four-digit locker code in pencil. Now imagine that the only permitted edit is crossing out a digit. You can remove a mark, but restoring a crossed-out digit requires replacing the entire card. The card illustrates why a device that can read a single byte may need a much larger operation to change it.
+## Decide if erasure is necessary
+For the storage rule in Lab 13, write 1100 above 1010. Inspect each position vertically. The first one can stay. The second one can be cleared. The third position needs a one where a zero already exists. The fourth can stay zero. Programming alone gives 1000. Restoring the third position requires erasure in this model.
+Now imagine that the card also holds yesterday's measurements. Erasing and rewriting the threshold alone loses those neighbors. Save a separate complete copy, check that it can be read and plan which copy a restart will choose if power disappears during the operation.
+## Check a stored word
+An extra parity bit can tell you that a set of bits has an odd number of ones. Three overlapping checks say more. Number seven places from 1 to 7. The first check covers 1, 3, 5, 7. The second covers 2, 3, 6, 7. The fourth covers 4, 5, 6, 7. A change at position 6 disturbs the second and fourth checks. Their labels add to six. A second simultaneous change invalidates this reasoning.
+## Count the busiest location
+Draw four cells. Deal one mark to each in turn for ten updates. Two cells receive three and two receive two. The mean is two and a half. A cell with a limit of two would already be past that limit. Count the busiest cell and include any frequently rewritten index in a real design review.
+# 07|Map one byte across three files
+A file offset answers how far to move from the beginning of a file. An address tells the processor where to find something in its memory map. An index identifies an entry in a list. In Lab 16 all three appear on one line. Give each a label before doing arithmetic with it.
+## Trace the first instruction
+Open the names under the trace. The second displayed section is .text. In the supplied optimized file its offset is 65544 and its destination starts at address 8. The first instruction is eight bytes from the beginning of the flat image. The extra 65536 bytes of offset in the ELF file do not describe a delay or a flash requirement. Do not generalize that difference to a different layout.
+## Read a vector with a pencil
+Write four byte positions from zero through three. Place 00, 10, 00 and 20 beneath them. These pairs are hexadecimal. Reverse the order of the pairs to write the conventional high-first word, preserving the order of the digits inside each pair. The result is 20 00 10 00. Repeat on positions four through seven. The result is 00 00 00 19. Removing the low state bit leaves address 0x18, decimal 24. The address of reset differs from the beginning of .text because another function comes first.
+## Check the transport copy
+Open firmware/logger.hex as plain text. Ignore the initial colon. The first pair 10 represents sixteen data bytes. The next four digits give address zero. The next pair 00 identifies a data record. Count sixteen more pairs and leave the last pair, C7, for the checksum. Lab 18 checks the sum of these byte values. It operates on a copy in memory. Keep the supplied file intact.
+# 08|Give each bit a job
+Write a capital B. A transmitter needs a numerical representation of this character and an agreement about the order in which the pieces will travel. The American Standard Code for Information Interchange, abbreviated ASCII, assigns B the value 66. The two set positions have weights 64 and 2.
+## Draw the time axis first
+Draw ten cells. Write start over the first cell and stop over the last. Give the middle cells the weights 1, 2, 4, 8, 16, 32, 64 and 128 from left to right. Fill in the start with zero and the stop with one. Between them write 0, 1, 0, 0, 0, 0, 1, 0. A long row of zeros is several cells at the same level. Counting changes in level would miss the boundaries between them.
+## Test the receiver separately
+Cover the character you started with. Exclude both end cells and add the weights of the high data cells. You should recover 66. If you get a different letter, inspect where you began counting and which end you gave weight one. Move the final boundary one cell early on paper. You would inspect the last data bit as a stop and see a low level.
+## Add a check
+The two ones in B already form an even count, so a separate even parity bit would be zero. Change a zero into a one. An odd count now signals a discrepancy. Change a second zero into a one. The count is even again although the value has changed. In Lab 20 the trace includes data and parity only. The start and stop cells belong to the separate framing exercise in Lab 19.
+# 09|Decide who owns a sample
+Give one person a pencil and another a sheet of paper. At each clap the writer records a bit chosen by the partner. If both can send, you need either a separate channel for each direction or a rule for sharing. The first decision when reading a trace is which line carries the information of interest.
+## Two lines sampled together
+For the first arrangement draw an outgoing row and a returning row. Draw eight vertical strokes crossing both rows. The strokes stand for rising clock edges. Place one outgoing and one incoming bit under each stroke. Read each row from left to right using weights 128 down to 1. Eight clock periods can carry two different eight-bit words. A row for each half period in the recording gives sixteen rows but still only eight samples per direction.
+## A shared line
+For the second arrangement imagine a spring that holds a switch up. Either participant can press it down. A participant who lets go cannot force the switch up while the other is pressing. This is the point of the pull-up and open-drain model. The value 1 in a drive column means release.
+For a write to the seven-bit address 0x4A, draw 1001010 followed by the write bit 0. The first eight samples therefore read 10010100. Give the receiver the next opportunity to pull the line low. Counting the ninth sample as part of the address would mix two participants' actions.
+## When two senders begin together
+Start with the two strings 010 and 011. Both participants observe the first two bits they intended. At the third bit one pulls low and the other releases. The participant that released observes zero and withdraws. Check the active columns to distinguish a participant that withdrew from one still sending a series of ones.
+# 10|Read a state transition like a sentence
+Draw four headings. Write clock, control, state before and state after. Read a completed line aloud. At clock zero, with the control high, the controller went from CaptureDR to Exit1DR. The next line must start in Exit1DR. This simple continuity test catches a skipped transition before you interpret any data.
+## Use the state key
+In the teaching model the numbers are names. The first group is 0 Reset and 1 Idle. The data register path is 2 SelectDR, 3 CaptureDR, 4 ShiftDR, 5 Exit1DR, 6 PauseDR, 7 Exit2DR and 8 UpdateDR. The instruction register path uses the same seven roles at 9 through 15 in order, with IR in place of DR.
+The test mode select signal, abbreviated TMS, chooses one of two destinations. Find the row for the current state in the TAP list in models.py. The first number in the pair is the destination for zero and the second is for one. For state 4 the pair is 4 and 5. A low input keeps the controller shifting. A high input takes it to Exit1DR.
+## Make a separate ledger for the data
+Label the incoming bit TDI for test data in and the outgoing bit TDO for test data out. Write the old four-bit word, underline its rightmost bit and copy that bit to TDO. Slide the remaining three places to the right. Put the incoming bit on the left. The result is the next word.
+Lab 24 follows the control path. Lab 25 assumes four shifts and studies only the data path. The two recordings start from independent conditions. Do not align their clock numbers as though they came from one capture.
+# 11|Explain a listing with the source beside it
+A string of readable characters can be an intentional label or an accidental sequence of instruction bytes. Make two columns headed Observation and Interpretation. Under Observation write the offset, exact characters and length. Under Interpretation write where you expect those bytes to live and how you think the program uses them. Keep alternatives until you have independent evidence.
+## Give the label an address
+The byte grid starts at offset zero. Scroll to its end. The last eight bytes of this build spell COLD/07 followed by a zero byte. Find label in firmware/logger.c. The used attribute asks the compiler to retain the object. Check the loop in reset. It writes permission decisions and a completion marker. There is no call there to print this text. Keeping a label and displaying a label are separate behaviors.
+## Walk through the listed operations
+Open Lab 27 and select the optimized build. In the assembly detail a number after a hash sign is a literal operand. Read and as a mask and subs as a subtraction that also sets status flags. The operation clz counts consecutive zeros from the most significant end. The operation lsrs shifts right, filling the vacated positions with zeros. Shifting right by five divides an unsigned value by 32 and discards the remainder.
+After the mask there are only eight possible values. Subtracting seven gives zero in one case. For the seven smaller values the 32-bit representation of the negative difference has its high bit set. The leading-zero count is then zero. This explains all eight results without guessing which inputs are common.
+## Check a size claim
+Add the byte widths of instructions in the function, then compare that total with the entire .text section in Lab 16. A function, a section and a file have different boundaries. State the one your size claim refers to.
+# 12|Design the refusal before the copy
+Imagine a courier arrives with three sealed packets. The label says four. Four spaces are available on the shelf. The shelf can hold the declared delivery, yet the courier cannot supply it. Reverse the situation. Five packets arrive with an accurate label and only four spaces. Now the source is sufficient but the destination is too small.
+## Build a contract
+Write down the declared count, the number actually available and the capacity. For the optional C record exercise require a positive count and check it against both limits. An accepted operation copies exactly the count. A refused operation reports failure and leaves all destination bytes as they were. If a different format permits an empty record, decide explicitly what success means for zero.
+Put A, B, C and D in four boxes as the old value. Try a record of length five. A program that replaces the first four entries before detecting the problem has broken the contract even if it reports failure. A test that checks only the return code would miss this.
+## Preserve information until the decision
+An unsigned eight-bit counter has 256 patterns, from zero to 255. At 250 there are five steps left. A proposed addition of six is already too large. Testing the available room works without ever having to store 256 in a byte.
+The same principle applies to a missing sensor reading. Once a program replaces an unsuccessful read with a plausible older number and discards the validity flag, a later display cannot reconstruct what happened. Retain the acquisition time of the older value and mark the failed attempt separately. A useful test deliberately makes the last good reading match the value the operator expects to see.
+# 13|Specify what a reader is allowed to see
+A display task reads recent samples and prepares text for a small screen. Give it a scratch area for temporary work. If a calculation goes wrong, which bytes should it still be unable to overwrite? Answer from the task's duties before looking at how the memory has been arranged.
+## Draw boundaries that can be tested
+Number twelve boxes from zero to eleven. Enclose each group of four. The first group is data, the second code and the third settings. For this model the display may write only to data. Put a tick above 0 through 3. Put a cross above the other eight boxes. This is the expected policy. Make a second row for the permissions actually granted.
+Check addresses 3 and 4 together. A check on address 0 alone would miss a region rounded up to include code. Check 7 and 8 as well. Both must be denied for this task, even though they belong to different pages. A separate service task could have a different map. The lab covers writes only.
+## Keep a partial update private
+Imagine four fields printed on one form. The clerk can replace fields on the public copy one at a time or prepare a separate complete form before changing the public copy. A reader arriving halfway through the first procedure sees a mixture. In the second procedure the clerk needs a reliable way to say which form is current.
+For the logger, write the two slot names A and B. Point to A. Fill B one byte at a time while keeping the pointer on A. Change the pointer only after B is complete and accepted. Lab 32 treats the pointer change as indivisible. Lab 37 asks what additional evidence a new firmware image needs before the change.
+# 14|Write the receiver's decision first
+The display reads temperature=6. Two files that display those characters may contain different bytes. One might end in a line break and another in a zero byte. Before comparing files, agree on the exact sequence of bytes, the meaning of the fields and whether a terminator is included.
+## Choose what to compare
+For an exact local comparison put the two byte sequences side by side and check their lengths and contents. For a distributed copy you may instead have a previously trusted digest, a short fixed-size result computed from the original bytes. Record where that expected value came from. A digest supplied alongside a file by an unknown sender does not establish who approved the file.
+Lab 33 uses the Secure Hash Algorithm with a 256-bit digest, usually called SHA-256. Thirty-two bytes make 256 bits. The exercise compares prepared examples from the standard library. Its count describes these records only.
+## Decide when a reading becomes usable
+Lab 34 uses the Advanced Encryption Standard in Galois/Counter Mode, abbreviated AES-GCM. Imagine a receiver with two trays, one for unopened records and one for readings approved for use. The receiver supplies a library with the complete protected record, its nonce, the shared key and the agreed context. The short label v1 is associated data. Both ends must agree on it even though it is visible.
+Only an authenticated result may enter the second tray. On a failed check, leave the application value unchanged and report failure without interpreting partial data. The exercises store the outcome of the check. They do not store key material.
+## Ask about time separately
+A genuine observation from yesterday can still be inappropriate for today's alarm. An application needs its own freshness rule, such as an authenticated sequence number compared with a remembered accepted value. No freshness decision is included in the message lab.
+# 15|Rehearse a restart with two cards
+Label one card A, version 3, confirmed. Label the other B, version 4, candidate. Put a coin on A. The coin marks the choice that will survive a power cut. Keep a separate finger on the image running during a trial. Your finger can move before the coin does.
+## Establish eligibility
+A signature is checked against a public key the verifier already trusts. In this course the signed record begins with a four-byte version, most significant byte first. Version four is encoded as 00 00 00 04. The rest is the supplied image. The verification decision concerns the complete record. The minimum version rule then decides whether an authentic package is still eligible.
+Make three candidate slips. One has an invalid signature, one is an authentic version two, and one is an authentic version four. With the minimum at three the first fails verification, the second fails policy and the third may proceed to trial. None of those decisions by itself moves the coin.
+## Interrupt the procedure
+Finish writing B. Check its record. Place your finger on B when the trial starts. Freeze there and remove your finger to imitate a power cut. The coin is still on A. Now repeat from the beginning and allow the trial to succeed. Move the coin as the single confirmation action. Remove your finger again. The choice now survives on B.
+## Test the reason for a refusal
+A damaged image and an unsuccessful health trial both leave the coin on A. To tell the two stories apart, inspect the first stage that differs from a healthy run. A record of the restart version alone discards that evidence. Use the three scenario buttons in Lab 37 and save the checked, trial and confirmed fields alongside the version.
+# 16|Take snapshots of a moving signal
+Imagine watching the mark on a rotating wheel under a flashing light. If the wheel makes exactly one turn between flashes, the mark appears to stand still. The observation is accurate at each flash. It is your inference about what happened between flashes that needs care.
+## Label the observation times
+Draw nine dots from zero through one second, evenly spaced. There are eight gaps. A recorder taking eight samples per second reaches dot eight at the start of its next second. If you keep both endpoints in two adjacent blocks, you count their shared dot twice.
+At two cycles per second, one gap is a quarter turn. Starting at a zero crossing, the sine values run zero, one, zero, minus one and back to zero. At ten cycles per second one gap is a whole turn plus a quarter. The additional full turn disappears from the observations. Try the motion with a pencil on a clock face before opening Lab 38.
+## Distinguish level from power
+Write minus two, two, minus two, two. The average is zero. Square each value before averaging and the result is four. Now write a separate disturbance sequence of one, one, minus one, minus one. Its mean square is one. The signal has four times this noise power under the common scaling used here.
+A decibel expresses a ratio on a logarithmic scale. Multiplying the power ratio by ten adds ten decibels. A negative value is possible when the signal power is smaller than the noise power. In Lab 39 you can inspect the clean signal and noise separately because both were generated. That separation would require justification in a measured recording.
+# 17|Do a small comparison by hand
+Give group zero the readings 1, 2 and 3. Give group one the readings 3, 4 and 5. Their means are two and four. Always specify the order of subtraction. Group one minus group zero gives a difference of two units. Reversing that order would change the sign of the answer.
+## Estimate the spread
+Subtract two from the first group. Its deviations are minus one, zero and one. Their squares add to two. Divide by two, the sample count less one, to obtain a sample variance of one. The second group has the same deviations around four. Its variance is also one.
+For an independent comparison divide each variance by its own group size. Add one third from each group to get two thirds and take the square root. The estimated standard error is about 0.8165 units. The difference of two divided by this number gives a Welch statistic of about 2.45. It measures size relative to estimated sampling variation. It has no temperature unit.
+## What does the interval describe?
+Imagine drawing many independent pairs of groups and applying the same interval procedure each time. A well-calibrated 95 percent procedure would include the true difference in about 95 percent of those repetitions. The normal approximation in the viewer is an illustration. With very small groups, use an appropriate finite-sample method. Do not interpret the endpoints as a range for individual readings.
+## A second view of the same data
+Give every observation its group label as a second column. In a balanced design the average label is one half. A reading above the overall mean paired with label one contributes a positive product after centering. A high reading paired with zero contributes a negative product. Lab 40 combines all those products. Lab 41 instead compares the group means. They reuse the same readings, so agreement is not independent confirmation.
+# 18|Choose the unit of comparison
+A public queue contains eight entries. A clerk checks entries from the front until a blue card appears. Place the blue card in the third slot. The clerk examines three cards. Another clerk examines every card and then returns the position of the first blue one. The two answers agree although the work counts differ.
+## Turn the story into a test
+Number the slots 0 through 7. Put a mark under each slot reached by the first clerk, including the match. Draw a second row with a mark under every slot. Move the card one slot to the right. The first row gains one mark while the second stays unchanged. Put the card at the end and both rows contain eight marks. That single comparison would miss the difference between the procedures.
+## Pair before subtracting
+Suppose the short job takes ten ticks and the long job takes sixteen. On a busy trial both receive an extra four ticks. Write 14 and 20 on one line. On a quiet trial both finish four ticks early. Write 6 and 12 on another. Subtract across each line. Both differences are six.
+Now ignore the lines. The slowest short job took fourteen ticks while the fastest long job took twelve. Those ranges overlap by two ticks. No short job in the same trial took longer than its partner. Both statements can be true because they compare different observations.
+## Check the design assumption
+The model deliberately adds the same disturbance to both jobs in a pair. Matching row numbers in two unrelated files would not create that shared disturbance. A real comparison needs a reason to pair observations and a record of what the two members share. Keep the trial identifier whenever you export the simulated data.
+# 19|Predict the shape before looking at the peak
+Sketch two horizontal lines. On the upper line draw a step from zero to one. Hold it there for four ticks before returning to zero. On the lower line draw a mark only when the upper line changes. Use an upward mark for a rise and a downward one for a fall. You have made the core prediction in Lab 45.
+## Use a reference value
+The difference at the first recorded sample needs a preceding value. The model declares the first response zero. For later samples subtract the previous value from the current one. A change from one to zero yields minus one. A change from one to one yields zero. Doubling the scale doubles both positive and negative responses and leaves their locations unchanged.
+## Follow a moving window
+For a separate exercise imagine a narrow window that covers four boxes on a strip of paper. Each box holds zero except box 8, which holds eight. Put the right edge at box 7. The average is zero. Slide right by one. Eight enters the window and the average becomes two. Keep moving. The window includes the eight at right edges 8, 9, 10 and 11. At 12 the eight is gone.
+A rule that triggers above three would respond to the original sample but miss all four averages. Yet adding the four output values gives eight. A smaller peak can coexist with an unchanged sum. If you stopped recording at box 9, you would miss half the output sum.
+Lab 46 starts with its own pulse. It does not filter the output of Lab 45. Treat the two experiments as separate ways of thinking about brief events.
+# 20|Separate a fault from its visible effect
+Suppose a number should be copied unchanged. One line can carry only zero. When the requested bit is zero the delivered number is correct. The restriction on the line is still present. When the requested bit is one the same restriction produces an error. A later check may detect it before the operator receives an incorrect report.
+## Make a fault diary
+Use one row per input. Record the intended value, the imposed change, the value observed and the action taken. For input five, write 00000101. Change bit two to zero. The result is one. For input one, forcing that same bit low leaves the number unchanged. Toggling the bit instead would turn one into five. A permanent low and a one-time inversion make different predictions.
+## Test the stimulus
+A set of sixteen inputs can sound substantial. Write zero through fifteen as eight-bit words. All the high four positions are zero on every row. A stuck-low line in that half has never been asked to do anything it cannot do. A test plan should say which positions were actually driven high.
+## Follow the action after detection
+For the logger draw three circles labeled acquire, check and publish. Put a token on acquire. Advance one place at each tick and start again after publish. Now substitute an unused state on one tick. The recovery rule raises an alarm, suppresses publication and puts the token back on acquire for the next tick. Follow two more ticks to see when work can resume.
+A test that only counts alarms could pass even if a bad sample was published on the alarm tick. Check the forbidden action at that tick and a permitted action after recovery.
+# 21|Trace two kinds of logic on the same clock
+Open hardware/monitor.sv in a text editor. The module is a list of inputs and outputs followed by rules. clk supplies timing. reset initializes the stored history. ready says a request is present. The three positions of channels provide the votes. A signal called previous keeps a single bit of history inside the module.
+## Read two edges slowly
+In the block labeled always_ff, posedge means a transition from low to high. The statements marked with a less-than sign followed by an equals sign schedule updates. For this block read every right-hand side using the old stored values before replacing any of them. The tilde reverses a bit.
+Suppose previous is zero and ready is one, with reset low. The pulse calculation uses one AND the complement of zero, so pulse becomes one. At the same edge previous becomes one. On another high sample the complement of previous is now zero and the pulse falls. An intervening low sample is needed to prepare for another rise.
+## Test a rule with no history
+The always_comb block uses current channel values. For 011 the low pair is high, so the vote is high. The channels disagree, so mismatch is high as well. For 111 the vote remains high but disagreement disappears. The reset branch of the clocked block does not clear this combinational vote.
+## Compare with a separate recording
+Open hardware/simulation.csv. At ticks 2 and 3 ready stays high while pulse falls from one to zero. In the same rows vote changes from zero to one. Different signals are answering different questions. The recorded hardware simulation uses its own stimulus. For a comparison match ready history or channel pattern before comparing outputs.
+# 22|Ask which failures look alike
+A manager requests a single alarm for every problem in the logger. Consider three incidents. The acquisition routine stops, a stored reading changes, and three independent computations no longer agree. Each needs a different observation. An alarm that watches time cannot tell whether a completed computation returned the right answer.
+## Watch time between completions
+Draw four empty squares after a confirmed heartbeat. Each missed tick fills one square. A heartbeat clears the row before the timeout is considered. If the fourth square would be filled but a heartbeat arrives then, the monitor accepts the heartbeat. Without it, the monitor records a reset and begins counting again. This order is a design choice worth documenting explicitly.
+## Watch consistency within a word
+Write 101 beside a copy. Toggle the two lowest bits of the copy to get 110. The two words have the same number of ones. A parity check misses the change. Now toggle only the lowest bit of the original to obtain 100. Parity changes. To discuss detection probability you must also specify how often each kind of change occurs.
+## Watch agreement between copies
+Give three students the correct answer zero. Ask one to invert it. A majority still gives zero and disagreement is visible. Ask two to invert it. Disagreement is still visible, but the answer is now wrong. Ask all three. The answer remains wrong and the disagreement disappears.
+A design review needs two separate entries for each event. Did the system return a correct output? Did it report degraded conditions? Keeping both entries helps distinguish an urgent wrong result from a maintenance need that has not yet changed the answer.
+# 23|Write the failure you would accept as proof
+Suppose a specification says that reset must prevent publication. Circle the two facts that together would refute it. Reset is active and publication occurs. The remaining inputs can be chosen in any way. A single row with both circled facts is enough to send the design back for correction.
+## Enumerate a small space
+Write the eight three-bit patterns from 000 to 111. For this chapter label the places reset, ready and valid from left to right. Pattern 011 is a normal request with both ready and valid true. Pattern 111 adds reset. A controller that checks only the two low bits publishes in both rows. A correct reset interlock separates them. Test both rows again after the change.
+The meaning of a bit is a local agreement. In Chapter 1 the high bit stood for service authority. Here it means reset. Copy the column names whenever you move a test from one chapter to another.
+## Examine a promise with a deadline
+Draw a tree with two branches at each tick, one marked zero for unavailable and one marked one for ready. After two ticks the paths are 00, 01, 10 and 11. Service occurs at the first one. Only 00 is still waiting. The assumption that tick three will be ready leaves 00 possible so far.
+Extend that waiting path. It can become 000 or 001 without a constraint. The stated guarantee removes 000. The surviving path receives service on the third tick. This argument relies on the environment keeping its promise. If your application cannot require that promise, specify a timeout and a visible failure action instead of claiming a response is inevitable.
+# 24|Give another person a test they can repeat
+A colleague writes that the permission test failed. Ask for the shortest record that would let you reproduce the difference. You need the model, its setting, the particular request, the expected outcome and the observation. A screenshot showing only a count of one leaves too many possibilities.
+## Prepare the expected answer first
+Make a row of eight boxes. Above the boxes put request numbers 0 through 7. Under each write its required result from the policy sentence. Only the last box gets a one. Fold the paper to hide this row while you record the candidate. Unfold it and mark differences. Another student can review the expectation without reading the implementation.
+## Give two tests meaningful names
+The name visitor with valid value while idle tells a reader why case 3 matters. The name authorized service while idle tells a reader what case 7 protects. If only the first test runs, a device that refuses everyone could pass. If only the second runs, a device that admits everyone could pass. The two cases are useful early checks. With only eight requests available, complete the enumeration as well.
+## Keep a replay record
+For the missing service check record Lab 58, mask 3, case 3, expected 0, observed 1. Save the exported rows. Repeat with mask 7 and keep both files. A regression test should still reproduce the known disagreement for the deliberately incomplete rule. A passing course test can therefore accompany an unsafe design example.
+For an unfamiliar project identify what a coverage percentage counts. Executed inputs, visited branches and detected faults have different denominators. Record a missing test in words before deciding whether another percentage point would change the decision.
+# 25|Write a decision someone could challenge
+Imagine you are the reviewer at the end of the course. The question is whether the simulated logger is ready for a further classroom trial. You may allow a limited exercise, request a correction or ask for more evidence. Write the proposed use at the top of your report. Revisit it before signing the recommendation.
+## Follow a candidate through the gates
+Take version two with a good signature, a complete frame and a successful health check. It still fails the minimum version of three. Now use version four with an unsuitable frame. A different gate prevents commitment. A count of rejected versions cannot identify which check caused either refusal. Keep each decision beside its input.
+## Example of a defensible finding
+Under guard mask 3 the model accepts case 3, an idle visitor submitting a valid setting. The policy requires refusal. An unapproved threshold could change when the simulated alarm responds. Restore the service check. Repeat cases 3 and 7 and the complete eight-case sweep. Close the finding for this rule only when case 3 is refused, case 7 succeeds and no other mismatch remains. The role signal still comes from the model.
+## Decide what to do next
+For each open item name a person or role responsible for the next check. A firmware maintainer can correct a guard. A test designer can repeat the public sensor comparison. A system designer must decide whether simultaneous voter faults are inside the required operating conditions. Those actions answer different questions, even if the summary counts each item once.
+Keep a short conclusion on the first page and the records that could overturn it immediately behind it. If a new reader cannot reconstruct your decision from those records, identify the missing observation before recommending a wider trial.

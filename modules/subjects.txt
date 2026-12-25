@@ -1,0 +1,60 @@
+Access control, required and accepted writes|Authorization, missing service check
+Reset, service permission|Stale grants
+Binary addition, carry|Overflow, three-bit sum
+Clock edges, stored value|Multiplexer, selected input
+Counters, wrap and saturation|Saturation, event counts
+Instruction execution, ADDI|Zero register
+Stack frames|Stack capacity, signed margin
+Interrupts, masked arrivals|Pending bit, merged events
+Byte order, two-byte read|Bounds, last legal byte
+Bit masks, field replacement|Register writes, preserved fields
+Polling, ready bit|Latency, readiness to observation
+Timer phase|Sampling, repeated phases
+Flash, programming and erasure|Erasure, bit transitions
+Hamming code|Syndrome, position of an error
+Write rotation|Wear, maximum cell count
+Executable and Linkable Format (ELF)|Sections, offsets and addresses
+Reset vector|Stack pointer, initial value
+Hexadecimal records|Checksum, record residue
+Serial frames, start and stop|Bit order, serial character
+Parity, even|Error detection, paired changes
+Serial Peripheral Interface (SPI)|Clocked input, sample positions
+Two-wire addressing|Acknowledgment, ninth clock
+Arbitration, shared line|Bus contention, active controllers
+Test access port (TAP)|State transitions, test reset
+Scan register|Shift order, outgoing bits
+Strings, minimum length|Printable bytes, image offsets
+Disassembly, function boundaries|Instruction widths
+Buffer capacity|Copy operation, refusal
+Integer overflow|Truncation, byte sum
+Missing samples|Cache, last valid reading
+Page permissions|Write isolation
+Power interruption, settings|Atomic commit, two slots
+Hash, comparison of message digests|Hamming distance, digest bytes
+Authenticated encryption|Verification, original and changed records
+Digital signature|Trust, verification key
+Rollback policy|Version floor, permitted images
+Firmware update, trial|Recovery, interrupted update
+Aliasing|Sine waves, equal samples
+Signal-to-noise ratio|Decibels, mean square power
+Correlation, public groups|Group membership, centered observations
+Welch statistic|Confidence interval, normal approximation
+False alarms|Thresholds, simulated null trials
+Early termination|Operation counts, full scan
+Jitter, paired timings|Overlap, timing ranges
+Coupling, simulated|Edges, pickup amplitude
+Moving average|Filtering, peak duration
+Faults, bit significance|Absolute error, bit flip
+Stuck-low faults|Fault exposure, input range
+Illegal states|Controller recovery, publish signal
+Pulse detector|Rising edges, request count
+Majority vote|Channel disagreement
+Watchdog, heartbeat|Deadline, competing events
+Error masks, parity|Undetected errors, enumeration
+Redundancy, three copies|Voter, unanimous error
+Reset interlock|Publication, forbidden assignment
+Liveness, eventual service|Readiness assumption, third tick
+Coverage, executed inputs|Success path, omitted case
+Regression tests|Policy comparison, mismatched cases
+Release criteria|Commit, independent vetoes
+Acceptance review|Findings, disposition

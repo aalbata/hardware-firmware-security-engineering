@@ -1,0 +1,482 @@
+[
+  {
+    "lab": 60,
+    "x": 0,
+    "kind": "Mixed classroom evidence",
+    "metric": "Findings",
+    "columns": [
+      "check",
+      "pass",
+      "investigate"
+    ],
+    "rows": [
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        2,
+        1,
+        0
+      ],
+      [
+        3,
+        1,
+        0
+      ],
+      [
+        4,
+        1,
+        0
+      ],
+      [
+        5,
+        1,
+        0
+      ],
+      [
+        6,
+        1,
+        0
+      ]
+    ],
+    "summary": 0,
+    "details": {
+      "checks": [
+        "access",
+        "UART parity",
+        "signature",
+        "restart",
+        "public sensor groups",
+        "voter",
+        "reset"
+      ]
+    }
+  },
+  {
+    "lab": 60,
+    "x": 1,
+    "kind": "Mixed classroom evidence",
+    "metric": "Findings",
+    "columns": [
+      "check",
+      "pass",
+      "investigate"
+    ],
+    "rows": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        2,
+        1,
+        0
+      ],
+      [
+        3,
+        1,
+        0
+      ],
+      [
+        4,
+        1,
+        0
+      ],
+      [
+        5,
+        1,
+        0
+      ],
+      [
+        6,
+        1,
+        0
+      ]
+    ],
+    "summary": 1,
+    "details": {
+      "checks": [
+        "access",
+        "UART parity",
+        "signature",
+        "restart",
+        "public sensor groups",
+        "voter",
+        "reset"
+      ]
+    }
+  },
+  {
+    "lab": 60,
+    "x": 2,
+    "kind": "Mixed classroom evidence",
+    "metric": "Findings",
+    "columns": [
+      "check",
+      "pass",
+      "investigate"
+    ],
+    "rows": [
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        2,
+        1,
+        0
+      ],
+      [
+        3,
+        1,
+        0
+      ],
+      [
+        4,
+        0,
+        1
+      ],
+      [
+        5,
+        1,
+        0
+      ],
+      [
+        6,
+        1,
+        0
+      ]
+    ],
+    "summary": 1,
+    "details": {
+      "checks": [
+        "access",
+        "UART parity",
+        "signature",
+        "restart",
+        "public sensor groups",
+        "voter",
+        "reset"
+      ]
+    }
+  },
+  {
+    "lab": 60,
+    "x": 3,
+    "kind": "Mixed classroom evidence",
+    "metric": "Findings",
+    "columns": [
+      "check",
+      "pass",
+      "investigate"
+    ],
+    "rows": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        2,
+        1,
+        0
+      ],
+      [
+        3,
+        1,
+        0
+      ],
+      [
+        4,
+        0,
+        1
+      ],
+      [
+        5,
+        1,
+        0
+      ],
+      [
+        6,
+        1,
+        0
+      ]
+    ],
+    "summary": 2,
+    "details": {
+      "checks": [
+        "access",
+        "UART parity",
+        "signature",
+        "restart",
+        "public sensor groups",
+        "voter",
+        "reset"
+      ]
+    }
+  },
+  {
+    "lab": 60,
+    "x": 4,
+    "kind": "Mixed classroom evidence",
+    "metric": "Findings",
+    "columns": [
+      "check",
+      "pass",
+      "investigate"
+    ],
+    "rows": [
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        2,
+        1,
+        0
+      ],
+      [
+        3,
+        1,
+        0
+      ],
+      [
+        4,
+        1,
+        0
+      ],
+      [
+        5,
+        0,
+        1
+      ],
+      [
+        6,
+        1,
+        0
+      ]
+    ],
+    "summary": 1,
+    "details": {
+      "checks": [
+        "access",
+        "UART parity",
+        "signature",
+        "restart",
+        "public sensor groups",
+        "voter",
+        "reset"
+      ]
+    }
+  },
+  {
+    "lab": 60,
+    "x": 5,
+    "kind": "Mixed classroom evidence",
+    "metric": "Findings",
+    "columns": [
+      "check",
+      "pass",
+      "investigate"
+    ],
+    "rows": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        2,
+        1,
+        0
+      ],
+      [
+        3,
+        1,
+        0
+      ],
+      [
+        4,
+        1,
+        0
+      ],
+      [
+        5,
+        0,
+        1
+      ],
+      [
+        6,
+        1,
+        0
+      ]
+    ],
+    "summary": 2,
+    "details": {
+      "checks": [
+        "access",
+        "UART parity",
+        "signature",
+        "restart",
+        "public sensor groups",
+        "voter",
+        "reset"
+      ]
+    }
+  },
+  {
+    "lab": 60,
+    "x": 6,
+    "kind": "Mixed classroom evidence",
+    "metric": "Findings",
+    "columns": [
+      "check",
+      "pass",
+      "investigate"
+    ],
+    "rows": [
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        2,
+        1,
+        0
+      ],
+      [
+        3,
+        1,
+        0
+      ],
+      [
+        4,
+        0,
+        1
+      ],
+      [
+        5,
+        0,
+        1
+      ],
+      [
+        6,
+        1,
+        0
+      ]
+    ],
+    "summary": 2,
+    "details": {
+      "checks": [
+        "access",
+        "UART parity",
+        "signature",
+        "restart",
+        "public sensor groups",
+        "voter",
+        "reset"
+      ]
+    }
+  },
+  {
+    "lab": 60,
+    "x": 7,
+    "kind": "Mixed classroom evidence",
+    "metric": "Findings",
+    "columns": [
+      "check",
+      "pass",
+      "investigate"
+    ],
+    "rows": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        2,
+        1,
+        0
+      ],
+      [
+        3,
+        1,
+        0
+      ],
+      [
+        4,
+        0,
+        1
+      ],
+      [
+        5,
+        0,
+        1
+      ],
+      [
+        6,
+        1,
+        0
+      ]
+    ],
+    "summary": 3,
+    "details": {
+      "checks": [
+        "access",
+        "UART parity",
+        "signature",
+        "restart",
+        "public sensor groups",
+        "voter",
+        "reset"
+      ]
+    }
+  }
+]

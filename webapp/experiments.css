@@ -1,0 +1,36 @@
+main.wrap{padding:2.2rem 0 4rem}
+main h1{font-size:clamp(2.15rem,4.6vw,3.6rem)}
+main h2{font-size:clamp(1.6rem,3.2vw,2.2rem)}
+.demo{display:grid;grid-template-columns:minmax(0,30%) minmax(0,1fr);gap:5%;align-items:start}
+.demo>div+div{border-top:3px solid var(--accent)}
+.demo label{display:block;font-weight:600;margin:.85rem 0 .35rem}
+.demo select,.demo input,#topic{font:inherit;max-width:100%;color:var(--ink);background:var(--bg);padding:.5rem;border-radius:4px;border:1px solid var(--muted,var(--text));width:100%}
+.demo input[type=range]{accent-color:var(--accent);padding:0;height:2rem}
+#topic{max-width:min(100%,21rem)}
+:focus-visible{outline:3px solid #bf571f;outline-offset:3px}
+#answers,.controls,.strip,.word,.topic{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+#task{font-weight:600}
+button{border-color:var(--text);font-size:.93rem}
+button:disabled{opacity:.7;cursor:default}
+.controls{margin-top:1.3rem}
+#plot{margin:1.3rem 0}
+.bar{display:grid;grid-template-columns:7em minmax(0,1fr) 6em;align-items:center;gap:.5em;margin-block:.75em;font-size:.95rem}
+.bar b{text-align:right;font:600 1em "Segoe UI",sans-serif;overflow-wrap:anywhere}
+.rail{height:1.1em;background:var(--wash);position:relative}
+.rail i{display:block;background:var(--accent);height:100%}
+.rail em{position:absolute;height:150%;top:-25%;width:2px;background:#d26a21}
+.bit,.strip span{display:grid;text-align:center;background:var(--wash);color:var(--ink);flex:1 1 auto;padding:.55em;min-width:2em;border-bottom:3px solid var(--fine)}
+.strip b{font-size:1.4em;margin-top:.25em}
+.bit{font:1.5rem Consolas,monospace}
+.word{flex-wrap:nowrap;gap:.25em;margin:.6rem 0}
+.strip .now,.b1{background:var(--accent);color:var(--on);border-color:var(--accent)}
+.now b{color:inherit}
+.scroll{overflow:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+caption{font-weight:600;text-align:left}
+th,td{text-align:right;border-bottom:1px solid var(--fine);padding:.5em .3em}
+th:first-child{text-align:left}
+#reply,#clue{color:var(--accent);font-weight:600}
+#exercise{margin-top:2.2rem;border-top:1px solid var(--fine)}
+@media(max-width:790px){.demo{display:block}.demo>div+div{margin-top:1.6rem}.word .bit{font-size:1.05em;min-width:1em;padding:.3em}.bar,table{font-size:.83em}.bar{grid-template-columns:5em 1fr 6em}header nav{flex-wrap:wrap;gap:.75rem!important}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}

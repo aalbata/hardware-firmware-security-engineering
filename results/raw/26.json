@@ -1,0 +1,414 @@
+[
+  {
+    "lab": 26,
+    "x": 0,
+    "kind": "Compiled teaching image",
+    "metric": "Printable runs",
+    "columns": [
+      "candidate",
+      "offset",
+      "length"
+    ],
+    "rows": [
+      [
+        0,
+        3,
+        1
+      ],
+      [
+        1,
+        13,
+        1
+      ],
+      [
+        2,
+        18,
+        1
+      ],
+      [
+        3,
+        20,
+        2
+      ],
+      [
+        4,
+        26,
+        2
+      ],
+      [
+        5,
+        29,
+        1
+      ],
+      [
+        6,
+        34,
+        1
+      ],
+      [
+        7,
+        37,
+        1
+      ],
+      [
+        8,
+        39,
+        1
+      ],
+      [
+        9,
+        41,
+        1
+      ],
+      [
+        10,
+        47,
+        1
+      ],
+      [
+        11,
+        52,
+        2
+      ],
+      [
+        12,
+        55,
+        1
+      ],
+      [
+        13,
+        60,
+        2
+      ],
+      [
+        14,
+        63,
+        1
+      ],
+      [
+        15,
+        69,
+        1
+      ],
+      [
+        16,
+        71,
+        1
+      ],
+      [
+        17,
+        77,
+        1
+      ],
+      [
+        18,
+        79,
+        1
+      ],
+      [
+        19,
+        84,
+        2
+      ],
+      [
+        20,
+        87,
+        1
+      ],
+      [
+        21,
+        92,
+        2
+      ],
+      [
+        22,
+        95,
+        1
+      ],
+      [
+        23,
+        101,
+        2
+      ],
+      [
+        24,
+        104,
+        2
+      ],
+      [
+        25,
+        108,
+        2
+      ],
+      [
+        26,
+        111,
+        2
+      ],
+      [
+        27,
+        116,
+        7
+      ]
+    ],
+    "summary": 28,
+    "details": {
+      "strings": [
+        " ",
+        "8",
+        "@",
+        "pG",
+        "oF",
+        " ",
+        "O",
+        "Q",
+        "`",
+        " ",
+        "$",
+        " `",
+        " ",
+        "``",
+        " ",
+        "`",
+        " ",
+        "`",
+        " ",
+        " a",
+        " ",
+        "`a",
+        " ",
+        "aD",
+        "E`",
+        "A0",
+        "a0",
+        "COLD/07"
+      ]
+    }
+  },
+  {
+    "lab": 26,
+    "x": 1,
+    "kind": "Compiled teaching image",
+    "metric": "Printable runs",
+    "columns": [
+      "candidate",
+      "offset",
+      "length"
+    ],
+    "rows": [
+      [
+        0,
+        20,
+        2
+      ],
+      [
+        1,
+        26,
+        2
+      ],
+      [
+        2,
+        52,
+        2
+      ],
+      [
+        3,
+        60,
+        2
+      ],
+      [
+        4,
+        84,
+        2
+      ],
+      [
+        5,
+        92,
+        2
+      ],
+      [
+        6,
+        101,
+        2
+      ],
+      [
+        7,
+        104,
+        2
+      ],
+      [
+        8,
+        108,
+        2
+      ],
+      [
+        9,
+        111,
+        2
+      ],
+      [
+        10,
+        116,
+        7
+      ]
+    ],
+    "summary": 11,
+    "details": {
+      "strings": [
+        "pG",
+        "oF",
+        " `",
+        "``",
+        " a",
+        "`a",
+        "aD",
+        "E`",
+        "A0",
+        "a0",
+        "COLD/07"
+      ]
+    }
+  },
+  {
+    "lab": 26,
+    "x": 2,
+    "kind": "Compiled teaching image",
+    "metric": "Printable runs",
+    "columns": [
+      "candidate",
+      "offset",
+      "length"
+    ],
+    "rows": [
+      [
+        0,
+        116,
+        7
+      ]
+    ],
+    "summary": 1,
+    "details": {
+      "strings": [
+        "COLD/07"
+      ]
+    }
+  },
+  {
+    "lab": 26,
+    "x": 3,
+    "kind": "Compiled teaching image",
+    "metric": "Printable runs",
+    "columns": [
+      "candidate",
+      "offset",
+      "length"
+    ],
+    "rows": [
+      [
+        0,
+        116,
+        7
+      ]
+    ],
+    "summary": 1,
+    "details": {
+      "strings": [
+        "COLD/07"
+      ]
+    }
+  },
+  {
+    "lab": 26,
+    "x": 4,
+    "kind": "Compiled teaching image",
+    "metric": "Printable runs",
+    "columns": [
+      "candidate",
+      "offset",
+      "length"
+    ],
+    "rows": [
+      [
+        0,
+        116,
+        7
+      ]
+    ],
+    "summary": 1,
+    "details": {
+      "strings": [
+        "COLD/07"
+      ]
+    }
+  },
+  {
+    "lab": 26,
+    "x": 5,
+    "kind": "Compiled teaching image",
+    "metric": "Printable runs",
+    "columns": [
+      "candidate",
+      "offset",
+      "length"
+    ],
+    "rows": [
+      [
+        0,
+        116,
+        7
+      ]
+    ],
+    "summary": 1,
+    "details": {
+      "strings": [
+        "COLD/07"
+      ]
+    }
+  },
+  {
+    "lab": 26,
+    "x": 6,
+    "kind": "Compiled teaching image",
+    "metric": "Printable runs",
+    "columns": [
+      "candidate",
+      "offset",
+      "length"
+    ],
+    "rows": [
+      [
+        0,
+        116,
+        7
+      ]
+    ],
+    "summary": 1,
+    "details": {
+      "strings": [
+        "COLD/07"
+      ]
+    }
+  },
+  {
+    "lab": 26,
+    "x": 7,
+    "kind": "Compiled teaching image",
+    "metric": "Printable runs",
+    "columns": [
+      "candidate",
+      "offset",
+      "length"
+    ],
+    "rows": [
+      [
+        0,
+        -1,
+        0
+      ]
+    ],
+    "summary": 0,
+    "details": {
+      "strings": []
+    }
+  }
+]

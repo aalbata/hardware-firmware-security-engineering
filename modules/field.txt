@@ -1,0 +1,136 @@
+# Voyager 1 and the missing block of memory
+A spacecraft can still receive instructions while its reports become impossible to interpret. To understand the distinction, follow a reading from the instrument through the program that packages it for transmission. A failure in the packaging program can make many independent readings unusable at once.
+## The engineering record
+In April 2024, the Jet Propulsion Laboratory reported a failure of a memory chip in Voyager 1's flight data system. No remaining single location could hold all the displaced code. The recovery plan called for separating the affected routines, moving them and changing references to the relocated instructions [24].
+The first priority was the software that packaged information about the spacecraft itself. On April 20 the team could again assess its condition. The same report described further work to recover science data. The ability to read engineering data was a specific milestone with a defined scope.
+## What a successful move requires
+A reference is a value used to find another instruction or an item of data. If a routine moves, an instruction that still directs the processor to the old address can make a correct copy useless. A review therefore needs both an inventory of the bytes and a list of the paths that reach them.
+## Questions for a design review
+Suppose a status report arrives after a change. Name one part of the system known to have worked, one that could still be unavailable and one observation that would distinguish a fresh report from a replay. Compare your answers with the separate counts of instructions and image bytes in Chapters 7 and 11.
+The following problem uses a small invented memory map. It illustrates placement and evidence. Its addresses, sizes and data do not describe Voyager.
+---
+# Can three short gaps hold the program?
+A classroom controller has three unused regions. Region A starts at byte 100 and holds 12 bytes. Region B starts at 200 and holds 10. Region C starts at 300 and holds 8. A program has three routines of 10, 8 and 6 bytes. Each must stay in one region. Placing a routine costs two extra bytes in that region for a transfer instruction. Every byte address is allowed.
+## Decide before adding
+Can the program fit? What if the last routine grows by one byte? Could adding one byte to region A alone then solve the problem? Write the first and last address occupied by each original routine, including its transfer instruction.
+## Worked decision
+Add the transfer cost once per routine. The three footprints are 12, 10 and 8 bytes. The largest must use A. Only B remains large enough for the middle routine. The last fits C. Starting at the first byte of each region gives inclusive ranges 100 through 111, 200 through 209 and 300 through 307.
+After the change the smallest footprint is 9 bytes. An extra byte in A brings the total capacity to 31 bytes, equal to the total demand. C still cannot hold any routine. Even the two smallest would take 19 bytes together, more than A or B can hold. Giving that extra byte to C instead would work.
+## Evidence after relocation
+Trace one call into each routine and its return to the intended caller. To test freshness, vary a known input and check a response that depends on it. A changing counter alone could belong to a separate reporting task. Preserve the image map with the response.
+## Lab connection
+Use Lab 16 to distinguish occupied space from a file position. In the memory visualization, move a spare byte from the largest region to the smallest and explain why the total never changes.
+
+# What the two-wire decoder missed
+On a two-wire bus, a digital recorder may show a line changing from low to high in a single step. An oscilloscope can show how long the voltage takes to rise. The difference matters when the receiver has only a short interval to recognize the new level.
+## Read the instrument before the data
+Texas Instruments defines a rise interval from 30 percent to 70 percent of the supply voltage. In its application note, Figure 3-5 gives maximum intervals of 1,000 nanoseconds at 100 kilohertz, 300 nanoseconds at 400 kilohertz and 120 nanoseconds at 1,000 kilohertz [25]. One microsecond contains 1,000 nanoseconds.
+The cursor displays in the published oscilloscope examples report an interval of 2.1336 microseconds in Figure 3-6 and 153.60 nanoseconds in Figure 3-7 [25]. These are readings from published screen images. They are the evidence available here, without a raw sample file or an independently calibrated copy of the setup.
+## The limits of a decoded trace
+Read a transfer in Lab 23. A sequence of ones and zeros can support a statement about the decoded bits at the recorded sample times. It omits the two voltage crossing times needed for this particular test. Repeating the digital computation at another setting does not supply that missing observation.
+## A practical comparison
+Imagine that a colleague presents the faster edge as proof that the device meets every bus speed in the table. Choose a single counterexample. Then consider a second question. Does the slower example identify the component responsible for its rise time?
+The next page compares the cursor intervals with three stated limits. The comparisons are classroom calculations and make no assumption about which clock frequency the instrument actually captured.
+---
+# When does the same edge change verdict?
+Convert both displayed intervals to nanoseconds before comparing them. Treat an interval exactly equal to the stated maximum as meeting that limit. Consider rise time alone and keep the full displayed precision until the comparison is complete.
+## Worked comparison
+The longer interval is 2,133.6 nanoseconds. It exceeds even the 1,000 nanosecond limit by 1,133.6 nanoseconds. The shorter interval is 153.60 nanoseconds. It is 846.40 nanoseconds below the first limit and 146.40 below the second. It exceeds the 120 nanosecond limit by 33.60 nanoseconds. The same interval can support different decisions because the requirement changed.
+## Why the evidence is conditional
+Before treating a cursor interval as a formal rise time, check the supply reference, the chosen signal and the voltage thresholds. A screenshot alone does not establish probe accuracy, repeatability or performance over all transfers. Two displays also leave open the roles of loading and the resistor that pulls the line high.
+## Compare a board record
+Open the edge visualization. Select each published example and change only the limit. For an existing board capture, identify the supply and the channel. Record the times when the same rising edge first crosses 30 and 70 percent. Express both in nanoseconds relative to the same origin. Enter them in order and save the comparison. Keep the original trace and its instrument settings with your notes.
+If no capture is available, use the published intervals. Label your work as a comparison of reported cursor readings. Record a range of possible times when a crossing falls between samples. If that range straddles the limit, request finer evidence.
+## A test that separates explanations
+Compare captures with the load changed and the resistor held fixed. Then change the resistor at a fixed load. A difference in decoded bytes alone cannot tell you how the voltage changed.
+
+# Curiosity changes computers
+A remote system can answer its operator while failing to return the information the operator needs. A useful recovery plan states which services must work, which can wait and what would demonstrate that the backup is ready for a second failure.
+## The engineering record
+On February 28, 2013, the Jet Propulsion Laboratory reported a switch from the A-side computer to the B-side computer on the Curiosity rover after a problem involving memory. The rover had communicated current status during scheduled contacts but had omitted recorded data. The deliberate switch brought it into a reduced activity state called safe mode [26].
+The team also described its work to make the A-side available as a backup again [26]. This distinction matters. A computer that can respond to commands may still lack the ability to retrieve an earlier file. A working primary computer can also be the only working computer left.
+## Three claims to separate
+First ask whether the operator can get a fresh response. A test should vary something whose return value the operator can predict. Next ask whether a previously stored record can be located and read in full. Finally ask whether the alternate computer can take over under defined conditions.
+## Consider a competing explanation
+Suppose the backup reports a sequence number that continues to rise. It could be reading the archive. It could also be counting new status messages while the archive remains unavailable. Name a test that would distinguish these behaviors without destroying the only copy of a record.
+Use Chapters 6 and 15 to examine the difference between a stored record and a successful restart. The classroom case on the next page is a separate system with an explicit recovery rule.
+---
+# Which service has actually returned?
+A fictional observatory has two independent processors and a shared archive. A changeover log contains these observations. The active processor B returns a fresh request identifier. It stores and reads a new test record. An attempt to retrieve old record 41 times out. Processor A is unavailable for a test. The archive index lists 50 old records.
+## Set the acceptance rule
+Limited operation requires command response and a successful new write followed by a read. Full operation also requires checking the contents of every old record against a preserved copy, plus a demonstrated changeover to the alternate processor. Decide which mode the evidence supports.
+## Worked decision
+The two positive observations meet the stated limited rule. The timeout leaves record 41 unresolved. The other 49 records have index entries but no content checks. Consequently, none of the 50 content checks has yet succeeded. The second processor also remains untested. Full operation would exceed the evidence.
+## Design the next observation
+Request a known old record through a separate read-only path and compare it byte for byte with the preserved copy. Log whether the request reached the archive, yielded bytes and passed comparison. A successful read of record 41 on that path would weaken a claim that its contents were destroyed. It would leave the original path unexplained.
+## A harder constraint
+Suppose the team can perform ten old-record comparisons per contact. At least five contacts are necessary to compare 50 records, even if each succeeds and none is repeated. After one timeout that consumes a comparison slot, at least 51 slots are necessary for 50 successes. Six contacts are then necessary. The changeover test has its own cost.
+Use Lab 37 to find the first restart at which the selected version changes. Explain why that observation alone says nothing about the archive contents.
+
+# The clock that ran backward
+A reading on a clock can answer two different questions. What time did a request arrive? How long did it take to finish? The first calls for a shared time reference. For the second, a clock adjustment between readings can be a source of error.
+## A documented failure
+Cloudflare described an incident involving its Domain Name System service around the leap second at the end of 2016. The service measured how quickly other servers answered. During the adjustment a later clock reading could be smaller than an earlier one. Smoothing successive measurements allowed an estimated response time to turn negative. A selection routine then failed when it received an invalid argument [27].
+Smoothing combines observations to reduce fluctuations. Here it also connected the faulty measurement to a later decision. A test of the selection routine using only sensible timings could miss the way its caller violated an assumption.
+## Trace the assumption
+Write down the earliest place where the program could know something went wrong. An end reading smaller than the start is a warning. In a system with a counter that wraps back to zero, a decrease might instead represent ordinary operation. What evidence about the clock would you need before correcting the interval?
+## Bring the question back to a device
+An embedded controller might need calendar time to label a log and a separate count to enforce a delay. A monotonic clock never moves backward. A finite counter can still wrap, so the software must know how many ticks can pass between observations.
+Revisit the counter in Chapter 2. The following numerical exercise illustrates how one implausible value can contaminate a later estimate. Its averaging rule and times are invented. The reported incident does not establish those particular numbers.
+---
+# How long does a bad sample matter?
+A time display reads 10,000 milliseconds at the start of a request. The request takes 4 milliseconds according to a separate timer. An adjustment moves the display back by 1,000 milliseconds during the request. A program subtracts the original display reading from the later one.
+## Predict the effect
+A fictional filter starts with an estimate of 8 milliseconds. It gives the old estimate three quarters of the weight and the new sample one quarter. It receives the interval from the display and then two ordinary samples of 4 milliseconds. When can it safely supply a nonnegative duration?
+## Worked trace
+The final display reading is 9,004 milliseconds. Subtracting 10,000 gives negative 996 milliseconds. Three quarters of 8 is 6. One quarter of negative 996 is negative 249. Together they give negative 243 milliseconds.
+The next good observation contributes 1 millisecond. Three quarters of negative 243 is negative 182.25. The updated estimate is negative 181.25 milliseconds. Repeating the step gives negative 134.9375 milliseconds. None of these three estimates can serve as a nonnegative duration.
+## A policy is part of the calculation
+Under a policy that discards an invalid interval before it enters the filter, the estimate would stay at 8. The next two observations would bring it to 7 and then 6.25 milliseconds. Replacing the invalid interval with zero would instead lower the initial estimate to 6, rewarding an observation whose duration is unknown.
+## Test the explanation
+Repeat the trace with the independent timer. Its first 4 millisecond sample would produce an estimate of 7 immediately. Keep a count of discarded observations. Excluding a noisy source without disclosing how often it fails could make two devices appear equally reliable.
+
+# Schiaparelli and a measurement at the limit
+A sensor can deliver a perfectly ordinary number at the edge of its range while the quantity being measured is already beyond it. A receiving program must know whether the value is an estimate, a bound or a sign that the instrument can no longer follow the motion.
+## The inquiry
+The European Space Agency described unexpected rotation rates after parachute deployment during the descent of Schiaparelli. The inertial measurement unit briefly exceeded its measurement range. The software formed a large error in attitude, the orientation of the vehicle. Combining this estimate with later radar measurements led to an altitude calculation below ground level. The inquiry summary describes free fall from about 3.7 kilometres [28].
+The distinction between attitude and altitude is central. An instrument can report a distance along one direction. Using that distance as a vertical separation requires information about the orientation. An error in the latter can change the meaning assigned to a later measurement.
+## When an endpoint conceals a range
+A saturated reading has reached the limit the instrument can report. If positive readings stop at 10, a displayed 10 might represent exactly 10 or a larger value. Repeated readings of 10 can therefore coexist with changing motion.
+## What to test
+Ask the team to distinguish an input just below the limit, one at the limit and one far beyond it. Also vary the number of consecutive samples beyond the limit. A test that checks only an isolated sample need not expose errors that persist after the instrument returns to range.
+The paper model on the next page uses a simple accumulator. It does not reconstruct the spacecraft software or estimate the vehicle's motion.
+---
+# What can a clipped trace prove?
+A classroom instrument reports at most 10 degrees per second. It samples four successive intervals of one tenth of a second each. Assume constant nonnegative rotation within each interval. The displayed rates are 6, 10, 10 and 4 degrees per second. An independent constraint limits the true rate to 16 degrees per second.
+## Challenge
+A reviewer integrates the displayed rates and reports exactly 3 degrees. Can the evidence distinguish a total of 3 degrees from one of 4 degrees? State the complete range consistent with the assumptions.
+## Worked bounds
+The first and last intervals contribute 0.6 and 0.4 degree. Each middle interval contributes at least 1 degree and at most 1.6 degrees. The four contributions can therefore total anywhere from 3 to 4.2 degrees. Each endpoint can actually occur under the model.
+For a total of 4 degrees, use middle rates of 15 and 15. They contribute 1.5 degrees each and display as 10. The lower endpoint comes from true middle rates of 10 and 10. The trace alone cannot distinguish those two histories.
+## Change one assumption
+Without the independent upper bound the displayed trace supplies no finite upper bound in this model. If instead a separate flag guarantees that neither middle reading clipped, both must equal 10. The total then becomes exactly 3 degrees, subject to the stipulated timing and constant rates.
+## A decision under uncertainty
+A policy calls for review whenever rotation might exceed 4 degrees. The upper endpoint triggers review. A different policy requiring proof that rotation exceeded 4 degrees would need a lower endpoint above 4. A single comparison against the integrated display cannot answer both questions.
+
+# Android and the age of an accepted image
+An operating system image can pass a content check yet still belong to an earlier release. A device owner may require that a machine never return to a version below an accepted minimum. This requirement adds a question about history to the question about the bytes.
+## A platform policy
+The Android Open Source Project describes rollback protection as commonly using tamper-evident storage for the recorded version. The device refuses to boot a version below the recorded one. Version records are typically maintained separately for individual partitions [29]. A partition is a designated part of storage with a defined role.
+Tamper-evident means that a prohibited change can be detected under the assumptions of the storage mechanism. The documentation describes a policy. It does not tell us the stored values on a particular phone or establish that every device has identical storage behavior.
+## Which number belongs to which object?
+A partition version refers to that partition. Taking the largest version number anywhere in an image and comparing it with one number for the entire machine would discard information about the other components. A successful comparison also leaves open whether the selected components work together.
+## Relate this to recovery
+In Chapter 15 the virtual logger can test a candidate and fall back to an earlier confirmed version. Explain why raising an accepted minimum too soon could make the previous choice unusable. Identify which stored facts you would want after an interruption.
+The next problem uses fictional partitions and an explicit classroom rule. Its version numbers, compatibility test and transaction assumptions belong only to the exercise.
+---
+# Two minimum versions and one decision
+A classroom device stores minimum versions of 4 for its startup partition and 9 for its system partition. Assume that all supplied components have passed the required content checks. Policy permits a pair only when each version meets its own minimum and the pair appears on a tested compatibility list.
+The list contains the pairs (4, 9), (5, 9) and (5, 10). The first number always identifies the startup partition. Consider (4, 10), (5, 9), (6, 8) and (5, 10).
+## Worked review
+The pair (4, 10) clears both minimum versions but lacks a listed compatibility result. The pair (5, 9) meets both minima and appears on the list. The pair (6, 8) fails the system minimum despite its higher startup version. The pair (5, 10) meets both conditions. Thus two of the four choices satisfy this particular policy.
+## An interruption changes the question
+The confirmed pair is (4, 9). The new pair (5, 10) is undergoing a trial. Suppose the device increases both minimum versions to match the trial and then loses power before it records a successful trial. The earlier pair now fails both minimum tests. A loader that requires a confirmed, permitted pair has no eligible choice among these two.
+## Design the test before choosing a remedy
+For each interruption point, list the durable minima, the confirmed pair and the readable candidates. Require at least one confirmed pair satisfying both checks at every supported restart. A mechanism that changes all three records in one indivisible operation would still need evidence that the storage provides this guarantee.
+Compare the rule with Lab 37. A complete set of restart observations for one classroom model cannot establish that a separate device updates its records indivisibly.

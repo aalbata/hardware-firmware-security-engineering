@@ -1,0 +1,330 @@
+[
+  {
+    "lab": 16,
+    "x": 0,
+    "kind": "Compiled teaching image",
+    "metric": "Text bytes",
+    "columns": [
+      "section index",
+      "file byte",
+      "address",
+      "bytes"
+    ],
+    "rows": [
+      [
+        1,
+        65536,
+        0,
+        8
+      ],
+      [
+        2,
+        65544,
+        8,
+        92
+      ],
+      [
+        3,
+        65636,
+        100,
+        8
+      ]
+    ],
+    "summary": 92,
+    "details": {
+      "names": [
+        ".vectors",
+        ".text",
+        ".rodata"
+      ],
+      "optimization": 0
+    }
+  },
+  {
+    "lab": 16,
+    "x": 1,
+    "kind": "Compiled teaching image",
+    "metric": "Text bytes",
+    "columns": [
+      "section index",
+      "file byte",
+      "address",
+      "bytes"
+    ],
+    "rows": [
+      [
+        1,
+        65536,
+        0,
+        8
+      ],
+      [
+        2,
+        65544,
+        8,
+        108
+      ],
+      [
+        3,
+        65652,
+        116,
+        8
+      ]
+    ],
+    "summary": 108,
+    "details": {
+      "names": [
+        ".vectors",
+        ".text",
+        ".rodata"
+      ],
+      "optimization": 2
+    }
+  },
+  {
+    "lab": 16,
+    "x": 2,
+    "kind": "Compiled teaching image",
+    "metric": "Text bytes",
+    "columns": [
+      "section index",
+      "file byte",
+      "address",
+      "bytes"
+    ],
+    "rows": [
+      [
+        1,
+        65536,
+        0,
+        8
+      ],
+      [
+        2,
+        65544,
+        8,
+        92
+      ],
+      [
+        3,
+        65636,
+        100,
+        8
+      ]
+    ],
+    "summary": 92,
+    "details": {
+      "names": [
+        ".vectors",
+        ".text",
+        ".rodata"
+      ],
+      "optimization": 0
+    }
+  },
+  {
+    "lab": 16,
+    "x": 3,
+    "kind": "Compiled teaching image",
+    "metric": "Text bytes",
+    "columns": [
+      "section index",
+      "file byte",
+      "address",
+      "bytes"
+    ],
+    "rows": [
+      [
+        1,
+        65536,
+        0,
+        8
+      ],
+      [
+        2,
+        65544,
+        8,
+        108
+      ],
+      [
+        3,
+        65652,
+        116,
+        8
+      ]
+    ],
+    "summary": 108,
+    "details": {
+      "names": [
+        ".vectors",
+        ".text",
+        ".rodata"
+      ],
+      "optimization": 2
+    }
+  },
+  {
+    "lab": 16,
+    "x": 4,
+    "kind": "Compiled teaching image",
+    "metric": "Text bytes",
+    "columns": [
+      "section index",
+      "file byte",
+      "address",
+      "bytes"
+    ],
+    "rows": [
+      [
+        1,
+        65536,
+        0,
+        8
+      ],
+      [
+        2,
+        65544,
+        8,
+        92
+      ],
+      [
+        3,
+        65636,
+        100,
+        8
+      ]
+    ],
+    "summary": 92,
+    "details": {
+      "names": [
+        ".vectors",
+        ".text",
+        ".rodata"
+      ],
+      "optimization": 0
+    }
+  },
+  {
+    "lab": 16,
+    "x": 5,
+    "kind": "Compiled teaching image",
+    "metric": "Text bytes",
+    "columns": [
+      "section index",
+      "file byte",
+      "address",
+      "bytes"
+    ],
+    "rows": [
+      [
+        1,
+        65536,
+        0,
+        8
+      ],
+      [
+        2,
+        65544,
+        8,
+        108
+      ],
+      [
+        3,
+        65652,
+        116,
+        8
+      ]
+    ],
+    "summary": 108,
+    "details": {
+      "names": [
+        ".vectors",
+        ".text",
+        ".rodata"
+      ],
+      "optimization": 2
+    }
+  },
+  {
+    "lab": 16,
+    "x": 6,
+    "kind": "Compiled teaching image",
+    "metric": "Text bytes",
+    "columns": [
+      "section index",
+      "file byte",
+      "address",
+      "bytes"
+    ],
+    "rows": [
+      [
+        1,
+        65536,
+        0,
+        8
+      ],
+      [
+        2,
+        65544,
+        8,
+        92
+      ],
+      [
+        3,
+        65636,
+        100,
+        8
+      ]
+    ],
+    "summary": 92,
+    "details": {
+      "names": [
+        ".vectors",
+        ".text",
+        ".rodata"
+      ],
+      "optimization": 0
+    }
+  },
+  {
+    "lab": 16,
+    "x": 7,
+    "kind": "Compiled teaching image",
+    "metric": "Text bytes",
+    "columns": [
+      "section index",
+      "file byte",
+      "address",
+      "bytes"
+    ],
+    "rows": [
+      [
+        1,
+        65536,
+        0,
+        8
+      ],
+      [
+        2,
+        65544,
+        8,
+        108
+      ],
+      [
+        3,
+        65652,
+        116,
+        8
+      ]
+    ],
+    "summary": 108,
+    "details": {
+      "names": [
+        ".vectors",
+        ".text",
+        ".rodata"
+      ],
+      "optimization": 2
+    }
+  }
+]

@@ -1,0 +1,514 @@
+[
+  {
+    "lab": 57,
+    "x": 0,
+    "kind": "Finite enumeration",
+    "metric": "Coverage percent",
+    "columns": [
+      "case",
+      "executed",
+      "approval seen",
+      "defect exposed"
+    ],
+    "rows": [
+      [
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        0
+      ],
+      [
+        4,
+        0,
+        0,
+        0
+      ],
+      [
+        5,
+        0,
+        0,
+        0
+      ],
+      [
+        6,
+        0,
+        0,
+        0
+      ],
+      [
+        7,
+        0,
+        0,
+        0
+      ]
+    ],
+    "summary": 12.5,
+    "details": {}
+  },
+  {
+    "lab": 57,
+    "x": 1,
+    "kind": "Finite enumeration",
+    "metric": "Coverage percent",
+    "columns": [
+      "case",
+      "executed",
+      "approval seen",
+      "defect exposed"
+    ],
+    "rows": [
+      [
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        0
+      ],
+      [
+        4,
+        0,
+        0,
+        0
+      ],
+      [
+        5,
+        0,
+        0,
+        0
+      ],
+      [
+        6,
+        0,
+        0,
+        0
+      ],
+      [
+        7,
+        0,
+        0,
+        0
+      ]
+    ],
+    "summary": 25.0,
+    "details": {}
+  },
+  {
+    "lab": 57,
+    "x": 2,
+    "kind": "Finite enumeration",
+    "metric": "Coverage percent",
+    "columns": [
+      "case",
+      "executed",
+      "approval seen",
+      "defect exposed"
+    ],
+    "rows": [
+      [
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        2,
+        1,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        0
+      ],
+      [
+        4,
+        0,
+        0,
+        0
+      ],
+      [
+        5,
+        0,
+        0,
+        0
+      ],
+      [
+        6,
+        0,
+        0,
+        0
+      ],
+      [
+        7,
+        0,
+        0,
+        0
+      ]
+    ],
+    "summary": 37.5,
+    "details": {}
+  },
+  {
+    "lab": 57,
+    "x": 3,
+    "kind": "Finite enumeration",
+    "metric": "Coverage percent",
+    "columns": [
+      "case",
+      "executed",
+      "approval seen",
+      "defect exposed"
+    ],
+    "rows": [
+      [
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        2,
+        1,
+        0,
+        0
+      ],
+      [
+        3,
+        1,
+        0,
+        1
+      ],
+      [
+        4,
+        0,
+        0,
+        0
+      ],
+      [
+        5,
+        0,
+        0,
+        0
+      ],
+      [
+        6,
+        0,
+        0,
+        0
+      ],
+      [
+        7,
+        0,
+        0,
+        0
+      ]
+    ],
+    "summary": 50.0,
+    "details": {}
+  },
+  {
+    "lab": 57,
+    "x": 4,
+    "kind": "Finite enumeration",
+    "metric": "Coverage percent",
+    "columns": [
+      "case",
+      "executed",
+      "approval seen",
+      "defect exposed"
+    ],
+    "rows": [
+      [
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        2,
+        1,
+        0,
+        0
+      ],
+      [
+        3,
+        1,
+        0,
+        1
+      ],
+      [
+        4,
+        1,
+        0,
+        0
+      ],
+      [
+        5,
+        0,
+        0,
+        0
+      ],
+      [
+        6,
+        0,
+        0,
+        0
+      ],
+      [
+        7,
+        0,
+        0,
+        0
+      ]
+    ],
+    "summary": 62.5,
+    "details": {}
+  },
+  {
+    "lab": 57,
+    "x": 5,
+    "kind": "Finite enumeration",
+    "metric": "Coverage percent",
+    "columns": [
+      "case",
+      "executed",
+      "approval seen",
+      "defect exposed"
+    ],
+    "rows": [
+      [
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        2,
+        1,
+        0,
+        0
+      ],
+      [
+        3,
+        1,
+        0,
+        1
+      ],
+      [
+        4,
+        1,
+        0,
+        0
+      ],
+      [
+        5,
+        1,
+        0,
+        0
+      ],
+      [
+        6,
+        0,
+        0,
+        0
+      ],
+      [
+        7,
+        0,
+        0,
+        0
+      ]
+    ],
+    "summary": 75.0,
+    "details": {}
+  },
+  {
+    "lab": 57,
+    "x": 6,
+    "kind": "Finite enumeration",
+    "metric": "Coverage percent",
+    "columns": [
+      "case",
+      "executed",
+      "approval seen",
+      "defect exposed"
+    ],
+    "rows": [
+      [
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        2,
+        1,
+        0,
+        0
+      ],
+      [
+        3,
+        1,
+        0,
+        1
+      ],
+      [
+        4,
+        1,
+        0,
+        0
+      ],
+      [
+        5,
+        1,
+        0,
+        0
+      ],
+      [
+        6,
+        1,
+        0,
+        0
+      ],
+      [
+        7,
+        0,
+        0,
+        0
+      ]
+    ],
+    "summary": 87.5,
+    "details": {}
+  },
+  {
+    "lab": 57,
+    "x": 7,
+    "kind": "Finite enumeration",
+    "metric": "Coverage percent",
+    "columns": [
+      "case",
+      "executed",
+      "approval seen",
+      "defect exposed"
+    ],
+    "rows": [
+      [
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        2,
+        1,
+        0,
+        0
+      ],
+      [
+        3,
+        1,
+        0,
+        1
+      ],
+      [
+        4,
+        1,
+        0,
+        0
+      ],
+      [
+        5,
+        1,
+        0,
+        0
+      ],
+      [
+        6,
+        1,
+        0,
+        0
+      ],
+      [
+        7,
+        1,
+        1,
+        0
+      ]
+    ],
+    "summary": 100.0,
+    "details": {}
+  }
+]

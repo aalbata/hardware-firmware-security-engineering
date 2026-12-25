@@ -1,0 +1,554 @@
+[
+  {
+    "lab": 19,
+    "x": 0,
+    "kind": "Behavioral simulation",
+    "metric": "Decoded byte",
+    "columns": [
+      "bit time",
+      "TX",
+      "role"
+    ],
+    "rows": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        3,
+        0,
+        1
+      ],
+      [
+        4,
+        0,
+        1
+      ],
+      [
+        5,
+        0,
+        1
+      ],
+      [
+        6,
+        0,
+        1
+      ],
+      [
+        7,
+        1,
+        1
+      ],
+      [
+        8,
+        0,
+        1
+      ],
+      [
+        9,
+        1,
+        2
+      ]
+    ],
+    "summary": 65,
+    "details": {
+      "character": "A",
+      "baud": 9600,
+      "role": "0 start, 1 data, 2 stop"
+    }
+  },
+  {
+    "lab": 19,
+    "x": 1,
+    "kind": "Behavioral simulation",
+    "metric": "Decoded byte",
+    "columns": [
+      "bit time",
+      "TX",
+      "role"
+    ],
+    "rows": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        2,
+        1,
+        1
+      ],
+      [
+        3,
+        0,
+        1
+      ],
+      [
+        4,
+        0,
+        1
+      ],
+      [
+        5,
+        0,
+        1
+      ],
+      [
+        6,
+        0,
+        1
+      ],
+      [
+        7,
+        1,
+        1
+      ],
+      [
+        8,
+        0,
+        1
+      ],
+      [
+        9,
+        1,
+        2
+      ]
+    ],
+    "summary": 66,
+    "details": {
+      "character": "B",
+      "baud": 9600,
+      "role": "0 start, 1 data, 2 stop"
+    }
+  },
+  {
+    "lab": 19,
+    "x": 2,
+    "kind": "Behavioral simulation",
+    "metric": "Decoded byte",
+    "columns": [
+      "bit time",
+      "TX",
+      "role"
+    ],
+    "rows": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        2,
+        1,
+        1
+      ],
+      [
+        3,
+        0,
+        1
+      ],
+      [
+        4,
+        0,
+        1
+      ],
+      [
+        5,
+        0,
+        1
+      ],
+      [
+        6,
+        0,
+        1
+      ],
+      [
+        7,
+        1,
+        1
+      ],
+      [
+        8,
+        0,
+        1
+      ],
+      [
+        9,
+        1,
+        2
+      ]
+    ],
+    "summary": 67,
+    "details": {
+      "character": "C",
+      "baud": 9600,
+      "role": "0 start, 1 data, 2 stop"
+    }
+  },
+  {
+    "lab": 19,
+    "x": 3,
+    "kind": "Behavioral simulation",
+    "metric": "Decoded byte",
+    "columns": [
+      "bit time",
+      "TX",
+      "role"
+    ],
+    "rows": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        3,
+        1,
+        1
+      ],
+      [
+        4,
+        0,
+        1
+      ],
+      [
+        5,
+        0,
+        1
+      ],
+      [
+        6,
+        0,
+        1
+      ],
+      [
+        7,
+        1,
+        1
+      ],
+      [
+        8,
+        0,
+        1
+      ],
+      [
+        9,
+        1,
+        2
+      ]
+    ],
+    "summary": 68,
+    "details": {
+      "character": "D",
+      "baud": 9600,
+      "role": "0 start, 1 data, 2 stop"
+    }
+  },
+  {
+    "lab": 19,
+    "x": 4,
+    "kind": "Behavioral simulation",
+    "metric": "Decoded byte",
+    "columns": [
+      "bit time",
+      "TX",
+      "role"
+    ],
+    "rows": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        3,
+        1,
+        1
+      ],
+      [
+        4,
+        0,
+        1
+      ],
+      [
+        5,
+        0,
+        1
+      ],
+      [
+        6,
+        0,
+        1
+      ],
+      [
+        7,
+        1,
+        1
+      ],
+      [
+        8,
+        0,
+        1
+      ],
+      [
+        9,
+        1,
+        2
+      ]
+    ],
+    "summary": 69,
+    "details": {
+      "character": "E",
+      "baud": 9600,
+      "role": "0 start, 1 data, 2 stop"
+    }
+  },
+  {
+    "lab": 19,
+    "x": 5,
+    "kind": "Behavioral simulation",
+    "metric": "Decoded byte",
+    "columns": [
+      "bit time",
+      "TX",
+      "role"
+    ],
+    "rows": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        2,
+        1,
+        1
+      ],
+      [
+        3,
+        1,
+        1
+      ],
+      [
+        4,
+        0,
+        1
+      ],
+      [
+        5,
+        0,
+        1
+      ],
+      [
+        6,
+        0,
+        1
+      ],
+      [
+        7,
+        1,
+        1
+      ],
+      [
+        8,
+        0,
+        1
+      ],
+      [
+        9,
+        1,
+        2
+      ]
+    ],
+    "summary": 70,
+    "details": {
+      "character": "F",
+      "baud": 9600,
+      "role": "0 start, 1 data, 2 stop"
+    }
+  },
+  {
+    "lab": 19,
+    "x": 6,
+    "kind": "Behavioral simulation",
+    "metric": "Decoded byte",
+    "columns": [
+      "bit time",
+      "TX",
+      "role"
+    ],
+    "rows": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        2,
+        1,
+        1
+      ],
+      [
+        3,
+        1,
+        1
+      ],
+      [
+        4,
+        0,
+        1
+      ],
+      [
+        5,
+        0,
+        1
+      ],
+      [
+        6,
+        0,
+        1
+      ],
+      [
+        7,
+        1,
+        1
+      ],
+      [
+        8,
+        0,
+        1
+      ],
+      [
+        9,
+        1,
+        2
+      ]
+    ],
+    "summary": 71,
+    "details": {
+      "character": "G",
+      "baud": 9600,
+      "role": "0 start, 1 data, 2 stop"
+    }
+  },
+  {
+    "lab": 19,
+    "x": 7,
+    "kind": "Behavioral simulation",
+    "metric": "Decoded byte",
+    "columns": [
+      "bit time",
+      "TX",
+      "role"
+    ],
+    "rows": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        3,
+        0,
+        1
+      ],
+      [
+        4,
+        1,
+        1
+      ],
+      [
+        5,
+        0,
+        1
+      ],
+      [
+        6,
+        0,
+        1
+      ],
+      [
+        7,
+        1,
+        1
+      ],
+      [
+        8,
+        0,
+        1
+      ],
+      [
+        9,
+        1,
+        2
+      ]
+    ],
+    "summary": 72,
+    "details": {
+      "character": "H",
+      "baud": 9600,
+      "role": "0 start, 1 data, 2 stop"
+    }
+  }
+]

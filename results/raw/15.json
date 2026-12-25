@@ -1,0 +1,298 @@
+[
+  {
+    "lab": 15,
+    "x": 0,
+    "kind": "Behavioral simulation",
+    "metric": "Peak rotated writes",
+    "columns": [
+      "cell",
+      "fixed writes",
+      "rotated writes"
+    ],
+    "rows": [
+      [
+        0,
+        8,
+        2
+      ],
+      [
+        1,
+        0,
+        2
+      ],
+      [
+        2,
+        0,
+        2
+      ],
+      [
+        3,
+        0,
+        2
+      ]
+    ],
+    "summary": 2,
+    "details": {
+      "assumed_limit": 6
+    }
+  },
+  {
+    "lab": 15,
+    "x": 1,
+    "kind": "Behavioral simulation",
+    "metric": "Peak rotated writes",
+    "columns": [
+      "cell",
+      "fixed writes",
+      "rotated writes"
+    ],
+    "rows": [
+      [
+        0,
+        12,
+        3
+      ],
+      [
+        1,
+        0,
+        3
+      ],
+      [
+        2,
+        0,
+        3
+      ],
+      [
+        3,
+        0,
+        3
+      ]
+    ],
+    "summary": 3,
+    "details": {
+      "assumed_limit": 6
+    }
+  },
+  {
+    "lab": 15,
+    "x": 2,
+    "kind": "Behavioral simulation",
+    "metric": "Peak rotated writes",
+    "columns": [
+      "cell",
+      "fixed writes",
+      "rotated writes"
+    ],
+    "rows": [
+      [
+        0,
+        16,
+        4
+      ],
+      [
+        1,
+        0,
+        4
+      ],
+      [
+        2,
+        0,
+        4
+      ],
+      [
+        3,
+        0,
+        4
+      ]
+    ],
+    "summary": 4,
+    "details": {
+      "assumed_limit": 6
+    }
+  },
+  {
+    "lab": 15,
+    "x": 3,
+    "kind": "Behavioral simulation",
+    "metric": "Peak rotated writes",
+    "columns": [
+      "cell",
+      "fixed writes",
+      "rotated writes"
+    ],
+    "rows": [
+      [
+        0,
+        20,
+        5
+      ],
+      [
+        1,
+        0,
+        5
+      ],
+      [
+        2,
+        0,
+        5
+      ],
+      [
+        3,
+        0,
+        5
+      ]
+    ],
+    "summary": 5,
+    "details": {
+      "assumed_limit": 6
+    }
+  },
+  {
+    "lab": 15,
+    "x": 4,
+    "kind": "Behavioral simulation",
+    "metric": "Peak rotated writes",
+    "columns": [
+      "cell",
+      "fixed writes",
+      "rotated writes"
+    ],
+    "rows": [
+      [
+        0,
+        24,
+        6
+      ],
+      [
+        1,
+        0,
+        6
+      ],
+      [
+        2,
+        0,
+        6
+      ],
+      [
+        3,
+        0,
+        6
+      ]
+    ],
+    "summary": 6,
+    "details": {
+      "assumed_limit": 6
+    }
+  },
+  {
+    "lab": 15,
+    "x": 5,
+    "kind": "Behavioral simulation",
+    "metric": "Peak rotated writes",
+    "columns": [
+      "cell",
+      "fixed writes",
+      "rotated writes"
+    ],
+    "rows": [
+      [
+        0,
+        28,
+        7
+      ],
+      [
+        1,
+        0,
+        7
+      ],
+      [
+        2,
+        0,
+        7
+      ],
+      [
+        3,
+        0,
+        7
+      ]
+    ],
+    "summary": 7,
+    "details": {
+      "assumed_limit": 6
+    }
+  },
+  {
+    "lab": 15,
+    "x": 6,
+    "kind": "Behavioral simulation",
+    "metric": "Peak rotated writes",
+    "columns": [
+      "cell",
+      "fixed writes",
+      "rotated writes"
+    ],
+    "rows": [
+      [
+        0,
+        32,
+        8
+      ],
+      [
+        1,
+        0,
+        8
+      ],
+      [
+        2,
+        0,
+        8
+      ],
+      [
+        3,
+        0,
+        8
+      ]
+    ],
+    "summary": 8,
+    "details": {
+      "assumed_limit": 6
+    }
+  },
+  {
+    "lab": 15,
+    "x": 7,
+    "kind": "Behavioral simulation",
+    "metric": "Peak rotated writes",
+    "columns": [
+      "cell",
+      "fixed writes",
+      "rotated writes"
+    ],
+    "rows": [
+      [
+        0,
+        36,
+        9
+      ],
+      [
+        1,
+        0,
+        9
+      ],
+      [
+        2,
+        0,
+        9
+      ],
+      [
+        3,
+        0,
+        9
+      ]
+    ],
+    "summary": 9,
+    "details": {
+      "assumed_limit": 6
+    }
+  }
+]

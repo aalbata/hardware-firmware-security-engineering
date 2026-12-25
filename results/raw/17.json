@@ -1,0 +1,474 @@
+[
+  {
+    "lab": 17,
+    "x": 0,
+    "kind": "Compiled teaching image",
+    "metric": "Ones in plane",
+    "columns": [
+      "offset",
+      "byte",
+      "selected bit"
+    ],
+    "rows": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        16,
+        0
+      ],
+      [
+        2,
+        0,
+        0
+      ],
+      [
+        3,
+        32,
+        0
+      ],
+      [
+        4,
+        25,
+        1
+      ],
+      [
+        5,
+        0,
+        0
+      ],
+      [
+        6,
+        0,
+        0
+      ],
+      [
+        7,
+        0,
+        0
+      ]
+    ],
+    "summary": 1,
+    "details": {
+      "initial_SP": "0x20001000",
+      "reset_vector": "0x19",
+      "thumb": true
+    }
+  },
+  {
+    "lab": 17,
+    "x": 1,
+    "kind": "Compiled teaching image",
+    "metric": "Ones in plane",
+    "columns": [
+      "offset",
+      "byte",
+      "selected bit"
+    ],
+    "rows": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        16,
+        0
+      ],
+      [
+        2,
+        0,
+        0
+      ],
+      [
+        3,
+        32,
+        0
+      ],
+      [
+        4,
+        25,
+        0
+      ],
+      [
+        5,
+        0,
+        0
+      ],
+      [
+        6,
+        0,
+        0
+      ],
+      [
+        7,
+        0,
+        0
+      ]
+    ],
+    "summary": 0,
+    "details": {
+      "initial_SP": "0x20001000",
+      "reset_vector": "0x19",
+      "thumb": true
+    }
+  },
+  {
+    "lab": 17,
+    "x": 2,
+    "kind": "Compiled teaching image",
+    "metric": "Ones in plane",
+    "columns": [
+      "offset",
+      "byte",
+      "selected bit"
+    ],
+    "rows": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        16,
+        0
+      ],
+      [
+        2,
+        0,
+        0
+      ],
+      [
+        3,
+        32,
+        0
+      ],
+      [
+        4,
+        25,
+        0
+      ],
+      [
+        5,
+        0,
+        0
+      ],
+      [
+        6,
+        0,
+        0
+      ],
+      [
+        7,
+        0,
+        0
+      ]
+    ],
+    "summary": 0,
+    "details": {
+      "initial_SP": "0x20001000",
+      "reset_vector": "0x19",
+      "thumb": true
+    }
+  },
+  {
+    "lab": 17,
+    "x": 3,
+    "kind": "Compiled teaching image",
+    "metric": "Ones in plane",
+    "columns": [
+      "offset",
+      "byte",
+      "selected bit"
+    ],
+    "rows": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        16,
+        0
+      ],
+      [
+        2,
+        0,
+        0
+      ],
+      [
+        3,
+        32,
+        0
+      ],
+      [
+        4,
+        25,
+        1
+      ],
+      [
+        5,
+        0,
+        0
+      ],
+      [
+        6,
+        0,
+        0
+      ],
+      [
+        7,
+        0,
+        0
+      ]
+    ],
+    "summary": 1,
+    "details": {
+      "initial_SP": "0x20001000",
+      "reset_vector": "0x19",
+      "thumb": true
+    }
+  },
+  {
+    "lab": 17,
+    "x": 4,
+    "kind": "Compiled teaching image",
+    "metric": "Ones in plane",
+    "columns": [
+      "offset",
+      "byte",
+      "selected bit"
+    ],
+    "rows": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        16,
+        1
+      ],
+      [
+        2,
+        0,
+        0
+      ],
+      [
+        3,
+        32,
+        0
+      ],
+      [
+        4,
+        25,
+        1
+      ],
+      [
+        5,
+        0,
+        0
+      ],
+      [
+        6,
+        0,
+        0
+      ],
+      [
+        7,
+        0,
+        0
+      ]
+    ],
+    "summary": 2,
+    "details": {
+      "initial_SP": "0x20001000",
+      "reset_vector": "0x19",
+      "thumb": true
+    }
+  },
+  {
+    "lab": 17,
+    "x": 5,
+    "kind": "Compiled teaching image",
+    "metric": "Ones in plane",
+    "columns": [
+      "offset",
+      "byte",
+      "selected bit"
+    ],
+    "rows": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        16,
+        0
+      ],
+      [
+        2,
+        0,
+        0
+      ],
+      [
+        3,
+        32,
+        1
+      ],
+      [
+        4,
+        25,
+        0
+      ],
+      [
+        5,
+        0,
+        0
+      ],
+      [
+        6,
+        0,
+        0
+      ],
+      [
+        7,
+        0,
+        0
+      ]
+    ],
+    "summary": 1,
+    "details": {
+      "initial_SP": "0x20001000",
+      "reset_vector": "0x19",
+      "thumb": true
+    }
+  },
+  {
+    "lab": 17,
+    "x": 6,
+    "kind": "Compiled teaching image",
+    "metric": "Ones in plane",
+    "columns": [
+      "offset",
+      "byte",
+      "selected bit"
+    ],
+    "rows": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        16,
+        0
+      ],
+      [
+        2,
+        0,
+        0
+      ],
+      [
+        3,
+        32,
+        0
+      ],
+      [
+        4,
+        25,
+        0
+      ],
+      [
+        5,
+        0,
+        0
+      ],
+      [
+        6,
+        0,
+        0
+      ],
+      [
+        7,
+        0,
+        0
+      ]
+    ],
+    "summary": 0,
+    "details": {
+      "initial_SP": "0x20001000",
+      "reset_vector": "0x19",
+      "thumb": true
+    }
+  },
+  {
+    "lab": 17,
+    "x": 7,
+    "kind": "Compiled teaching image",
+    "metric": "Ones in plane",
+    "columns": [
+      "offset",
+      "byte",
+      "selected bit"
+    ],
+    "rows": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        16,
+        0
+      ],
+      [
+        2,
+        0,
+        0
+      ],
+      [
+        3,
+        32,
+        0
+      ],
+      [
+        4,
+        25,
+        0
+      ],
+      [
+        5,
+        0,
+        0
+      ],
+      [
+        6,
+        0,
+        0
+      ],
+      [
+        7,
+        0,
+        0
+      ]
+    ],
+    "summary": 0,
+    "details": {
+      "initial_SP": "0x20001000",
+      "reset_vector": "0x19",
+      "thumb": true
+    }
+  }
+]
