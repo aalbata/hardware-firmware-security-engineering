@@ -2,7 +2,7 @@
 
 Ask one student to predict and another to operate the workbench. Before a second run, trade roles. Require the observer to name a row that would falsify the prediction. A correct explanation of a wrong prediction deserves credit.
 
-[Weekly teaching plans](index.html) · [Classroom slides](slides.html) · [Printable guide](teaching-guide.pdf) · [Offline kit](teaching-kit.zip)
+[Weekly teaching plans](https://aalbata.github.io/hardware-firmware-security-engineering/instructor/index.html) · [Classroom slides](https://aalbata.github.io/hardware-firmware-security-engineering/instructor/slides.html) · [Printable guide](teaching-guide.pdf) · [Offline kit](teaching-kit.zip)
 
 Choose the 16-week sequence or the six-session route. The [museum worksheets](../textbook/museum-worksheets.pdf) let students apply the same reasoning to a second device. Keep the [marked examples](museum-audio-guide.pdf) closed until the group has defended a decision. The lesson plans include forms for anonymous marking, classroom trials, source review and measurement records. All assessment keys are public.
 
@@ -12,7 +12,7 @@ Write 011 and 111 on the board. Ask the class which input differs. Then ask whic
 
 ## Using the student workbook
 
-Assign one [worksheet](../textbook/workbook.html) after each chapter. For print, use the [workbook PDF](../textbook/design-workbook.pdf). Page 2 pairs each worksheet with the printed solution page. A part review follows each group of five chapters.
+Assign one [worksheet](https://aalbata.github.io/hardware-firmware-security-engineering/textbook/workbook.html) after each chapter. For print, use the [workbook PDF](../textbook/design-workbook.pdf). Page 2 pairs each worksheet with the printed solution page. A part review follows each group of five chapters.
 
 For Chapter 11, ask students to vote on which build fits the memory budget before opening the two lab records. Have one group count bytes inside the function and another count the entire image. Exchange counts and ask each group to reconcile them. A strong answer names what was counted, gives the headroom or excess in bytes and states what the measurements cannot establish about the compiler. Use this exercise for practice because the solutions are public.
 

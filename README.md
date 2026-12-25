@@ -1,5 +1,9 @@
 # Hardware and Firmware Security Engineering
 
+## [Open the live course website →](https://aalbata.github.io/hardware-firmware-security-engineering/)
+
+[Read the textbook](https://aalbata.github.io/hardware-firmware-security-engineering/textbook/book.html) · [Start Lab 01](https://aalbata.github.io/hardware-firmware-security-engineering/Start%20Here.html#lab-01) · [Visual experiments](https://aalbata.github.io/hardware-firmware-security-engineering/experiments.html) · [Student workbook](https://aalbata.github.io/hardware-firmware-security-engineering/textbook/workbook.html) · [Instructor resources](https://aalbata.github.io/hardware-firmware-security-engineering/instructor/index.html)
+
 *From Digital Logic to Advanced Embedded Security Through Virtual Laboratories*
 
 **Dr. Ali Al Bataineh**
@@ -14,27 +18,27 @@ Chair, Research Committee, Ras Al Khaimah Campuses (RAKC)
 
 A visitor changes the alarm threshold on a temperature logger. The new value is legal. The visitor has no authority to change it. Follow that single decision from a three-bit truth table through compiled firmware, memory, communications, update recovery and a final acceptance review.
 
-[Read the textbook](textbook/book.md) · [Textbook PDF](textbook/book.pdf) · [Student workbook PDF](textbook/design-workbook.pdf) · [First investigation](labs/01.md) · [Installation help](docs/installation.md) · [Instructor guide](instructor/README.md)
+[Textbook PDF](textbook/book.pdf) · [Student workbook PDF](textbook/design-workbook.pdf) · [Lab 01 instructions](labs/01.md) · [Installation help](docs/installation.md) · [Instructor guide](instructor/README.md)
 
-[Course homepage](index.html) · [Browser laboratory](Start%20Here.html) · [EPUB](textbook/book.epub) · [Reproduction guide](docs/reproduction.md)
+[Browser laboratory](https://aalbata.github.io/hardware-firmware-security-engineering/Start%20Here.html) · [EPUB](textbook/book.epub) · [Textbook Markdown](textbook/book.md) · [Reproduction guide](docs/reproduction.md)
 
 The directory connects 25 chapters, 60 guided laboratories and five capstones. Use the search box to find a topic or lab number. The 530 practice items include 360 scored questions and 170 written tasks with explanations.
 
 ## Field cases and classroom resources
 
-The [390-page book](textbook/book.pdf) includes [six field cases](textbook/book.md#s343), a museum audio guide project and five advanced design tasks. Separate the observations reported by each source from the data supplied for classroom practice. In the [nine visual experiments](experiments.html), predict a result, change a setting and explain what the model leaves out.
+The [390-page book](textbook/book.pdf) includes [six field cases](https://aalbata.github.io/hardware-firmware-security-engineering/textbook/book.html#s343), a museum audio guide project and five advanced design tasks. Separate the observations reported by each source from the data supplied for classroom practice. In the [nine visual experiments](https://aalbata.github.io/hardware-firmware-security-engineering/experiments.html), predict a result, change a setting and explain what the model leaves out.
 
-Students can download the [design workbook](textbook/design-workbook.pdf) and [museum worksheets](textbook/museum-worksheets.pdf). Instructors can [browse the weekly plans](instructor/index.html), [present 80 slides with notes](instructor/slides.html), or print the [teaching guide](instructor/teaching-guide.pdf) and [museum solutions](instructor/museum-audio-guide.pdf). Extract the [teaching kit](instructor/teaching-kit.zip) and open `index.html` to teach offline. It includes the reader, recorded labs and teaching resources. Use the complete course for Python and simulator work. All answers are public.
+Students can download the [design workbook](textbook/design-workbook.pdf) and [museum worksheets](textbook/museum-worksheets.pdf). Instructors can [browse the weekly plans](https://aalbata.github.io/hardware-firmware-security-engineering/instructor/index.html), [present 80 slides with notes](https://aalbata.github.io/hardware-firmware-security-engineering/instructor/slides.html), or print the [teaching guide](instructor/teaching-guide.pdf) and [museum solutions](instructor/museum-audio-guide.pdf). Extract the [teaching kit](instructor/teaching-kit.zip) and open `index.html` to teach offline. It includes the reader, recorded labs and teaching resources. Use the complete course for Python and simulator work. All answers are public.
 
 ## Where to begin
 
-[Contents](textbook/book.md#s3) · [Preface](textbook/book.md#s5) · [Who this book is for](textbook/book.md#s6) · [How to use this book](textbook/book.md#s7) · [Book outline](textbook/book.md#s8) · [First session](textbook/book.md#s9)
+[Contents](https://aalbata.github.io/hardware-firmware-security-engineering/textbook/book.html#s3) · [Preface](https://aalbata.github.io/hardware-firmware-security-engineering/textbook/book.html#s5) · [Who this book is for](https://aalbata.github.io/hardware-firmware-security-engineering/textbook/book.html#s6) · [How to use this book](https://aalbata.github.io/hardware-firmware-security-engineering/textbook/book.html#s7) · [Book outline](https://aalbata.github.io/hardware-firmware-security-engineering/textbook/book.html#s8) · [First session](https://aalbata.github.io/hardware-firmware-security-engineering/textbook/book.html#s9)
 
-The five parts follow a single decision from logic to verification. The opening pages use Roman numerals. Chapter 1 starts on page 1 in the PDF. Each chapter ends with a worked design problem. Each part closes with a review that brings several investigations together. Try these 30 problems before reading the solutions. They are separate from the practice bank. The [lab directory](textbook/book.md#lab-directory) lists all 60 investigations. The [subject index](textbook/book.md#subject-index) links terms to examples and evidence.
+The five parts follow a single decision from logic to verification. The opening pages use Roman numerals. Chapter 1 starts on page 1 in the PDF. Each chapter ends with a worked design problem. Each part closes with a review that brings several investigations together. Try these 30 problems before reading the solutions. They are separate from the practice bank. The [lab directory](https://aalbata.github.io/hardware-firmware-security-engineering/textbook/book.html#s371) lists all 60 investigations. The [subject index](https://aalbata.github.io/hardware-firmware-security-engineering/textbook/book.html#s385) links terms to examples and evidence.
 
 ## Student workbook
 
-Open the [browser workbook](textbook/workbook.html) from the course homepage or the extracted folder. Choose a chapter problem or a review. Enter your answers, check the linked lab records and compare your reasoning with the worked solution. Use **Save my answers** before closing the tab. Your responses stay on your computer.
+Open the [browser workbook](https://aalbata.github.io/hardware-firmware-security-engineering/textbook/workbook.html) online or open `textbook/workbook.html` in the extracted folder. Choose a chapter problem or a review. Enter your answers, check the linked lab records and compare your reasoning with the worked solution. Use **Save my answers** before closing the tab. Your responses stay on your computer.
 
 For handwriting, [download the 32-page workbook](textbook/design-workbook.pdf). Page 2 lists all 30 exercises, their worksheet numbers and their printed textbook pages. For example, try “Which program is smaller?” on workbook page 15. Compare your reasoning with textbook page 144.
 
@@ -45,7 +49,7 @@ For handwriting, [download the 32-page workbook](textbook/design-workbook.pdf). 
 3. Choose **Field guide** to see the steps. Return to **Experiment**, inspect **Raw observations** and select **Compare x = 7** in Lab 01. At case 3 the unauthorized approval should disappear. Case 7 must still work.
 4. Use **Save notes** and **CSV** to keep evidence. The exports identify the lab and setting. The browser can remember progress when local storage is available.
 
-Read the [PDF](textbook/book.pdf) alongside the viewer or open textbook/book.html or textbook/book.epub locally. GitHub's source view does not run the interactive files.
+Read the [PDF](textbook/book.pdf) alongside the viewer or open `textbook/book.html` or `textbook/book.epub` locally.
 
 ## Install the live laboratory
 
@@ -71,9 +75,9 @@ If local scripts are restricted, [follow the manual instructions](docs/installat
 
 ## What to try first
 
-1. Open Lab 01. The default rule requires a valid setting and an idle device. Look at case 3 in the trace. The visitor can write.
+1. Open [Lab 01](https://aalbata.github.io/hardware-firmware-security-engineering/Start%20Here.html#lab-01). The default rule requires a valid setting and an idle device. Look at case 3 in the trace. The visitor can write.
 2. Select Service. The guard mask becomes 7. Compare cases 3 and 7. Only the authorized request should succeed.
-3. Open Lab 37. Stop the update after step five, then step six. Compare a healthy candidate, a damaged file and a failed trial. Each path tells a different story about what happened.
+3. Open [Lab 37](https://aalbata.github.io/hardware-firmware-security-engineering/Start%20Here.html#lab-37). Stop the update after step five, then step six. Compare a healthy candidate, a damaged file and a failed trial. Each path tells a different story about what happened.
 4. Save the traces as CSV and explain exactly which evidence justified changing the active version.
 
 The [first Python example](examples/README.md) reconstructs the two decisions using named columns. Its four output lines can be checked against the offline table.
@@ -109,7 +113,7 @@ Use the environment's Python. From the extracted directory, run `python scripts/
 
 ## Static course site
 
-The homepage is index.html. The site uses relative paths and the root .nojekyll file. A GitHub Pages deployment uses the root of the main branch. The browser laboratory plays back recorded controls and requires no server-side Python. To recompute locally, download and extract the entire repository. Open the textbook in its original folder so that its links to the laboratory and home page work.
+The [live course website](https://aalbata.github.io/hardware-firmware-security-engineering/) opens the textbook, labs and teaching resources in your browser. For offline use, open `index.html` in the extracted folder. The site uses relative paths and the root .nojekyll file. A GitHub Pages deployment uses the root of the main branch. The browser laboratory plays back recorded controls and requires no server-side Python. To recompute locally, download and extract the entire repository. Open the textbook in its original folder so that its links to the laboratory and home page work.
 
 ## Tested environment and scope
 
