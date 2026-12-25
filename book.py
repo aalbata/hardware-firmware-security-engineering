@@ -674,19 +674,19 @@ def publish():
 <div class="search-box"><input type="search" id="phrase" autocomplete="off" placeholder="Try Lab 7, parity or 144" autofocus=""/><button>Go</button></div></form>
 <a id="saved-page" hidden="" href="#s1">My bookmark</a>
 <div class="book-shortcuts"><a href="#s3">Contents</a><a href="#s{pointers['Laboratory directory']}">Labs</a><a href="#s{pointers['Subject index']}">Index</a>
-<a href="#s{case_page}">Cases</a><a href="workbook.html">Workbook</a><a href="book.pdf">PDF</a></div>
+<a href="#s{case_page}">Cases</a><a href="workbook.html">Workbook</a><a href="book.pdf">PDF</a><a href="volume-two.html">Volume II</a><a href="../studio.html">Study desk</a><button id="marks">Highlights</button><button id="passages">Passages</button></div>
 <p id="match-count" role="status"></p><div id="matches" tabindex="0" role="region" aria-label="Book results"></div></dialog>
 <dialog id="settings" aria-labelledby="settings-title"><div class="dialog-title"><h2 id="settings-title">Reading display</h2><button data-close="">Close</button></div>
 <div class="size-control"><button id="smaller" aria-label="Decrease text size">A−</button><output id="size"></output><button id="larger" aria-label="Increase text size">A+</button></div>
 <div class="choices"><button id="theme" hidden="" aria-pressed="false">Dark mode</button><button id="plain" aria-pressed="false">Sans serif</button><button id="spacing" aria-pressed="false">More line spacing</button></div>
-<p id="sample">A valid setting can still come from the wrong person.</p>
+<p><label>Column width <select id="width"><option value="34">Narrow</option><option value="43">Standard</option><option value="52">Wide</option></select></label></p><div class="choices"><button id="contrast">High contrast</button><button id="speak">Read page aloud</button><button id="mark-page">Toggle page highlight</button></div><p id="sample">A valid setting can still come from the wrong person.</p>
 <p class="fine-print">The display settings and a single bookmark are saved in this browser when local storage is available.</p>
 <button id="defaults">Reset text style</button></dialog>
 <dialog id="diagram" aria-labelledby="diagram-title"><div class="dialog-title"><h2 id="diagram-title">Figure</h2><button data-close="">Close</button></div>
 <div class="zoom" tabindex="0" role="region" aria-label="Enlarged figure. Scroll to inspect details."></div></dialog>"""
     # Keep book.html portable when it is read outside the course folder.
     style=lines("webapp/reader.css")
-    scripts=lines("webapp/display.js")+"\n"+lines("webapp/reader.js")
+    scripts=lines("webapp/display.js")+"\n"+lines("webapp/reader.js")+"\n"+lines("webapp/passages.js")
     webpage=document(tools+'<main id="reading" tabindex="-1">'+"".join(html)+'</main><script>'+scripts+'</script>')
     webpage=webpage.replace('</style>',style+'</style><link rel="icon" href="data:,"/>',1)
     (BOOK/"book.html").write_bytes(("<!DOCTYPE html>"+webpage).encode())

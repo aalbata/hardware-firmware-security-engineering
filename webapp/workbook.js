@@ -5,6 +5,23 @@ const message = document.getElementById("message");
 const save = document.getElementById("save");
 const fields = Array.from(document.querySelectorAll("textarea"));
 let saved = "";
+const remember=document.getElementById("remember");
+const drafts=study.read("hfse-workbook",null);
+if(drafts){
+  remember.checked=true;
+  fields.forEach(q=>{if(typeof drafts[q.id]==="string")q.value=drafts[q.id]});
+  saved=responses();
+}
+function keep(){
+  if(remember.checked){
+    if(study.write("hfse-workbook",Object.fromEntries(fields.map(q=>[q.id,q.value]))))saved=responses();
+    else message.textContent="Draft storage unavailable. Save a text file before leaving.";
+  }
+}
+remember.addEventListener("change",()=>{
+  if(!remember.checked){study.write("hfse-workbook",null);saved=""}
+  else keep();
+});
 
 // Keep saving within reach when the controls sit above a long sheet.
 const endSave = document.createElement("button");
@@ -59,7 +76,7 @@ function changed() {
   endStatus.textContent = "";
   message.textContent = count ? count + " of " + fields.length + " prompts answered across all sheets." : "Write an answer to enable saving.";
 }
-document.addEventListener("input", changed);
+document.addEventListener("input",()=>{changed();keep()});
 window.addEventListener("pageshow", changed);
 changed();
 save.addEventListener("click", () => {

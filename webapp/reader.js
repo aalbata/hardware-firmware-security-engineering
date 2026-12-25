@@ -128,7 +128,8 @@
     const label=q.match(/^(?:p(?:age)?\.?\s*)?(\d+|[ivx]+)$/);
     const unit=q.match(/^(ch(?:apter)?|lab(?:oratory)?)\.?\s*0*(\d+)$/);
     let list;
-    if (!q) list=chapterPages;
+    if (q==='highlights')list=pages.filter(p=>p.node.classList.contains('marked'));
+    else if (!q) list=chapterPages;
     else if (label) list=pages.filter(p=>p.folio===label[1]);
     else if (unit) {
       const prefix=(unit[1][0]==="c"?"Chapter ":"Lab ")+String(+unit[2]).padStart(2,"0");
@@ -193,6 +194,42 @@
   });
   bar.querySelector(".reading-controls").hidden=false;
   bar.querySelector(".meter").hidden=false;
+  function measureText() {
+    const pref=read("hfse-access-reader")||{};
+    at("width").value=["34","43","52"].includes(pref.width)?pref.width:"43";
+    at("contrast").setAttribute("aria-pressed",String(!!pref.contrast));
+    function apply(){
+      const contrast=at("contrast").getAttribute("aria-pressed")==="true";
+      at("reading").style.maxWidth=at("width").value+"rem";
+      document.documentElement.classList.toggle("strong-ink",contrast);
+      write("hfse-access-reader",{contrast,width:at("width").value});
+    }
+    at("width").onchange=()=>{
+      const node=current?.node,y=node?.getBoundingClientRect().top;
+      apply();if(node)window.scrollBy(0,node.getBoundingClientRect().top-y);
+    };
+    at("contrast").onclick=()=>{at("contrast").setAttribute("aria-pressed",String(at("contrast").getAttribute("aria-pressed")!=="true"));apply()};
+    apply();
+  }
+  measureText();
+  at("speak").hidden=!("speechSynthesis" in window);
+  at("speak").onclick=()=>{
+    if(speechSynthesis.speaking){speechSynthesis.cancel();at("speak").textContent="Read page aloud";return}
+    const speech=new SpeechSynthesisUtterance(current.node.innerText);
+    speech.lang="en";speech.onend=speech.onerror=()=>at("speak").textContent="Read page aloud";
+    at("settings").close();at("speak").textContent="Stop reading";speechSynthesis.speak(speech);
+  };
+  window.addEventListener("pagehide",()=>window.speechSynthesis?.cancel());
+  at("mark-page").onclick=()=>{
+    const saved=read("hfse-marked")||{};
+    if(saved[current.id])delete saved[current.id];else saved[current.id]=current.title;
+    if(write("hfse-marked",saved)){
+      current.node.classList.toggle("marked",!!saved[current.id]);announce(saved[current.id]?"Page highlighted.":"Highlight removed.");
+    }else announce("Browser storage unavailable.");
+  };
+  const marked=read("hfse-marked")||{};
+  for(const page of pages)page.node.classList.toggle("marked",!!marked[page.id]);
+  at("marks").onclick=()=>{phrase.value="highlights";search()};
   applyStyle(false);
   measure();
   if (window.ResizeObserver) new ResizeObserver(measure).observe(bar);

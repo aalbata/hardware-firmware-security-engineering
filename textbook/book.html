@@ -2,6 +2,10 @@
 @media screen {
   :root{color-scheme:light;--paper:#fbfbf7;--panel:#fff;--ink:#1c3532;--accent:#075e54;--wash:#eaf3ef;--line:#c8d9d2;--ring:#ab5309}
   :root.dark{color-scheme:dark;--paper:#142221;--panel:#192d2a;--ink:#edf3ee;--accent:#8ce6d6;--wash:#243e39;--line:#476961;--ring:#ffb973}
+  :root.strong-ink{--paper:white;--panel:white;--ink:black;--accent:#00357c;--line:#222}
+  :root.dark.strong-ink{--paper:black;--panel:black;--ink:white;--accent:#fcfc89;--line:white}
+  #reading section.marked{box-shadow:inset 4px 0 #be7720;padding-left:1rem;background:var(--wash)}
+  #width{font:inherit;padding:.5rem}
   html,html body{color:var(--ink);background:var(--paper);padding:0;margin:0;max-width:none}
   h1,h2,h3{color:var(--ink)}
   a{color:var(--accent);text-underline-offset:.18em}
@@ -110,12 +114,12 @@
 <div class="search-box"><input type="search" id="phrase" autocomplete="off" placeholder="Try Lab 7, parity or 144" autofocus=""/><button>Go</button></div></form>
 <a id="saved-page" hidden="" href="#s1">My bookmark</a>
 <div class="book-shortcuts"><a href="#s3">Contents</a><a href="#s371">Labs</a><a href="#s385">Index</a>
-<a href="#s343">Cases</a><a href="workbook.html">Workbook</a><a href="book.pdf">PDF</a></div>
+<a href="#s343">Cases</a><a href="workbook.html">Workbook</a><a href="book.pdf">PDF</a><a href="volume-two.html">Volume II</a><a href="../studio.html">Study desk</a><button id="marks">Highlights</button><button id="passages">Passages</button></div>
 <p id="match-count" role="status"></p><div id="matches" tabindex="0" role="region" aria-label="Book results"></div></dialog>
 <dialog id="settings" aria-labelledby="settings-title"><div class="dialog-title"><h2 id="settings-title">Reading display</h2><button data-close="">Close</button></div>
 <div class="size-control"><button id="smaller" aria-label="Decrease text size">A−</button><output id="size"></output><button id="larger" aria-label="Increase text size">A+</button></div>
 <div class="choices"><button id="theme" hidden="" aria-pressed="false">Dark mode</button><button id="plain" aria-pressed="false">Sans serif</button><button id="spacing" aria-pressed="false">More line spacing</button></div>
-<p id="sample">A valid setting can still come from the wrong person.</p>
+<p><label>Column width <select id="width"><option value="34">Narrow</option><option value="43">Standard</option><option value="52">Wide</option></select></label></p><div class="choices"><button id="contrast">High contrast</button><button id="speak">Read page aloud</button><button id="mark-page">Toggle page highlight</button></div><p id="sample">A valid setting can still come from the wrong person.</p>
 <p class="fine-print">The display settings and a single bookmark are saved in this browser when local storage is available.</p>
 <button id="defaults">Reset text style</button></dialog>
 <dialog id="diagram" aria-labelledby="diagram-title"><div class="dialog-title"><h2 id="diagram-title">Figure</h2><button data-close="">Close</button></div>
@@ -809,7 +813,8 @@ Older and newer pauses          6 of 40 and 4 of 37 seen</code></pre><h3>Your de
     const label=q.match(/^(?:p(?:age)?\.?\s*)?(\d+|[ivx]+)$/);
     const unit=q.match(/^(ch(?:apter)?|lab(?:oratory)?)\.?\s*0*(\d+)$/);
     let list;
-    if (!q) list=chapterPages;
+    if (q==='highlights')list=pages.filter(p=>p.node.classList.contains('marked'));
+    else if (!q) list=chapterPages;
     else if (label) list=pages.filter(p=>p.folio===label[1]);
     else if (unit) {
       const prefix=(unit[1][0]==="c"?"Chapter ":"Lab ")+String(+unit[2]).padStart(2,"0");
@@ -874,6 +879,42 @@ Older and newer pauses          6 of 40 and 4 of 37 seen</code></pre><h3>Your de
   });
   bar.querySelector(".reading-controls").hidden=false;
   bar.querySelector(".meter").hidden=false;
+  function measureText() {
+    const pref=read("hfse-access-reader")||{};
+    at("width").value=["34","43","52"].includes(pref.width)?pref.width:"43";
+    at("contrast").setAttribute("aria-pressed",String(!!pref.contrast));
+    function apply(){
+      const contrast=at("contrast").getAttribute("aria-pressed")==="true";
+      at("reading").style.maxWidth=at("width").value+"rem";
+      document.documentElement.classList.toggle("strong-ink",contrast);
+      write("hfse-access-reader",{contrast,width:at("width").value});
+    }
+    at("width").onchange=()=>{
+      const node=current?.node,y=node?.getBoundingClientRect().top;
+      apply();if(node)window.scrollBy(0,node.getBoundingClientRect().top-y);
+    };
+    at("contrast").onclick=()=>{at("contrast").setAttribute("aria-pressed",String(at("contrast").getAttribute("aria-pressed")!=="true"));apply()};
+    apply();
+  }
+  measureText();
+  at("speak").hidden=!("speechSynthesis" in window);
+  at("speak").onclick=()=>{
+    if(speechSynthesis.speaking){speechSynthesis.cancel();at("speak").textContent="Read page aloud";return}
+    const speech=new SpeechSynthesisUtterance(current.node.innerText);
+    speech.lang="en";speech.onend=speech.onerror=()=>at("speak").textContent="Read page aloud";
+    at("settings").close();at("speak").textContent="Stop reading";speechSynthesis.speak(speech);
+  };
+  window.addEventListener("pagehide",()=>window.speechSynthesis?.cancel());
+  at("mark-page").onclick=()=>{
+    const saved=read("hfse-marked")||{};
+    if(saved[current.id])delete saved[current.id];else saved[current.id]=current.title;
+    if(write("hfse-marked",saved)){
+      current.node.classList.toggle("marked",!!saved[current.id]);announce(saved[current.id]?"Page highlighted.":"Highlight removed.");
+    }else announce("Browser storage unavailable.");
+  };
+  const marked=read("hfse-marked")||{};
+  for(const page of pages)page.node.classList.toggle("marked",!!marked[page.id]);
+  at("marks").onclick=()=>{phrase.value="highlights";search()};
   applyStyle(false);
   measure();
   if (window.ResizeObserver) new ResizeObserver(measure).observe(bar);
@@ -881,4 +922,109 @@ Older and newer pauses          6 of 40 and 4 of 37 seen</code></pre><h3>Your de
   window.addEventListener("scroll",queuePosition,{passive:true});
   window.addEventListener("pageshow",queuePosition);
   at("reading").addEventListener("toggle",queuePosition,true);
+})();
+"use strict";
+(() => {
+  const reader=document.querySelector("main");
+  const library=document.getElementById("passages");
+  const key=reader.id==="reading"?"hfse-quotes-core":"hfse-quotes-extension";
+  const tag="p,li,td,figcaption,blockquote";
+  const create=(type,words)=>{const el=document.createElement(type);el.textContent=words;return el};
+  const dialog=create("dialog","");
+  dialog.setAttribute("aria-label","Highlighted passages");
+  const close=create("button","Close"),list=create("ol","");
+  close.onclick=()=>dialog.close();
+  dialog.append(close,create("h2","Highlighted passages"),create("p","Select text inside a paragraph or table cell, then choose Highlight selection or press Alt + H. Highlights stay in this browser."),list);
+  dialog.style.cssText="width:min(92vw,42rem);max-height:80vh;overflow:auto;overflow-wrap:anywhere;box-sizing:border-box";
+  const action=create("button","Highlight selection");
+  action.id="highlight-selection";action.hidden=true;
+  action.style.cssText="position:fixed;inset:auto 5vw 1.5rem auto;z-index:100;background:#075e54;color:white;border:2px solid white;border-radius:.5rem;padding:.8rem;font:600 1rem system-ui";
+  const status=create("div","");status.setAttribute("role","status");
+  status.style.cssText="position:fixed;bottom:1rem;left:5vw;max-width:88vw;z-index:101;background:#163c36;color:white;border-radius:.4rem";
+  document.body.append(dialog,action,status);
+  let entries=[],selection,timer;
+  function message(text){
+    status.textContent=text;status.style.padding=".6rem";
+    clearTimeout(timer);timer=setTimeout(()=>{status.textContent="";status.style.padding="0"},3200);
+  }
+  const pageOf=id=>document.getElementById(id);
+  function paragraph(entry){
+    const page=pageOf(entry.id);
+    if(!page||!reader.contains(page)||!page.matches("section"))return;
+    const node=page.querySelectorAll(tag)[entry.index];
+    if(node&&node.textContent.slice(entry.start,entry.start+entry.quote.length)===entry.quote)return node;
+  }
+  function paint(){
+    for(const mark of reader.querySelectorAll("mark.quote")){
+      const host=mark.parentNode;mark.replaceWith(document.createTextNode(mark.textContent));host.normalize();
+    }
+    for(const entry of entries){
+      const node=paragraph(entry);if(!node)continue;
+      const walker=document.createTreeWalker(node,NodeFilter.SHOW_TEXT);
+      let child,pos=0,parts=[];
+      while((child=walker.nextNode())){
+        const a=Math.max(0,entry.start-pos),b=Math.min(child.length,entry.start+entry.quote.length-pos);
+        if(a<b)parts.push([child,a,b]);pos+=child.length;
+      }
+      for(const [text,a,b] of parts){
+        const r=document.createRange();r.setStart(text,a);r.setEnd(text,b);
+        const mark=create("mark","");mark.className="quote";mark.style.cssText="color:#172819;background:#ffe194";
+        r.surroundContents(mark);
+      }
+    }
+    library.textContent=entries.length?"Passages ("+entries.length+")":"Passages";
+  }
+  function load(){
+    try{
+      const raw=JSON.parse(localStorage.getItem(key));
+      entries=Array.isArray(raw)?raw.filter(e=>typeof e?.quote==="string"&&typeof e.id==="string"&&Number.isInteger(e.start)&&e.start>=0&&Number.isInteger(e.index)&&paragraph(e)):[];
+    }catch{entries=[]}
+    paint();
+  }
+  function save(next){
+    try{localStorage.setItem(key,JSON.stringify(next));entries=next;paint();return true}
+    catch{message("Storage unavailable. Copy your selection before leaving.");return false}
+  }
+  function show(){
+    list.replaceChildren();
+    if(!entries.length)list.append(create("li","No passages saved yet."));
+    for(const e of entries){
+      const item=create("li",""),open=create("button","Go to text"),remove=create("button","Remove");
+      item.append(create("strong",pageOf(e.id).querySelector("h1,h2")?.textContent||"Reading"),create("p",e.quote),open," ",remove);
+      item.style.marginBottom="1.2rem";
+      open.onclick=()=>{
+        dialog.close();const node=paragraph(e);
+        if(node){node.closest("details")?.setAttribute("open","");node.tabIndex=-1;node.focus({preventScroll:true});node.scrollIntoView({block:"center"})}
+      };
+      remove.onclick=()=>{if(save(entries.filter(x=>x!==e)))show()};
+      list.append(item);
+    }
+    if(!dialog.open)dialog.showModal();
+    close.focus();
+  }
+  library.onclick=()=>{library.closest("dialog")?.close();show()};
+  document.addEventListener("selectionchange",()=>{
+    if(document.activeElement===action)return;
+    const s=window.getSelection();selection=null;action.hidden=true;
+    if(!s||s.isCollapsed||!s.rangeCount||!reader.contains(s.anchorNode))return;
+    const range=s.getRangeAt(0),first=range.startContainer;
+    const node=(first.nodeType===1?first:first.parentElement)?.closest(tag);
+    const page=node?.closest("section[id]");
+    if(!page||!node.contains(range.endContainer)||node.closest("nav")||!s.toString().trim())return;
+    const before=range.cloneRange();before.selectNodeContents(node);before.setEnd(first,range.startOffset);
+    selection={id:page.id,index:[...page.querySelectorAll(tag)].indexOf(node),start:before.toString().length,quote:range.toString()};
+    action.hidden=false;
+  });
+  action.onmousedown=e=>e.preventDefault();
+  action.onclick=()=>{
+    const e=selection;if(!e||!paragraph(e))return;
+    const next=entries.filter(x=>x.id!==e.id||x.index!==e.index||x.start+x.quote.length<=e.start||x.start>=e.start+e.quote.length);
+    if(save([...next,e]))message("Saved in Passages.");
+    selection=null;action.hidden=true;window.getSelection().removeAllRanges();
+  };
+  document.addEventListener("keydown",e=>{
+    if(selection&&e.altKey&&e.key.toLowerCase()==="h"){e.preventDefault();action.click()}
+  });
+  window.addEventListener("storage",e=>{if(e.key===key||e.key===null){load();if(dialog.open)show()}});
+  load();
 })();</script></body></html>

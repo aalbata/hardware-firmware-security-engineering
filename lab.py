@@ -52,6 +52,13 @@ TYPES = {".html":"text/html; charset=utf-8",".css":"text/css",".js":"text/javasc
          ".pdf":"application/pdf",".bin":"application/octet-stream"}
 
 
+for _file in ("studio.html","webapp/study.js","webapp/studio.css","webapp/studio.js",
+              "webapp/studio-data.js","webapp/passages.js","webapp/volume.js","textbook/volume-two.html",
+              "textbook/volume-two.pdf","textbook/book.html","textbook/workbook.html",
+              "textbook/design-workbook.pdf"):
+    ASSETS["/"+_file]=_file
+
+
 class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         host = self.headers.get("Host","")
@@ -59,6 +66,12 @@ class Handler(BaseHTTPRequestHandler):
             return self.send_error(403)
         u = urlsplit(self.path)
         try:
+            if u.path in ("/volume-two.html","/index.html","/textbook/book.html","/textbook/workbook.html","/Start%20Here.html"):
+                dest={"/volume-two.html":"/textbook/volume-two.html","/textbook/book.html":"/book","/textbook/workbook.html":"/workbook.html"}.get(u.path,"/")
+                self.send_response(302)
+                self.send_header("Location",dest)
+                self.end_headers()
+                return
             if u.path in ASSETS:
                 p = ROOT/ASSETS[u.path]
                 payload,kind = p.read_bytes(),TYPES[p.suffix]
@@ -71,7 +84,7 @@ class Handler(BaseHTTPRequestHandler):
                     start,tag,rest=payload.partition(b"</main><script>")
                     if tag:
                         payload=(start+b'</main><script src="/webapp/display.js"></script>'
-                                 b'<script src="/webapp/reader.js"></script>'+rest.partition(b"</script>")[2])
+                                 b'<script src="/webapp/reader.js"></script><script src="/webapp/passages.js"></script>'+rest.partition(b"</script>")[2])
                 if u.path in ("/book","/workbook.html"):
                     payload=(payload.replace(b"../Start%20Here.html#",b"/#")
                              .replace(b"../index.html",b"/").replace(b'href="book.html',b'href="/book').replace(b"Course home",b"Live laboratory"))

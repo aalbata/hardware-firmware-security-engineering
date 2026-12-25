@@ -2,6 +2,10 @@
 @media screen {
   :root{color-scheme:light;--paper:#fbfbf7;--panel:#fff;--ink:#1c3532;--accent:#075e54;--wash:#eaf3ef;--line:#c8d9d2;--ring:#ab5309}
   :root.dark{color-scheme:dark;--paper:#142221;--panel:#192d2a;--ink:#edf3ee;--accent:#8ce6d6;--wash:#243e39;--line:#476961;--ring:#ffb973}
+  :root.strong-ink{--paper:white;--panel:white;--ink:black;--accent:#00357c;--line:#222}
+  :root.dark.strong-ink{--paper:black;--panel:black;--ink:white;--accent:#fcfc89;--line:white}
+  #reading section.marked{box-shadow:inset 4px 0 #be7720;padding-left:1rem;background:var(--wash)}
+  #width{font:inherit;padding:.5rem}
   html,html body{color:var(--ink);background:var(--paper);padding:0;margin:0;max-width:none}
   h1,h2,h3{color:var(--ink)}
   a{color:var(--accent);text-underline-offset:.18em}

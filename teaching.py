@@ -233,7 +233,7 @@ def publish(P):
 <p>Begin each class with a decision. Ask students to predict a result before opening the lab. Each week includes five classroom slides with speaker notes, a one-hour lesson plan, a sample response and an exit question. The times are planning estimates.</p>
 <form class="week-picker" id="pick-week" hidden><label for="lesson">Jump to a week</label>
 <select id="lesson">{menu}</select><button class="primary">Open plan</button></form>
-<div class="actions"><a id="present" class="primary" href="slides.html">Present slides</a><a download href="teaching-guide.pdf">Teaching guide PDF</a>{TEACHING_KIT}
+<div class="actions"><a id="present" class="primary" href="slides.html">Present slides</a><a download href="teaching-guide.pdf">Teaching guide PDF</a><a download href="course-slides.pptx">Editable PowerPoint · 202 slides</a><a href="classroom.html">Course planning and assessment</a>{TEACHING_KIT}
 <a href="../textbook/museum-worksheets.pdf" download>Student sheets</a><a href="museum-audio-guide.pdf" download>Museum teaching copy</a></div>
 <p>All answers and rubrics are public. Use a fresh case for any confidential assessment. The course ZIP also contains the numbered worked solutions in the instructor folder.</p></section>
 <section class="section split" id="short"><div><small>Short course</small><h2>Six selected weeks</h2><p>Teach these sessions in order. The guide explains which background to introduce between sessions. Select a title to open its lesson plan.</p></div><ol>{compact}</ol></section>
@@ -255,13 +255,14 @@ def bundle():
     """Include the classroom reader and offline experiments without nesting the kit."""
     import zipfile, hashlib
     selected={}
-    for folder,filters in [("textbook",["*"]),("figures",["*.svg"]),("instructor",["*.pdf","*.csv","*.js","*.css","*.html","[0-9][0-9].md"]),("webapp",["*.js","*.css","cover.svg"]),("assessments",["bank.json"]),("capstone",["*.json","README.md"])]:
+    for folder,filters in [("textbook",["*"]),("figures",["*.svg"]),("instructor",["*.pptx","*.xml","*.txt","*.pdf","*.csv","*.js","*.css","*.html","[0-9][0-9].md"]),("webapp",["*.js","*.css","cover.svg"]),("assessments",["bank.json","studio.json"]),("capstone",["*.json","README.md"])]:
         for pattern in filters:
             for file in (ROOT/folder).glob(pattern):
                 if file.is_file():
                     selected[file.relative_to(ROOT).as_posix()]=file.read_bytes()
-    for name in ("index.html","Start Here.html","experiments.html","CITATION.cff","LICENSE","firmware/logger2.bin"):
+    for name in ("index.html","studio.html","Start Here.html","experiments.html","CITATION.cff","LICENSE","firmware/logger2.bin"):
         selected[name]=(ROOT/name).read_bytes()
+    selected["instructor/canvas-qti.zip"]=(ROOT/"instructor/canvas-qti.zip").read_bytes()
     selected["index.html"]=selected["index.html"].replace(COURSE_KIT.encode(),b"")
     selected["index.html"]=selected["index.html"].replace(b"Run the models with Python",b"Run the models with Python in the full course")
     selected["instructor/index.html"]=selected["instructor/index.html"].replace(TEACHING_KIT.encode(),b"")

@@ -24,11 +24,23 @@ A visitor changes the alarm threshold on a temperature logger. The new value is 
 
 [Browser laboratory](https://aalbata.github.io/hardware-firmware-security-engineering/Start%20Here.html) · [EPUB](textbook/book.epub) · [Textbook Markdown](textbook/book.md) · [Reproduction guide](docs/reproduction.md)
 
-The directory connects 25 chapters, 60 guided laboratories and five capstones. Use the search box to find a topic or lab number. The 530 practice items include 360 scored questions and 170 written tasks with explanations.
+The two volumes connect 30 chapters with 90 labs, 60 worksheets and 10 capstone projects. The 1,010 public practice questions include 720 scored responses and 290 written tasks for self-review or instructor feedback.
+
+## Study tools
+
+- [Open the study desk](https://aalbata.github.io/hardware-firmware-security-engineering/studio.html) to plan a session, return to a lab or review missed questions. Save a prediction, capture a pair of runs and export your engineering report. Open the report in a browser to print or save a PDF.
+- [Read Volume II](https://aalbata.github.io/hardware-firmware-security-engineering/textbook/volume-two.html) or [download the 65-page PDF](textbook/volume-two.pdf) for Chapters 26–30. Try [Lab 61](https://aalbata.github.io/hardware-firmware-security-engineering/studio.html#lab-61) to compare two alarm limits. Run `python studio.py --lab 61 --x 6` to calculate a trace locally.
+- [Explore the board](https://aalbata.github.io/hardware-firmware-security-engineering/studio.html#board) to follow a simulated reading through memory, a serial frame and an alarm circuit. The board uses simplified teaching instructions. Its timing does not represent a physical device.
+- Try the [five interactive instruments](https://aalbata.github.io/hardware-firmware-security-engineering/studio.html#instruments) to explore binary addition, serial timing, memory layout, sampling and clocked registers.
+- Select text within a paragraph in either volume and choose **Highlight selection** or press Alt + H. Return to it through **Find in book → Passages** in Volume I or **Passages** in Volume II.
+- [Browse the case directory](https://aalbata.github.io/hardware-firmware-security-engineering/studio.html#cases) to compare six published field records with 19 fictional application scenarios grounded in primary technical sources.
+- [Open the teaching resources](https://aalbata.github.io/hardware-firmware-security-engineering/instructor/classroom.html) for the [editable slides](instructor/course-slides.pptx), [Moodle XML](instructor/moodle.xml), [Canvas QTI package](instructor/canvas-qti.zip) and evaluation materials. The slide deck contains 16 weekly sessions and 30 laboratory workshops. The web slides cover the core sessions.
+
+Use the same browser and site for shared progress. Some browsers keep separate storage for each file when opening the ZIP offline. Export individual reports and workbook answers before leaving. Keep your [backup](https://aalbata.github.io/hardware-firmware-security-engineering/studio.html#settings) private. Use only your own files when restoring progress. Reading aloud uses the browser's speech service when available.
 
 ## Field cases and classroom resources
 
-The [390-page book](textbook/book.pdf) includes [six field cases](https://aalbata.github.io/hardware-firmware-security-engineering/textbook/book.html#s343), a museum audio guide project and five advanced design tasks. Separate the observations reported by each source from the data supplied for classroom practice. In the [nine visual experiments](https://aalbata.github.io/hardware-firmware-security-engineering/experiments.html), predict a result, change a setting and explain what the model leaves out.
+[Volume I, the 390-page core textbook](textbook/book.pdf) includes [six field cases](https://aalbata.github.io/hardware-firmware-security-engineering/textbook/book.html#s343), a museum audio guide project and five advanced design tasks. Separate the observations reported by each source from the data supplied for classroom practice. In the [nine visual experiments](https://aalbata.github.io/hardware-firmware-security-engineering/experiments.html), predict a result, change a setting and explain what the model leaves out.
 
 Students can download the [design workbook](textbook/design-workbook.pdf) and [museum worksheets](textbook/museum-worksheets.pdf). Instructors can [browse the weekly plans](https://aalbata.github.io/hardware-firmware-security-engineering/instructor/index.html), [present 80 slides with notes](https://aalbata.github.io/hardware-firmware-security-engineering/instructor/slides.html), or print the [teaching guide](instructor/teaching-guide.pdf) and [museum solutions](instructor/museum-audio-guide.pdf). Extract the [teaching kit](instructor/teaching-kit.zip) and open `index.html` to teach offline. It includes the reader, recorded labs and teaching resources. Use the complete course for Python and simulator work. All answers are public.
 
@@ -36,19 +48,21 @@ Students can download the [design workbook](textbook/design-workbook.pdf) and [m
 
 [Contents](https://aalbata.github.io/hardware-firmware-security-engineering/textbook/book.html#s3) · [Preface](https://aalbata.github.io/hardware-firmware-security-engineering/textbook/book.html#s5) · [Who this book is for](https://aalbata.github.io/hardware-firmware-security-engineering/textbook/book.html#s6) · [How to use this book](https://aalbata.github.io/hardware-firmware-security-engineering/textbook/book.html#s7) · [Book outline](https://aalbata.github.io/hardware-firmware-security-engineering/textbook/book.html#s8) · [First session](https://aalbata.github.io/hardware-firmware-security-engineering/textbook/book.html#s9)
 
-The five parts follow a single decision from logic to verification. The opening pages use Roman numerals. Chapter 1 starts on page 1 in the PDF. Each chapter ends with a worked design problem. Each part closes with a review that brings several investigations together. Try these 30 problems before reading the solutions. They are separate from the practice bank. The [lab directory](https://aalbata.github.io/hardware-firmware-security-engineering/textbook/book.html#s371) lists all 60 investigations. The [subject index](https://aalbata.github.io/hardware-firmware-security-engineering/textbook/book.html#s385) links terms to examples and evidence.
+The five parts follow a single decision from logic to verification. The opening pages use Roman numerals. Chapter 1 starts on page 1 in the PDF. Each chapter ends with a worked design problem. Each part closes with a review that brings several investigations together. Try these 30 problems before reading the solutions. They are separate from the practice bank. The [lab directory](https://aalbata.github.io/hardware-firmware-security-engineering/textbook/book.html#s371) lists the 60 core investigations. [Volume II](https://aalbata.github.io/hardware-firmware-security-engineering/textbook/volume-two.html) adds Labs 61–90. The [subject index](https://aalbata.github.io/hardware-firmware-security-engineering/textbook/book.html#s385) links terms to examples and evidence.
 
 ## Student workbook
 
 Open the [browser workbook](https://aalbata.github.io/hardware-firmware-security-engineering/textbook/workbook.html) online or open `textbook/workbook.html` in the extracted folder. Choose a chapter problem or a review. Enter your answers, check the linked lab records and compare your reasoning with the worked solution. Use **Save my answers** before closing the tab. Your responses stay on your computer.
+
+Use [Worksheets 31–60](https://aalbata.github.io/hardware-firmware-security-engineering/studio.html#worksheets) for the additional labs. The printable sheets are in [Volume II](textbook/volume-two.pdf).
 
 For handwriting, [download the 32-page workbook](textbook/design-workbook.pdf). Page 2 lists all 30 exercises, their worksheet numbers and their printed textbook pages. For example, try “Which program is smaller?” on workbook page 15. Compare your reasoning with textbook page 144.
 
 ## First five minutes
 
 1. [Download the ZIP](https://github.com/aalbata/hardware-firmware-security-engineering/releases/latest/download/hardware-firmware-security-engineering.zip) and extract the entire folder. In Windows File Explorer choose **Extract All**. Open the extracted folder that contains README.md.
-2. Double-click **Start Here.html**. Keep the webapp folder beside it. The page replays all 480 recorded settings, including the 60 default views, plus the two alternative recovery scenarios. No server, package installation or account is needed.
-3. Choose **Field guide** to see the steps. Return to **Experiment**, inspect **Raw observations** and select **Compare x = 7** in Lab 01. At case 3 the unauthorized approval should disappear. Case 7 must still work.
+2. Open **index.html** for the full course. Select **Start Lab 01** or open **Start Here.html** for Labs 01–60. Keep the webapp folder beside it. The page replays all 480 recorded settings, including the 60 default views, plus the two alternative recovery scenarios. No server, package installation or account is needed.
+3. Choose **Field guide** to see the steps. Return to **Experiment**, save a prediction or select **Explore freely**, inspect **Raw observations** and select **Compare x = 7** in Lab 01. At case 3 the unauthorized approval should disappear. Case 7 must still work.
 4. Use **Save notes** and **CSV** to keep evidence. The exports identify the lab and setting. The browser can remember progress when local storage is available.
 
 Read the [PDF](textbook/book.pdf) alongside the viewer or open `textbook/book.html` or `textbook/book.epub` locally.
@@ -101,7 +115,7 @@ Lab identifies the investigation. Setting is its integer input x, defined in tha
 
 ## Choose a route
 
-- [Student pathways and 16-week plan](docs/pathways.md) connect the 25 chapters and 60 investigations.
+- [Student pathways and 16-week plan](docs/pathways.md) connect the first 25 chapters and 60 investigations.
 - [Laboratory guide](docs/instruments.md) explains the CLI, instruments, compiled image, simulator commands and tool limitations.
 - [Capstone projects](capstone/README.md) include five design briefs, worked solutions and scoring criteria.
 - [Course map](docs/traceability.csv) links each objective with its results, lab, questions and test.
@@ -111,7 +125,7 @@ Lab identifies the investigation. Setting is its integer input x, defined in tha
 
 ## Reproduce the course
 
-Use the environment's Python. From the extracted directory, run `python scripts/verify.py` to check file integrity and `python lab.py test --all` to test the models. Run `python reproduce.py` in a working copy to regenerate the course using the supplied images. Verify the manifest again. The optional `python reproduce.py --full --book` rebuilds the firmware, exercises the external simulators and regenerates the textbook, both workbooks and the site. Follow the [tool setup](docs/installation.md) before using this option. All experiment inputs are included or generated locally.
+Use the environment's Python. From the extracted directory, run `python scripts/verify.py` to check file integrity and `python lab.py test --all` to test the models. Run `python reproduce.py` in a working copy to regenerate the course using the supplied images. Run `python reproduce.py --book` to include the extended models, both volumes, worksheets and teaching banks. The editable PowerPoint is a supplied teaching asset. Verify the manifest again. The optional `python reproduce.py --full --book` rebuilds the firmware, exercises the external simulators and regenerates the textbook, both workbooks and the site. Follow the [tool setup](docs/installation.md) before using this option. All experiment inputs are included or generated locally.
 
 ## Static course site
 

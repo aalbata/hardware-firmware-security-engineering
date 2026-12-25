@@ -1,0 +1,70 @@
+[hidden]{display:none!important}
+.studio{min-height:100vh}
+.studio main{overflow-wrap:anywhere;min-height:74vh;padding-block:1.5rem 4.5rem}
+.studio h1[tabindex]:focus{outline:none}
+.studio h1{font-size:clamp(2.1rem,4.7vw,3.75rem);letter-spacing:-.04em;text-wrap:balance;max-width:25ch}
+.studio h2{font-size:clamp(1.45rem,3vw,2.05rem);margin:1.5rem 0 .65rem}
+.studio h3{font-size:1.27rem}
+.studio p{max-width:74ch;margin:.65rem 0}
+.studio footer .wrap{padding:1.45rem 0;line-height:2}
+.studio :is(button,input,select,textarea),#journal :is(input,textarea),#forecast{font:inherit;border:1px solid var(--text,#597773);border-radius:5px;min-height:2.55rem;padding:.46rem .72rem;max-width:100%;background:var(--bg,transparent);color:inherit;box-sizing:border-box}
+.studio button,#journal button{cursor:pointer;font-weight:600}
+.studio button:hover,.studio button[aria-pressed=true]{background:var(--wash);border-color:var(--accent)}
+.studio .primary,.studio button.primary:hover{color:var(--on);background:var(--accent)}
+.studio :is(textarea,label),#journal label,#journal input,#journal textarea,#forecast{display:block;width:100%}
+.studio textarea,#journal textarea,#forecast{min-height:5rem;resize:vertical}
+.studio label,#journal label{margin:.65rem 0;font-weight:600}
+.studio label>*{font-weight:400}
+.studio input[type=checkbox]{vertical-align:middle;min-height:0}
+.studio input[type=range]{display:block;padding:0;width:100%;accent-color:var(--accent)}
+.studio .row,.studio .links{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem 1rem;margin:.9rem 0}
+.studio .links a{line-height:1.5;padding:.43rem 0}
+.studio .cols,.studio .measure{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem 2rem}
+.studio .measure{grid-template-columns:repeat(4,minmax(0,1fr));margin-block:1.55rem}
+.studio .measure div{border-top:2px solid var(--accent);padding-top:.6rem}
+.studio .measure strong{display:block;font:2.2rem Georgia,serif;color:var(--accent)}
+.studio .callout{background:var(--wash);padding:1.25rem clamp(1rem,3vw,2rem);margin-block:1.25rem;border-left:4px solid var(--accent)}
+.studio .callout h2:first-child,.studio .callout h3:first-child{margin-top:0}
+.studio .listing{padding:0;list-style:none;max-width:62rem}
+.studio .listing li{display:flex;align-items:baseline;gap:.5rem 1.25rem;flex-wrap:wrap;justify-content:space-between;padding:.8rem 0;border-top:1px solid var(--fine)}
+.studio .listing span{font-size:.9rem}
+.studio .instrument{background:#102b2c;color:#eafff6;padding:1.1rem;border-radius:.4rem;margin:.75rem 0}
+.studio .instrument svg{display:block;width:100%;height:auto}
+.studio .instrument p{font-variant-numeric:tabular-nums}
+.studio .instrument strong{color:#ffcf9c}
+.studio .instrument b{color:#9ff4de}
+.studio .overflow{overflow:auto;max-width:100%}
+.studio .instrument .overflow svg{min-width:570px}
+.studio table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+.studio :is(th,td){text-align:left;padding:.45rem .6rem;border-bottom:1px solid var(--fine)}
+.studio tr.active,.studio mark{background:var(--wash);color:var(--ink);font-weight:700}
+.studio tr.active td:first-child{border-left:5px solid var(--accent)}
+.studio .scope{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.studio .scope>*{min-width:0}
+.studio output{color:var(--accent);font-weight:bold}
+.studio summary{padding:.55rem 0;font-weight:600;cursor:pointer}
+.studio details{border-top:1px solid var(--fine);padding-block:.5rem}
+.studio :focus-visible,#journal :focus-visible{outline:3px solid #c56915;outline-offset:3px}
+.studio [role=status]:not(:empty){padding:.65rem;border-left:3px solid var(--accent);background:var(--wash)}
+.studio .timerow{font:1.11rem/1.6 Consolas,monospace}
+.studio .timerow span{display:inline-block;min-width:2.25rem;text-align:center;padding:.3rem}
+.studio .timerow .lit{background:#ffe2ae;color:#123535}
+.studio .timerow .selected{outline:2px solid currentColor;outline-offset:2px}
+.studio code{white-space:pre-wrap;overflow-wrap:anywhere}
+.studio .boardLabel{font:1rem/1.5 Consolas,monospace}
+:root[data-contrast=high]{--ink:#000;--text:#000;--bg:white;--accent:#003572;--fine:#444;--on:white;--wash:#edf5ff}
+:root.dark[data-contrast=high]{--ink:white;--text:white;--bg:#000;--accent:#ffff89;--fine:#fff;--on:#000;--wash:#212121}
+@media(max-width:760px){.studio .cols,.studio .scope{grid-template-columns:1fr;gap:.4rem}.studio .measure{grid-template-columns:1fr 1fr;gap:.7rem}.studio .measure strong{font-size:1.65rem}.studio .timerow span{min-width:1.5rem;padding:.2rem}.studio select{width:100%}.studio .instrument{padding:.75rem}.studio h1[tabindex]:focus{outline:none}
+.studio h1{font-size:2rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{.studio :is(header,button,footer,.links,.skip){display:none}.studio .cols,.studio .scope{display:block}.studio .instrument{background:#fff;color:black}.studio .instrument svg{background:#102b2c;print-color-adjust:exact}.studio .instrument strong,.studio .instrument b{color:black}.studio .overflow{overflow:visible}.studio .instrument .overflow svg{min-width:0}.studio table{break-inside:avoid}}
+.volume main{max-width:47rem}
+.volume section{font:calc(1.15rem * var(--scale,1))/1.65 Georgia,serif;border-bottom:1px solid var(--fine);padding-block:1.5rem 3rem;scroll-margin-top:7.2rem;overflow-wrap:anywhere}
+.volume section h2{font-size:1.65em}.volume section h3{font-size:1.21em}
+.volume.extra section{line-height:1.95}
+.volume section nav{justify-content:space-between;font:1rem system-ui;margin-top:2rem}
+#volume-controls{position:sticky;top:0;padding:.5rem 0;gap:.42rem;background:var(--bg);border-bottom:1px solid var(--fine)}
+#volume-controls select{flex:1;min-width:9rem}
+.volume section table{font-size:.92em}
+@media(max-width:620px){#volume-controls button{font-size:.85rem;padding:.25rem .4rem}#volume-controls select{flex-basis:100%}.volume section h2{font-size:1.35em}}
+@media print{.volume section{break-before:page}.volume nav,#volume-controls{display:none}}

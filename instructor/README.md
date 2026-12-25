@@ -6,6 +6,12 @@ Ask one student to predict and another to operate the workbench. Before a second
 
 Choose the 16-week sequence or the six-session route. The [museum worksheets](../textbook/museum-worksheets.pdf) let students apply the same reasoning to a second device. Keep the [marked examples](museum-audio-guide.pdf) closed until the group has defended a decision. The lesson plans include forms for anonymous marking, classroom trials, source review and measurement records. All assessment keys are public.
 
+## Teaching across both volumes
+
+Open the [planning and assessment guide](https://aalbata.github.io/hardware-firmware-security-engineering/instructor/classroom.html) for five extended workshops, 30 outcome records, exam practice and a proposed classroom evaluation. [Download the 202-slide PowerPoint](course-slides.pptx) or use [Moodle XML](moodle.xml) and [Canvas QTI](canvas-qti.zip) in a test course. Both banks are public. Confirm scoring and written responses after import. Use the [second volume](../textbook/volume-two.pdf) for printable sheets 31–60.
+
+The core study desk logs attempts made in this edition. A completed lab means the student marked it complete. Use a report and an independent defense to evaluate mastery. No student records are transmitted to the course author.
+
 ## First class
 
 Write 011 and 111 on the board. Ask the class which input differs. Then ask which checks the logger actually performs. The crucial distinction is between a request and the policy applied to it. Use the Service toggle only after students commit to a prediction. Show both rows again after the repair. Close with the question of who supplies the role bit.
@@ -18,7 +24,7 @@ For Chapter 11, ask students to vote on which build fits the memory budget befor
 
 ## Feedback and grading
 
-Each numbered file contains a worked comparison, a follow-up solution, the scope limit and a ten-point rubric. Give feedback on reasoning before counting exact matches. The 530 practice records include six automatically scored questions and two open responses for each investigation, plus a conceptual question and a case analysis per chapter. The browser remembers correct selections, allows practice again and gives a rubric for open responses. No free-text answer receives an automatic correctness claim. The bank is available to students and should not be used as a confidential exam.
+Each numbered file contains a worked comparison, a follow-up solution, the scope limit and a ten-point rubric. Give feedback on reasoning before counting exact matches. The 530 core practice records include six automatically scored questions and two open responses for each investigation, plus a conceptual question and a case analysis per chapter. The browser remembers correct selections, allows practice again and gives a rubric for open responses. No free-text answer receives an automatic correctness claim. The bank is available to students and should not be used as a confidential exam.
 
 A good notebook records the controlled input, the exact observation and the scope of inference separately. For example, a device can reject a changed image in the model even though no physical root of trust was evaluated. Ask students to name that distinction. Let students who cannot use animation work directly from the keyboard slider, text rows and JSON.
 

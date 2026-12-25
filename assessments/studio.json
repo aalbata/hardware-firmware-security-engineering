@@ -1,0 +1,4322 @@
+[
+  {
+    "id": 531,
+    "lab": 61,
+    "ch": 26,
+    "skill": "Prediction",
+    "prompt": "At x = 0, predict Alarm bit at record 0.",
+    "answer": 1,
+    "reason": "Read inputs through record 0. Reading (°C) there is 2. Start at 2 °C and add one degree per record. Raise the lamp when the reading reaches or exceeds the trip point."
+  },
+  {
+    "id": 532,
+    "lab": 61,
+    "ch": 26,
+    "skill": "Prediction",
+    "prompt": "At x = 7, predict Alarm bit at record 0.",
+    "answer": 0,
+    "reason": "Read inputs through record 0. Reading (°C) there is 2. Start at 2 °C and add one degree per record. Raise the lamp when the reading reaches or exceeds the trip point."
+  },
+  {
+    "id": 533,
+    "lab": 61,
+    "ch": 26,
+    "skill": "Prediction",
+    "prompt": "At x = 3, predict Alarm bit at record 4.",
+    "answer": 1,
+    "reason": "Read inputs through record 4. Reading (°C) there is 6. Start at 2 °C and add one degree per record. Raise the lamp when the reading reaches or exceeds the trip point."
+  },
+  {
+    "id": 534,
+    "lab": 61,
+    "ch": 26,
+    "skill": "First difference",
+    "prompt": "Compare x = 0 with x = 7. Which record first gives different outputs?",
+    "answer": 0,
+    "reason": "At record 0, Reading (°C) is 2 in both runs. Changing x from 0 to 7 changes Alarm bit from 1 to 0. This is the first differing output in record order."
+  },
+  {
+    "id": 535,
+    "lab": 61,
+    "ch": 26,
+    "skill": "Direction",
+    "prompt": "Compare x = 0 with x = 7. Give the second output minus the first at record 0.",
+    "answer": -1,
+    "reason": "At record 0, Reading (°C) is 2 in both runs. Changing x from 0 to 7 changes Alarm bit from 1 to 0. This is the first differing output in record order."
+  },
+  {
+    "id": 536,
+    "lab": 61,
+    "ch": 26,
+    "skill": "Coverage",
+    "prompt": "Compare x = 0 with x = 7. How many records have equal outputs?",
+    "answer": 3,
+    "reason": "Count zeros in the differences [-1, -1, -1, -1, -1, 0, 0, 0]."
+  },
+  {
+    "id": 537,
+    "lab": 61,
+    "ch": 26,
+    "skill": "Largest separation",
+    "prompt": "Compare x = 0 with x = 7. What is the largest absolute output difference?",
+    "answer": 1,
+    "reason": "Compare the magnitudes in [-1, -1, -1, -1, -1, 0, 0, 0]."
+  },
+  {
+    "id": 538,
+    "lab": 61,
+    "ch": 26,
+    "skill": "Trace reading",
+    "prompt": "For Alarm bit at x = 0, give the earliest record at the maximum.",
+    "answer": 0,
+    "reason": "Outputs in order are [1, 1, 1, 1, 1, 1, 1, 1]. Count from zero."
+  },
+  {
+    "id": 539,
+    "lab": 61,
+    "ch": 26,
+    "skill": "Range",
+    "prompt": "For Alarm bit at x = 0, subtract the lowest value from the highest.",
+    "answer": 0,
+    "reason": "Outputs in order are [1, 1, 1, 1, 1, 1, 1, 1]."
+  },
+  {
+    "id": 540,
+    "lab": 61,
+    "ch": 26,
+    "skill": "Transitions",
+    "prompt": "For Alarm bit at x = 0, count changes between consecutive records.",
+    "answer": 0,
+    "reason": "Outputs in order are [1, 1, 1, 1, 1, 1, 1, 1]. Compare seven adjacent pairs."
+  },
+  {
+    "id": 541,
+    "lab": 61,
+    "ch": 26,
+    "skill": "Inverse problem",
+    "prompt": "At record 0, which smallest x yields the same output as x = 7?",
+    "answer": 3,
+    "reason": "In setting order the outputs are [1, 1, 1, 0, 0, 0, 0, 0]."
+  },
+  {
+    "id": 542,
+    "lab": 61,
+    "ch": 26,
+    "skill": "Ambiguity",
+    "prompt": "At record 0, how many settings give the output 1?",
+    "answer": 3,
+    "reason": "Across all settings the outputs are [1, 1, 1, 0, 0, 0, 0, 0]."
+  },
+  {
+    "id": 543,
+    "lab": 61,
+    "ch": 26,
+    "skill": "Reasoning",
+    "prompt": "Explain this result to someone who confuses the control with the stimulus. Compare x = 0 with x = 7. ",
+    "answer": null,
+    "reason": "At record 0, Reading (°C) is 2 in both runs. Changing x from 0 to 7 changes Alarm bit from 1 to 0. This is the first differing output in record order."
+  },
+  {
+    "id": 544,
+    "lab": 61,
+    "ch": 26,
+    "skill": "Review",
+    "prompt": "Name a mistaken conclusion and design a counterexample for it.",
+    "answer": null,
+    "reason": "At the exact trip point the lamp is already on. Cite a record and the rule it tests."
+  },
+  {
+    "id": 545,
+    "lab": 61,
+    "ch": 26,
+    "skill": "Investigation",
+    "prompt": "Make the first alarm occur at record 4. Which record still passes quietly?",
+    "answer": null,
+    "reason": "Start at 2 °C and add one degree per record. Raise the lamp when the reading reaches or exceeds the trip point. Submit two labeled settings and a boundary record. Check your conclusion against the complete sweep."
+  },
+  {
+    "id": 546,
+    "lab": 61,
+    "ch": 26,
+    "skill": "Oral defense",
+    "prompt": "What extra evidence would you request before using this result outside the classroom?",
+    "answer": null,
+    "reason": "A temperature code cannot establish the condition of a shipment. Propose a measurement and a condition that would change your decision."
+  },
+  {
+    "id": 547,
+    "lab": 62,
+    "ch": 26,
+    "skill": "Prediction",
+    "prompt": "At x = 0, predict Release bit at record 0.",
+    "answer": 1,
+    "reason": "Read inputs through record 0. Request bits there is 0. Use weights 4 for badge, 2 for shift and 1 for supervisor. Require every bit set in the mask. Other bits may be either value."
+  },
+  {
+    "id": 548,
+    "lab": 62,
+    "ch": 26,
+    "skill": "Prediction",
+    "prompt": "At x = 7, predict Release bit at record 0.",
+    "answer": 0,
+    "reason": "Read inputs through record 0. Request bits there is 0. Use weights 4 for badge, 2 for shift and 1 for supervisor. Require every bit set in the mask. Other bits may be either value."
+  },
+  {
+    "id": 549,
+    "lab": 62,
+    "ch": 26,
+    "skill": "Prediction",
+    "prompt": "At x = 3, predict Release bit at record 4.",
+    "answer": 0,
+    "reason": "Read inputs through record 4. Request bits there is 4. Use weights 4 for badge, 2 for shift and 1 for supervisor. Require every bit set in the mask. Other bits may be either value."
+  },
+  {
+    "id": 550,
+    "lab": 62,
+    "ch": 26,
+    "skill": "First difference",
+    "prompt": "Compare x = 0 with x = 7. Which record first gives different outputs?",
+    "answer": 0,
+    "reason": "At record 0, Request bits is 0 in both runs. Changing x from 0 to 7 changes Release bit from 1 to 0. This is the first differing output in record order."
+  },
+  {
+    "id": 551,
+    "lab": 62,
+    "ch": 26,
+    "skill": "Direction",
+    "prompt": "Compare x = 0 with x = 7. Give the second output minus the first at record 0.",
+    "answer": -1,
+    "reason": "At record 0, Request bits is 0 in both runs. Changing x from 0 to 7 changes Release bit from 1 to 0. This is the first differing output in record order."
+  },
+  {
+    "id": 552,
+    "lab": 62,
+    "ch": 26,
+    "skill": "Coverage",
+    "prompt": "Compare x = 0 with x = 7. How many records have equal outputs?",
+    "answer": 1,
+    "reason": "Count zeros in the differences [-1, -1, -1, -1, -1, -1, -1, 0]."
+  },
+  {
+    "id": 553,
+    "lab": 62,
+    "ch": 26,
+    "skill": "Largest separation",
+    "prompt": "Compare x = 0 with x = 7. What is the largest absolute output difference?",
+    "answer": 1,
+    "reason": "Compare the magnitudes in [-1, -1, -1, -1, -1, -1, -1, 0]."
+  },
+  {
+    "id": 554,
+    "lab": 62,
+    "ch": 26,
+    "skill": "Trace reading",
+    "prompt": "For Release bit at x = 0, give the earliest record at the maximum.",
+    "answer": 0,
+    "reason": "Outputs in order are [1, 1, 1, 1, 1, 1, 1, 1]. Count from zero."
+  },
+  {
+    "id": 555,
+    "lab": 62,
+    "ch": 26,
+    "skill": "Range",
+    "prompt": "For Release bit at x = 0, subtract the lowest value from the highest.",
+    "answer": 0,
+    "reason": "Outputs in order are [1, 1, 1, 1, 1, 1, 1, 1]."
+  },
+  {
+    "id": 556,
+    "lab": 62,
+    "ch": 26,
+    "skill": "Transitions",
+    "prompt": "For Release bit at x = 0, count changes between consecutive records.",
+    "answer": 0,
+    "reason": "Outputs in order are [1, 1, 1, 1, 1, 1, 1, 1]. Compare seven adjacent pairs."
+  },
+  {
+    "id": 557,
+    "lab": 62,
+    "ch": 26,
+    "skill": "Inverse problem",
+    "prompt": "At record 0, which smallest x yields the same output as x = 7?",
+    "answer": 1,
+    "reason": "In setting order the outputs are [1, 0, 0, 0, 0, 0, 0, 0]."
+  },
+  {
+    "id": 558,
+    "lab": 62,
+    "ch": 26,
+    "skill": "Ambiguity",
+    "prompt": "At record 0, how many settings give the output 1?",
+    "answer": 1,
+    "reason": "Across all settings the outputs are [1, 0, 0, 0, 0, 0, 0, 0]."
+  },
+  {
+    "id": 559,
+    "lab": 62,
+    "ch": 26,
+    "skill": "Reasoning",
+    "prompt": "Explain this result to someone who confuses the control with the stimulus. Compare x = 0 with x = 7. ",
+    "answer": null,
+    "reason": "At record 0, Request bits is 0 in both runs. Changing x from 0 to 7 changes Release bit from 1 to 0. This is the first differing output in record order."
+  },
+  {
+    "id": 560,
+    "lab": 62,
+    "ch": 26,
+    "skill": "Review",
+    "prompt": "Name a mistaken conclusion and design a counterexample for it.",
+    "answer": null,
+    "reason": "A zero mask accepts every input, even a zero request. Cite a record and the rule it tests."
+  },
+  {
+    "id": 561,
+    "lab": 62,
+    "ch": 26,
+    "skill": "Investigation",
+    "prompt": "Find a request admitted by mask 5 but refused by mask 7. Explain the missing check.",
+    "answer": null,
+    "reason": "Use weights 4 for badge, 2 for shift and 1 for supervisor. Require every bit set in the mask. Other bits may be either value. Submit two labeled settings and a boundary record. Check your conclusion against the complete sweep."
+  },
+  {
+    "id": 562,
+    "lab": 62,
+    "ch": 26,
+    "skill": "Oral defense",
+    "prompt": "What extra evidence would you request before using this result outside the classroom?",
+    "answer": null,
+    "reason": "Three bits cannot represent the process that issues a badge. Propose a measurement and a condition that would change your decision."
+  },
+  {
+    "id": 563,
+    "lab": 63,
+    "ch": 26,
+    "skill": "Prediction",
+    "prompt": "At x = 0, predict Fan bit at record 0.",
+    "answer": 1,
+    "reason": "Read inputs through record 0. Reading (°C) there is 3. Start off. Switch on at the lower trip plus 2 °C or above. Switch off at the lower trip or below. Hold the previous output between the two limits."
+  },
+  {
+    "id": 564,
+    "lab": 63,
+    "ch": 26,
+    "skill": "Prediction",
+    "prompt": "At x = 6, predict Fan bit at record 0.",
+    "answer": 0,
+    "reason": "Read inputs through record 0. Reading (°C) there is 3. Start off. Switch on at the lower trip plus 2 °C or above. Switch off at the lower trip or below. Hold the previous output between the two limits."
+  },
+  {
+    "id": 565,
+    "lab": 63,
+    "ch": 26,
+    "skill": "Prediction",
+    "prompt": "At x = 3, predict Fan bit at record 4.",
+    "answer": 1,
+    "reason": "Read inputs through record 4. Reading (°C) there is 5. Start off. Switch on at the lower trip plus 2 °C or above. Switch off at the lower trip or below. Hold the previous output between the two limits."
+  },
+  {
+    "id": 566,
+    "lab": 63,
+    "ch": 26,
+    "skill": "First difference",
+    "prompt": "Compare x = 0 with x = 6. Which record first gives different outputs?",
+    "answer": 0,
+    "reason": "At record 0, Reading (°C) is 3 in both runs. Changing x from 0 to 6 changes Fan bit from 1 to 0. This is the first differing output in record order."
+  },
+  {
+    "id": 567,
+    "lab": 63,
+    "ch": 26,
+    "skill": "Direction",
+    "prompt": "Compare x = 0 with x = 6. Give the second output minus the first at record 0.",
+    "answer": -1,
+    "reason": "At record 0, Reading (°C) is 3 in both runs. Changing x from 0 to 6 changes Fan bit from 1 to 0. This is the first differing output in record order."
+  },
+  {
+    "id": 568,
+    "lab": 63,
+    "ch": 26,
+    "skill": "Coverage",
+    "prompt": "Compare x = 0 with x = 6. How many records have equal outputs?",
+    "answer": 0,
+    "reason": "Count zeros in the differences [-1, -1, -1, -1, -1, -1, -1, -1]."
+  },
+  {
+    "id": 569,
+    "lab": 63,
+    "ch": 26,
+    "skill": "Largest separation",
+    "prompt": "Compare x = 0 with x = 6. What is the largest absolute output difference?",
+    "answer": 1,
+    "reason": "Compare the magnitudes in [-1, -1, -1, -1, -1, -1, -1, -1]."
+  },
+  {
+    "id": 570,
+    "lab": 63,
+    "ch": 26,
+    "skill": "Trace reading",
+    "prompt": "For Fan bit at x = 0, give the earliest record at the maximum.",
+    "answer": 0,
+    "reason": "Outputs in order are [1, 1, 1, 1, 1, 1, 1, 1]. Count from zero."
+  },
+  {
+    "id": 571,
+    "lab": 63,
+    "ch": 26,
+    "skill": "Range",
+    "prompt": "For Fan bit at x = 0, subtract the lowest value from the highest.",
+    "answer": 0,
+    "reason": "Outputs in order are [1, 1, 1, 1, 1, 1, 1, 1]."
+  },
+  {
+    "id": 572,
+    "lab": 63,
+    "ch": 26,
+    "skill": "Transitions",
+    "prompt": "For Fan bit at x = 0, count changes between consecutive records.",
+    "answer": 0,
+    "reason": "Outputs in order are [1, 1, 1, 1, 1, 1, 1, 1]. Compare seven adjacent pairs."
+  },
+  {
+    "id": 573,
+    "lab": 63,
+    "ch": 26,
+    "skill": "Inverse problem",
+    "prompt": "At record 0, which smallest x yields the same output as x = 6?",
+    "answer": 2,
+    "reason": "In setting order the outputs are [1, 1, 0, 0, 0, 0, 0, 0]."
+  },
+  {
+    "id": 574,
+    "lab": 63,
+    "ch": 26,
+    "skill": "Ambiguity",
+    "prompt": "At record 0, how many settings give the output 1?",
+    "answer": 2,
+    "reason": "Across all settings the outputs are [1, 1, 0, 0, 0, 0, 0, 0]."
+  },
+  {
+    "id": 575,
+    "lab": 63,
+    "ch": 26,
+    "skill": "Reasoning",
+    "prompt": "Explain this result to someone who confuses the control with the stimulus. Compare x = 0 with x = 6. ",
+    "answer": null,
+    "reason": "At record 0, Reading (°C) is 3 in both runs. Changing x from 0 to 6 changes Fan bit from 1 to 0. This is the first differing output in record order."
+  },
+  {
+    "id": 576,
+    "lab": 63,
+    "ch": 26,
+    "skill": "Review",
+    "prompt": "Name a mistaken conclusion and design a counterexample for it.",
+    "answer": null,
+    "reason": "The same temperature can give different outputs on the way up and on the way down. Cite a record and the rule it tests."
+  },
+  {
+    "id": 577,
+    "lab": 63,
+    "ch": 26,
+    "skill": "Investigation",
+    "prompt": "Use a lower trip of 4. Compare the two readings of 5 after different histories.",
+    "answer": null,
+    "reason": "Start off. Switch on at the lower trip plus 2 °C or above. Switch off at the lower trip or below. Hold the previous output between the two limits. Submit two labeled settings and a boundary record. Check your conclusion against the complete sweep."
+  },
+  {
+    "id": 578,
+    "lab": 63,
+    "ch": 26,
+    "skill": "Oral defense",
+    "prompt": "What extra evidence would you request before using this result outside the classroom?",
+    "answer": null,
+    "reason": "The switch model omits motor delay and thermal inertia. Propose a measurement and a condition that would change your decision."
+  },
+  {
+    "id": 579,
+    "lab": 64,
+    "ch": 26,
+    "skill": "Prediction",
+    "prompt": "At x = 0, predict Stable bit at record 0.",
+    "answer": 1,
+    "reason": "Read inputs through record 0. Contact bit there is 1. Count consecutive ones. Each zero resets the count. Output one as soon as the count reaches x + 1 and until the next zero."
+  },
+  {
+    "id": 580,
+    "lab": 64,
+    "ch": 26,
+    "skill": "Prediction",
+    "prompt": "At x = 3, predict Stable bit at record 0.",
+    "answer": 0,
+    "reason": "Read inputs through record 0. Contact bit there is 1. Count consecutive ones. Each zero resets the count. Output one as soon as the count reaches x + 1 and until the next zero."
+  },
+  {
+    "id": 581,
+    "lab": 64,
+    "ch": 26,
+    "skill": "Prediction",
+    "prompt": "At x = 3, predict Stable bit at record 4.",
+    "answer": 0,
+    "reason": "Read inputs through record 4. Contact bit there is 1. Count consecutive ones. Each zero resets the count. Output one as soon as the count reaches x + 1 and until the next zero."
+  },
+  {
+    "id": 582,
+    "lab": 64,
+    "ch": 26,
+    "skill": "First difference",
+    "prompt": "Compare x = 0 with x = 3. Which record first gives different outputs?",
+    "answer": 0,
+    "reason": "At record 0, Contact bit is 1 in both runs. Changing x from 0 to 3 changes Stable bit from 1 to 0. This is the first differing output in record order."
+  },
+  {
+    "id": 583,
+    "lab": 64,
+    "ch": 26,
+    "skill": "Direction",
+    "prompt": "Compare x = 0 with x = 3. Give the second output minus the first at record 0.",
+    "answer": -1,
+    "reason": "At record 0, Contact bit is 1 in both runs. Changing x from 0 to 3 changes Stable bit from 1 to 0. This is the first differing output in record order."
+  },
+  {
+    "id": 584,
+    "lab": 64,
+    "ch": 26,
+    "skill": "Coverage",
+    "prompt": "Compare x = 0 with x = 3. How many records have equal outputs?",
+    "answer": 3,
+    "reason": "Count zeros in the differences [-1, 0, -1, 0, -1, -1, -1, 0]."
+  },
+  {
+    "id": 585,
+    "lab": 64,
+    "ch": 26,
+    "skill": "Largest separation",
+    "prompt": "Compare x = 0 with x = 3. What is the largest absolute output difference?",
+    "answer": 1,
+    "reason": "Compare the magnitudes in [-1, 0, -1, 0, -1, -1, -1, 0]."
+  },
+  {
+    "id": 586,
+    "lab": 64,
+    "ch": 26,
+    "skill": "Trace reading",
+    "prompt": "For Stable bit at x = 0, give the earliest record at the maximum.",
+    "answer": 0,
+    "reason": "Outputs in order are [1, 0, 1, 0, 1, 1, 1, 0]. Count from zero."
+  },
+  {
+    "id": 587,
+    "lab": 64,
+    "ch": 26,
+    "skill": "Range",
+    "prompt": "For Stable bit at x = 0, subtract the lowest value from the highest.",
+    "answer": 1,
+    "reason": "Outputs in order are [1, 0, 1, 0, 1, 1, 1, 0]."
+  },
+  {
+    "id": 588,
+    "lab": 64,
+    "ch": 26,
+    "skill": "Transitions",
+    "prompt": "For Stable bit at x = 0, count changes between consecutive records.",
+    "answer": 5,
+    "reason": "Outputs in order are [1, 0, 1, 0, 1, 1, 1, 0]. Compare seven adjacent pairs."
+  },
+  {
+    "id": 589,
+    "lab": 64,
+    "ch": 26,
+    "skill": "Inverse problem",
+    "prompt": "At record 0, which smallest x yields the same output as x = 3?",
+    "answer": 1,
+    "reason": "In setting order the outputs are [1, 0, 0, 0, 0, 0, 0, 0]."
+  },
+  {
+    "id": 590,
+    "lab": 64,
+    "ch": 26,
+    "skill": "Ambiguity",
+    "prompt": "At record 0, how many settings give the output 1?",
+    "answer": 1,
+    "reason": "Across all settings the outputs are [1, 0, 0, 0, 0, 0, 0, 0]."
+  },
+  {
+    "id": 591,
+    "lab": 64,
+    "ch": 26,
+    "skill": "Reasoning",
+    "prompt": "Explain this result to someone who confuses the control with the stimulus. Compare x = 0 with x = 3. ",
+    "answer": null,
+    "reason": "At record 0, Contact bit is 1 in both runs. Changing x from 0 to 3 changes Stable bit from 1 to 0. This is the first differing output in record order."
+  },
+  {
+    "id": 592,
+    "lab": 64,
+    "ch": 26,
+    "skill": "Review",
+    "prompt": "Name a mistaken conclusion and design a counterexample for it.",
+    "answer": null,
+    "reason": "Scattered ones do not form a continuous press. Cite a record and the rule it tests."
+  },
+  {
+    "id": 593,
+    "lab": 64,
+    "ch": 26,
+    "skill": "Investigation",
+    "prompt": "Reject the isolated ones while recognizing a run of three. Find every setting that works.",
+    "answer": null,
+    "reason": "Count consecutive ones. Each zero resets the count. Output one as soon as the count reaches x + 1 and until the next zero. Submit two labeled settings and a boundary record. Check your conclusion against the complete sweep."
+  },
+  {
+    "id": 594,
+    "lab": 64,
+    "ch": 26,
+    "skill": "Oral defense",
+    "prompt": "What extra evidence would you request before using this result outside the classroom?",
+    "answer": null,
+    "reason": "These are eight samples from one chosen contact pattern. Propose a measurement and a condition that would change your decision."
+  },
+  {
+    "id": 595,
+    "lab": 65,
+    "ch": 26,
+    "skill": "Prediction",
+    "prompt": "At x = 0, predict Displayed code at record 0.",
+    "answer": 0,
+    "reason": "Read inputs through record 0. Raw code there is 0. Add x minus 3 to each input. Clamp below zero and above seven. The display has only eight codes."
+  },
+  {
+    "id": 596,
+    "lab": 65,
+    "ch": 26,
+    "skill": "Prediction",
+    "prompt": "At x = 4, predict Displayed code at record 0.",
+    "answer": 1,
+    "reason": "Read inputs through record 0. Raw code there is 0. Add x minus 3 to each input. Clamp below zero and above seven. The display has only eight codes."
+  },
+  {
+    "id": 597,
+    "lab": 65,
+    "ch": 26,
+    "skill": "Prediction",
+    "prompt": "At x = 3, predict Displayed code at record 4.",
+    "answer": 4,
+    "reason": "Read inputs through record 4. Raw code there is 4. Add x minus 3 to each input. Clamp below zero and above seven. The display has only eight codes."
+  },
+  {
+    "id": 598,
+    "lab": 65,
+    "ch": 26,
+    "skill": "First difference",
+    "prompt": "Compare x = 0 with x = 4. Which record first gives different outputs?",
+    "answer": 0,
+    "reason": "At record 0, Raw code is 0 in both runs. Changing x from 0 to 4 changes Displayed code from 0 to 1. This is the first differing output in record order."
+  },
+  {
+    "id": 599,
+    "lab": 65,
+    "ch": 26,
+    "skill": "Direction",
+    "prompt": "Compare x = 0 with x = 4. Give the second output minus the first at record 0.",
+    "answer": 1,
+    "reason": "At record 0, Raw code is 0 in both runs. Changing x from 0 to 4 changes Displayed code from 0 to 1. This is the first differing output in record order."
+  },
+  {
+    "id": 600,
+    "lab": 65,
+    "ch": 26,
+    "skill": "Coverage",
+    "prompt": "Compare x = 0 with x = 4. How many records have equal outputs?",
+    "answer": 0,
+    "reason": "Count zeros in the differences [1, 2, 3, 4, 4, 4, 4, 3]."
+  },
+  {
+    "id": 601,
+    "lab": 65,
+    "ch": 26,
+    "skill": "Largest separation",
+    "prompt": "Compare x = 0 with x = 4. What is the largest absolute output difference?",
+    "answer": 4,
+    "reason": "Compare the magnitudes in [1, 2, 3, 4, 4, 4, 4, 3]."
+  },
+  {
+    "id": 602,
+    "lab": 65,
+    "ch": 26,
+    "skill": "Trace reading",
+    "prompt": "For Displayed code at x = 0, give the earliest record at the maximum.",
+    "answer": 7,
+    "reason": "Outputs in order are [0, 0, 0, 0, 1, 2, 3, 4]. Count from zero."
+  },
+  {
+    "id": 603,
+    "lab": 65,
+    "ch": 26,
+    "skill": "Range",
+    "prompt": "For Displayed code at x = 0, subtract the lowest value from the highest.",
+    "answer": 4,
+    "reason": "Outputs in order are [0, 0, 0, 0, 1, 2, 3, 4]."
+  },
+  {
+    "id": 604,
+    "lab": 65,
+    "ch": 26,
+    "skill": "Transitions",
+    "prompt": "For Displayed code at x = 0, count changes between consecutive records.",
+    "answer": 4,
+    "reason": "Outputs in order are [0, 0, 0, 0, 1, 2, 3, 4]. Compare seven adjacent pairs."
+  },
+  {
+    "id": 605,
+    "lab": 65,
+    "ch": 26,
+    "skill": "Inverse problem",
+    "prompt": "At record 0, which smallest x yields the same output as x = 4?",
+    "answer": 4,
+    "reason": "In setting order the outputs are [0, 0, 0, 0, 1, 2, 3, 4]."
+  },
+  {
+    "id": 606,
+    "lab": 65,
+    "ch": 26,
+    "skill": "Ambiguity",
+    "prompt": "At record 0, how many settings give the output 0?",
+    "answer": 4,
+    "reason": "Across all settings the outputs are [0, 0, 0, 0, 1, 2, 3, 4]."
+  },
+  {
+    "id": 607,
+    "lab": 65,
+    "ch": 26,
+    "skill": "Reasoning",
+    "prompt": "Explain this result to someone who confuses the control with the stimulus. Compare x = 0 with x = 4. ",
+    "answer": null,
+    "reason": "At record 0, Raw code is 0 in both runs. Changing x from 0 to 4 changes Displayed code from 0 to 1. This is the first differing output in record order."
+  },
+  {
+    "id": 608,
+    "lab": 65,
+    "ch": 26,
+    "skill": "Review",
+    "prompt": "Name a mistaken conclusion and design a counterexample for it.",
+    "answer": null,
+    "reason": "Once a reading clips, subtracting the bias may not recover its input. Cite a record and the rule it tests."
+  },
+  {
+    "id": 609,
+    "lab": 65,
+    "ch": 26,
+    "skill": "Investigation",
+    "prompt": "Give two raw inputs with the same display at x = 6. Could a constant correction recover both?",
+    "answer": null,
+    "reason": "Add x minus 3 to each input. Clamp below zero and above seven. The display has only eight codes. Submit two labeled settings and a boundary record. Check your conclusion against the complete sweep."
+  },
+  {
+    "id": 610,
+    "lab": 65,
+    "ch": 26,
+    "skill": "Oral defense",
+    "prompt": "What extra evidence would you request before using this result outside the classroom?",
+    "answer": null,
+    "reason": "A code step is a classroom unit with no measured calibration curve. Propose a measurement and a condition that would change your decision."
+  },
+  {
+    "id": 611,
+    "lab": 66,
+    "ch": 26,
+    "skill": "Prediction",
+    "prompt": "At x = 3, predict Stopped bit at record 3.",
+    "answer": 0,
+    "reason": "Read inputs through record 3. Stop bit there is 0. Begin running. A stop sets the latch. At record x, clear it only if the stop input is low. A simultaneous stop always wins."
+  },
+  {
+    "id": 612,
+    "lab": 66,
+    "ch": 26,
+    "skill": "Prediction",
+    "prompt": "At x = 6, predict Stopped bit at record 3.",
+    "answer": 1,
+    "reason": "Read inputs through record 3. Stop bit there is 0. Begin running. A stop sets the latch. At record x, clear it only if the stop input is low. A simultaneous stop always wins."
+  },
+  {
+    "id": 613,
+    "lab": 66,
+    "ch": 26,
+    "skill": "Prediction",
+    "prompt": "At x = 6, predict Stopped bit at record 7.",
+    "answer": 0,
+    "reason": "Read inputs through record 7. Stop bit there is 0. Begin running. A stop sets the latch. At record x, clear it only if the stop input is low. A simultaneous stop always wins."
+  },
+  {
+    "id": 614,
+    "lab": 66,
+    "ch": 26,
+    "skill": "First difference",
+    "prompt": "Compare x = 3 with x = 6. Which record first gives different outputs?",
+    "answer": 3,
+    "reason": "At record 3, Stop bit is 0 in both runs. Changing x from 3 to 6 changes Stopped bit from 0 to 1. This is the first differing output in record order."
+  },
+  {
+    "id": 615,
+    "lab": 66,
+    "ch": 26,
+    "skill": "Direction",
+    "prompt": "Compare x = 3 with x = 6. Give the second output minus the first at record 3.",
+    "answer": 1,
+    "reason": "At record 3, Stop bit is 0 in both runs. Changing x from 3 to 6 changes Stopped bit from 0 to 1. This is the first differing output in record order."
+  },
+  {
+    "id": 616,
+    "lab": 66,
+    "ch": 26,
+    "skill": "Coverage",
+    "prompt": "Compare x = 3 with x = 6. How many records have equal outputs?",
+    "answer": 4,
+    "reason": "Count zeros in the differences [0, 0, 0, 1, 1, 0, -1, -1]."
+  },
+  {
+    "id": 617,
+    "lab": 66,
+    "ch": 26,
+    "skill": "Largest separation",
+    "prompt": "Compare x = 3 with x = 6. What is the largest absolute output difference?",
+    "answer": 1,
+    "reason": "Compare the magnitudes in [0, 0, 0, 1, 1, 0, -1, -1]."
+  },
+  {
+    "id": 618,
+    "lab": 66,
+    "ch": 26,
+    "skill": "Trace reading",
+    "prompt": "For Stopped bit at x = 3, give the earliest record at the maximum.",
+    "answer": 2,
+    "reason": "Outputs in order are [0, 0, 1, 0, 0, 1, 1, 1]. Count from zero."
+  },
+  {
+    "id": 619,
+    "lab": 66,
+    "ch": 26,
+    "skill": "Range",
+    "prompt": "For Stopped bit at x = 3, subtract the lowest value from the highest.",
+    "answer": 1,
+    "reason": "Outputs in order are [0, 0, 1, 0, 0, 1, 1, 1]."
+  },
+  {
+    "id": 620,
+    "lab": 66,
+    "ch": 26,
+    "skill": "Transitions",
+    "prompt": "For Stopped bit at x = 3, count changes between consecutive records.",
+    "answer": 3,
+    "reason": "Outputs in order are [0, 0, 1, 0, 0, 1, 1, 1]. Compare seven adjacent pairs."
+  },
+  {
+    "id": 621,
+    "lab": 66,
+    "ch": 26,
+    "skill": "Inverse problem",
+    "prompt": "At record 3, which smallest x yields the same output as x = 6?",
+    "answer": 0,
+    "reason": "In setting order the outputs are [1, 1, 1, 0, 1, 1, 1, 1]."
+  },
+  {
+    "id": 622,
+    "lab": 66,
+    "ch": 26,
+    "skill": "Ambiguity",
+    "prompt": "At record 3, how many settings give the output 0?",
+    "answer": 1,
+    "reason": "Across all settings the outputs are [1, 1, 1, 0, 1, 1, 1, 1]."
+  },
+  {
+    "id": 623,
+    "lab": 66,
+    "ch": 26,
+    "skill": "Reasoning",
+    "prompt": "Explain this result to someone who confuses the control with the stimulus. Compare x = 3 with x = 6. ",
+    "answer": null,
+    "reason": "At record 3, Stop bit is 0 in both runs. Changing x from 3 to 6 changes Stopped bit from 0 to 1. This is the first differing output in record order."
+  },
+  {
+    "id": 624,
+    "lab": 66,
+    "ch": 26,
+    "skill": "Review",
+    "prompt": "Name a mistaken conclusion and design a counterexample for it.",
+    "answer": null,
+    "reason": "A reset before the stop cannot clear a future event. Cite a record and the rule it tests."
+  },
+  {
+    "id": 625,
+    "lab": 66,
+    "ch": 26,
+    "skill": "Investigation",
+    "prompt": "Compare resets at records 2 and 3. Identify the earliest safe reset in this trace.",
+    "answer": null,
+    "reason": "Begin running. A stop sets the latch. At record x, clear it only if the stop input is low. A simultaneous stop always wins. Submit two labeled settings and a boundary record. Check your conclusion against the complete sweep."
+  },
+  {
+    "id": 626,
+    "lab": 66,
+    "ch": 26,
+    "skill": "Oral defense",
+    "prompt": "What extra evidence would you request before using this result outside the classroom?",
+    "answer": null,
+    "reason": "This logical exercise cannot establish physical stopping distance. Propose a measurement and a condition that would change your decision."
+  },
+  {
+    "id": 627,
+    "lab": 67,
+    "ch": 27,
+    "skill": "Prediction",
+    "prompt": "At x = 0, predict Slot index at record 0.",
+    "answer": 0,
+    "reason": "Read inputs through record 0. Write number there is 0. Add the write number to the first slot and keep the remainder after division by eight. Number both from zero."
+  },
+  {
+    "id": 628,
+    "lab": 67,
+    "ch": 27,
+    "skill": "Prediction",
+    "prompt": "At x = 1, predict Slot index at record 0.",
+    "answer": 1,
+    "reason": "Read inputs through record 0. Write number there is 0. Add the write number to the first slot and keep the remainder after division by eight. Number both from zero."
+  },
+  {
+    "id": 629,
+    "lab": 67,
+    "ch": 27,
+    "skill": "Prediction",
+    "prompt": "At x = 3, predict Slot index at record 4.",
+    "answer": 7,
+    "reason": "Read inputs through record 4. Write number there is 4. Add the write number to the first slot and keep the remainder after division by eight. Number both from zero."
+  },
+  {
+    "id": 630,
+    "lab": 67,
+    "ch": 27,
+    "skill": "First difference",
+    "prompt": "Compare x = 0 with x = 1. Which record first gives different outputs?",
+    "answer": 0,
+    "reason": "At record 0, Write number is 0 in both runs. Changing x from 0 to 1 changes Slot index from 0 to 1. This is the first differing output in record order."
+  },
+  {
+    "id": 631,
+    "lab": 67,
+    "ch": 27,
+    "skill": "Direction",
+    "prompt": "Compare x = 0 with x = 1. Give the second output minus the first at record 0.",
+    "answer": 1,
+    "reason": "At record 0, Write number is 0 in both runs. Changing x from 0 to 1 changes Slot index from 0 to 1. This is the first differing output in record order."
+  },
+  {
+    "id": 632,
+    "lab": 67,
+    "ch": 27,
+    "skill": "Coverage",
+    "prompt": "Compare x = 0 with x = 1. How many records have equal outputs?",
+    "answer": 0,
+    "reason": "Count zeros in the differences [1, 1, 1, 1, 1, 1, 1, -7]."
+  },
+  {
+    "id": 633,
+    "lab": 67,
+    "ch": 27,
+    "skill": "Largest separation",
+    "prompt": "Compare x = 0 with x = 1. What is the largest absolute output difference?",
+    "answer": 7,
+    "reason": "Compare the magnitudes in [1, 1, 1, 1, 1, 1, 1, -7]."
+  },
+  {
+    "id": 634,
+    "lab": 67,
+    "ch": 27,
+    "skill": "Trace reading",
+    "prompt": "For Slot index at x = 0, give the earliest record at the maximum.",
+    "answer": 7,
+    "reason": "Outputs in order are [0, 1, 2, 3, 4, 5, 6, 7]. Count from zero."
+  },
+  {
+    "id": 635,
+    "lab": 67,
+    "ch": 27,
+    "skill": "Range",
+    "prompt": "For Slot index at x = 0, subtract the lowest value from the highest.",
+    "answer": 7,
+    "reason": "Outputs in order are [0, 1, 2, 3, 4, 5, 6, 7]."
+  },
+  {
+    "id": 636,
+    "lab": 67,
+    "ch": 27,
+    "skill": "Transitions",
+    "prompt": "For Slot index at x = 0, count changes between consecutive records.",
+    "answer": 7,
+    "reason": "Outputs in order are [0, 1, 2, 3, 4, 5, 6, 7]. Compare seven adjacent pairs."
+  },
+  {
+    "id": 637,
+    "lab": 67,
+    "ch": 27,
+    "skill": "Inverse problem",
+    "prompt": "At record 0, which smallest x yields the same output as x = 1?",
+    "answer": 1,
+    "reason": "In setting order the outputs are [0, 1, 2, 3, 4, 5, 6, 7]."
+  },
+  {
+    "id": 638,
+    "lab": 67,
+    "ch": 27,
+    "skill": "Ambiguity",
+    "prompt": "At record 0, how many settings give the output 0?",
+    "answer": 1,
+    "reason": "Across all settings the outputs are [0, 1, 2, 3, 4, 5, 6, 7]."
+  },
+  {
+    "id": 639,
+    "lab": 67,
+    "ch": 27,
+    "skill": "Reasoning",
+    "prompt": "Explain this result to someone who confuses the control with the stimulus. Compare x = 0 with x = 1. ",
+    "answer": null,
+    "reason": "At record 0, Write number is 0 in both runs. Changing x from 0 to 1 changes Slot index from 0 to 1. This is the first differing output in record order."
+  },
+  {
+    "id": 640,
+    "lab": 67,
+    "ch": 27,
+    "skill": "Review",
+    "prompt": "Name a mistaken conclusion and design a counterexample for it.",
+    "answer": null,
+    "reason": "Wraparound changes the address order but leaves the sample sequence unchanged. Cite a record and the rule it tests."
+  },
+  {
+    "id": 641,
+    "lab": 67,
+    "ch": 27,
+    "skill": "Investigation",
+    "prompt": "Set the first slot to 6. Mark which two slots are adjacent across wraparound.",
+    "answer": null,
+    "reason": "Add the write number to the first slot and keep the remainder after division by eight. Number both from zero. Submit two labeled settings and a boundary record. Check your conclusion against the complete sweep."
+  },
+  {
+    "id": 642,
+    "lab": 67,
+    "ch": 27,
+    "skill": "Oral defense",
+    "prompt": "What extra evidence would you request before using this result outside the classroom?",
+    "answer": null,
+    "reason": "The model contains one writer and no concurrent reader. Propose a measurement and a condition that would change your decision."
+  },
+  {
+    "id": 643,
+    "lab": 68,
+    "ch": 27,
+    "skill": "Prediction",
+    "prompt": "At x = 0, predict Page number at record 0.",
+    "answer": 0,
+    "reason": "Read inputs through record 0. Byte offset there is 0. Add the offset to the first address. Divide the byte address by four and discard the fractional part."
+  },
+  {
+    "id": 644,
+    "lab": 68,
+    "ch": 27,
+    "skill": "Prediction",
+    "prompt": "At x = 4, predict Page number at record 0.",
+    "answer": 1,
+    "reason": "Read inputs through record 0. Byte offset there is 0. Add the offset to the first address. Divide the byte address by four and discard the fractional part."
+  },
+  {
+    "id": 645,
+    "lab": 68,
+    "ch": 27,
+    "skill": "Prediction",
+    "prompt": "At x = 3, predict Page number at record 4.",
+    "answer": 1,
+    "reason": "Read inputs through record 4. Byte offset there is 4. Add the offset to the first address. Divide the byte address by four and discard the fractional part."
+  },
+  {
+    "id": 646,
+    "lab": 68,
+    "ch": 27,
+    "skill": "First difference",
+    "prompt": "Compare x = 0 with x = 4. Which record first gives different outputs?",
+    "answer": 0,
+    "reason": "At record 0, Byte offset is 0 in both runs. Changing x from 0 to 4 changes Page number from 0 to 1. This is the first differing output in record order."
+  },
+  {
+    "id": 647,
+    "lab": 68,
+    "ch": 27,
+    "skill": "Direction",
+    "prompt": "Compare x = 0 with x = 4. Give the second output minus the first at record 0.",
+    "answer": 1,
+    "reason": "At record 0, Byte offset is 0 in both runs. Changing x from 0 to 4 changes Page number from 0 to 1. This is the first differing output in record order."
+  },
+  {
+    "id": 648,
+    "lab": 68,
+    "ch": 27,
+    "skill": "Coverage",
+    "prompt": "Compare x = 0 with x = 4. How many records have equal outputs?",
+    "answer": 0,
+    "reason": "Count zeros in the differences [1, 1, 1, 1, 1, 1, 1, 1]."
+  },
+  {
+    "id": 649,
+    "lab": 68,
+    "ch": 27,
+    "skill": "Largest separation",
+    "prompt": "Compare x = 0 with x = 4. What is the largest absolute output difference?",
+    "answer": 1,
+    "reason": "Compare the magnitudes in [1, 1, 1, 1, 1, 1, 1, 1]."
+  },
+  {
+    "id": 650,
+    "lab": 68,
+    "ch": 27,
+    "skill": "Trace reading",
+    "prompt": "For Page number at x = 0, give the earliest record at the maximum.",
+    "answer": 4,
+    "reason": "Outputs in order are [0, 0, 0, 0, 1, 1, 1, 1]. Count from zero."
+  },
+  {
+    "id": 651,
+    "lab": 68,
+    "ch": 27,
+    "skill": "Range",
+    "prompt": "For Page number at x = 0, subtract the lowest value from the highest.",
+    "answer": 1,
+    "reason": "Outputs in order are [0, 0, 0, 0, 1, 1, 1, 1]."
+  },
+  {
+    "id": 652,
+    "lab": 68,
+    "ch": 27,
+    "skill": "Transitions",
+    "prompt": "For Page number at x = 0, count changes between consecutive records.",
+    "answer": 1,
+    "reason": "Outputs in order are [0, 0, 0, 0, 1, 1, 1, 1]. Compare seven adjacent pairs."
+  },
+  {
+    "id": 653,
+    "lab": 68,
+    "ch": 27,
+    "skill": "Inverse problem",
+    "prompt": "At record 0, which smallest x yields the same output as x = 4?",
+    "answer": 4,
+    "reason": "In setting order the outputs are [0, 0, 0, 0, 1, 1, 1, 1]."
+  },
+  {
+    "id": 654,
+    "lab": 68,
+    "ch": 27,
+    "skill": "Ambiguity",
+    "prompt": "At record 0, how many settings give the output 0?",
+    "answer": 4,
+    "reason": "Across all settings the outputs are [0, 0, 0, 0, 1, 1, 1, 1]."
+  },
+  {
+    "id": 655,
+    "lab": 68,
+    "ch": 27,
+    "skill": "Reasoning",
+    "prompt": "Explain this result to someone who confuses the control with the stimulus. Compare x = 0 with x = 4. ",
+    "answer": null,
+    "reason": "At record 0, Byte offset is 0 in both runs. Changing x from 0 to 4 changes Page number from 0 to 1. This is the first differing output in record order."
+  },
+  {
+    "id": 656,
+    "lab": 68,
+    "ch": 27,
+    "skill": "Review",
+    "prompt": "Name a mistaken conclusion and design a counterexample for it.",
+    "answer": null,
+    "reason": "Starting near a boundary can split even a short transfer. Cite a record and the rule it tests."
+  },
+  {
+    "id": 657,
+    "lab": 68,
+    "ch": 27,
+    "skill": "Investigation",
+    "prompt": "Find a start address where the third byte is the first on a new page. Give two examples if possible.",
+    "answer": null,
+    "reason": "Add the offset to the first address. Divide the byte address by four and discard the fractional part. Submit two labeled settings and a boundary record. Check your conclusion against the complete sweep."
+  },
+  {
+    "id": 658,
+    "lab": 68,
+    "ch": 27,
+    "skill": "Oral defense",
+    "prompt": "What extra evidence would you request before using this result outside the classroom?",
+    "answer": null,
+    "reason": "The page size belongs to this display model. Propose a measurement and a condition that would change your decision."
+  },
+  {
+    "id": 659,
+    "lab": 69,
+    "ch": 27,
+    "skill": "Prediction",
+    "prompt": "At x = 0, predict Spare words at record 0.",
+    "answer": 16,
+    "reason": "Read inputs through record 0. Call depth there is 0. Subtract the reservation and twice the depth from sixteen. Negative headroom indicates that the request exceeds capacity."
+  },
+  {
+    "id": 660,
+    "lab": 69,
+    "ch": 27,
+    "skill": "Prediction",
+    "prompt": "At x = 1, predict Spare words at record 0.",
+    "answer": 15,
+    "reason": "Read inputs through record 0. Call depth there is 0. Subtract the reservation and twice the depth from sixteen. Negative headroom indicates that the request exceeds capacity."
+  },
+  {
+    "id": 661,
+    "lab": 69,
+    "ch": 27,
+    "skill": "Prediction",
+    "prompt": "At x = 3, predict Spare words at record 4.",
+    "answer": 5,
+    "reason": "Read inputs through record 4. Call depth there is 4. Subtract the reservation and twice the depth from sixteen. Negative headroom indicates that the request exceeds capacity."
+  },
+  {
+    "id": 662,
+    "lab": 69,
+    "ch": 27,
+    "skill": "First difference",
+    "prompt": "Compare x = 0 with x = 1. Which record first gives different outputs?",
+    "answer": 0,
+    "reason": "At record 0, Call depth is 0 in both runs. Changing x from 0 to 1 changes Spare words from 16 to 15. This is the first differing output in record order."
+  },
+  {
+    "id": 663,
+    "lab": 69,
+    "ch": 27,
+    "skill": "Direction",
+    "prompt": "Compare x = 0 with x = 1. Give the second output minus the first at record 0.",
+    "answer": -1,
+    "reason": "At record 0, Call depth is 0 in both runs. Changing x from 0 to 1 changes Spare words from 16 to 15. This is the first differing output in record order."
+  },
+  {
+    "id": 664,
+    "lab": 69,
+    "ch": 27,
+    "skill": "Coverage",
+    "prompt": "Compare x = 0 with x = 1. How many records have equal outputs?",
+    "answer": 0,
+    "reason": "Count zeros in the differences [-1, -1, -1, -1, -1, -1, -1, -1]."
+  },
+  {
+    "id": 665,
+    "lab": 69,
+    "ch": 27,
+    "skill": "Largest separation",
+    "prompt": "Compare x = 0 with x = 1. What is the largest absolute output difference?",
+    "answer": 1,
+    "reason": "Compare the magnitudes in [-1, -1, -1, -1, -1, -1, -1, -1]."
+  },
+  {
+    "id": 666,
+    "lab": 69,
+    "ch": 27,
+    "skill": "Trace reading",
+    "prompt": "For Spare words at x = 0, give the earliest record at the maximum.",
+    "answer": 0,
+    "reason": "Outputs in order are [16, 14, 12, 10, 8, 6, 4, 2]. Count from zero."
+  },
+  {
+    "id": 667,
+    "lab": 69,
+    "ch": 27,
+    "skill": "Range",
+    "prompt": "For Spare words at x = 0, subtract the lowest value from the highest.",
+    "answer": 14,
+    "reason": "Outputs in order are [16, 14, 12, 10, 8, 6, 4, 2]."
+  },
+  {
+    "id": 668,
+    "lab": 69,
+    "ch": 27,
+    "skill": "Transitions",
+    "prompt": "For Spare words at x = 0, count changes between consecutive records.",
+    "answer": 7,
+    "reason": "Outputs in order are [16, 14, 12, 10, 8, 6, 4, 2]. Compare seven adjacent pairs."
+  },
+  {
+    "id": 669,
+    "lab": 69,
+    "ch": 27,
+    "skill": "Inverse problem",
+    "prompt": "At record 0, which smallest x yields the same output as x = 1?",
+    "answer": 1,
+    "reason": "In setting order the outputs are [16, 15, 14, 13, 12, 11, 10, 9]."
+  },
+  {
+    "id": 670,
+    "lab": 69,
+    "ch": 27,
+    "skill": "Ambiguity",
+    "prompt": "At record 0, how many settings give the output 16?",
+    "answer": 1,
+    "reason": "Across all settings the outputs are [16, 15, 14, 13, 12, 11, 10, 9]."
+  },
+  {
+    "id": 671,
+    "lab": 69,
+    "ch": 27,
+    "skill": "Reasoning",
+    "prompt": "Explain this result to someone who confuses the control with the stimulus. Compare x = 0 with x = 1. ",
+    "answer": null,
+    "reason": "At record 0, Call depth is 0 in both runs. Changing x from 0 to 1 changes Spare words from 16 to 15. This is the first differing output in record order."
+  },
+  {
+    "id": 672,
+    "lab": 69,
+    "ch": 27,
+    "skill": "Review",
+    "prompt": "Name a mistaken conclusion and design a counterexample for it.",
+    "answer": null,
+    "reason": "A negative result describes a rejected design. It never authorizes a write. Cite a record and the rule it tests."
+  },
+  {
+    "id": 673,
+    "lab": 69,
+    "ch": 27,
+    "skill": "Investigation",
+    "prompt": "At reservation 5, give the last depth that fits and the first that does not.",
+    "answer": null,
+    "reason": "Subtract the reservation and twice the depth from sixteen. Negative headroom indicates that the request exceeds capacity. Submit two labeled settings and a boundary record. Check your conclusion against the complete sweep."
+  },
+  {
+    "id": 674,
+    "lab": 69,
+    "ch": 27,
+    "skill": "Oral defense",
+    "prompt": "What extra evidence would you request before using this result outside the classroom?",
+    "answer": null,
+    "reason": "Every modeled call uses exactly two words. Propose a measurement and a condition that would change your decision."
+  },
+  {
+    "id": 675,
+    "lab": 70,
+    "ch": 27,
+    "skill": "Prediction",
+    "prompt": "At x = 0, predict Spare bytes at record 0.",
+    "answer": 2,
+    "reason": "Read inputs through record 0. Payload (B) there is 0. The buffer holds 4 + x bytes. Subtract the payload and a two-byte trailer. Zero spare bytes is an exact fit."
+  },
+  {
+    "id": 676,
+    "lab": 70,
+    "ch": 27,
+    "skill": "Prediction",
+    "prompt": "At x = 1, predict Spare bytes at record 0.",
+    "answer": 3,
+    "reason": "Read inputs through record 0. Payload (B) there is 0. The buffer holds 4 + x bytes. Subtract the payload and a two-byte trailer. Zero spare bytes is an exact fit."
+  },
+  {
+    "id": 677,
+    "lab": 70,
+    "ch": 27,
+    "skill": "Prediction",
+    "prompt": "At x = 3, predict Spare bytes at record 4.",
+    "answer": 1,
+    "reason": "Read inputs through record 4. Payload (B) there is 4. The buffer holds 4 + x bytes. Subtract the payload and a two-byte trailer. Zero spare bytes is an exact fit."
+  },
+  {
+    "id": 678,
+    "lab": 70,
+    "ch": 27,
+    "skill": "First difference",
+    "prompt": "Compare x = 0 with x = 1. Which record first gives different outputs?",
+    "answer": 0,
+    "reason": "At record 0, Payload (B) is 0 in both runs. Changing x from 0 to 1 changes Spare bytes from 2 to 3. This is the first differing output in record order."
+  },
+  {
+    "id": 679,
+    "lab": 70,
+    "ch": 27,
+    "skill": "Direction",
+    "prompt": "Compare x = 0 with x = 1. Give the second output minus the first at record 0.",
+    "answer": 1,
+    "reason": "At record 0, Payload (B) is 0 in both runs. Changing x from 0 to 1 changes Spare bytes from 2 to 3. This is the first differing output in record order."
+  },
+  {
+    "id": 680,
+    "lab": 70,
+    "ch": 27,
+    "skill": "Coverage",
+    "prompt": "Compare x = 0 with x = 1. How many records have equal outputs?",
+    "answer": 0,
+    "reason": "Count zeros in the differences [1, 1, 1, 1, 1, 1, 1, 1]."
+  },
+  {
+    "id": 681,
+    "lab": 70,
+    "ch": 27,
+    "skill": "Largest separation",
+    "prompt": "Compare x = 0 with x = 1. What is the largest absolute output difference?",
+    "answer": 1,
+    "reason": "Compare the magnitudes in [1, 1, 1, 1, 1, 1, 1, 1]."
+  },
+  {
+    "id": 682,
+    "lab": 70,
+    "ch": 27,
+    "skill": "Trace reading",
+    "prompt": "For Spare bytes at x = 0, give the earliest record at the maximum.",
+    "answer": 0,
+    "reason": "Outputs in order are [2, 1, 0, -1, -2, -3, -4, -5]. Count from zero."
+  },
+  {
+    "id": 683,
+    "lab": 70,
+    "ch": 27,
+    "skill": "Range",
+    "prompt": "For Spare bytes at x = 0, subtract the lowest value from the highest.",
+    "answer": 7,
+    "reason": "Outputs in order are [2, 1, 0, -1, -2, -3, -4, -5]."
+  },
+  {
+    "id": 684,
+    "lab": 70,
+    "ch": 27,
+    "skill": "Transitions",
+    "prompt": "For Spare bytes at x = 0, count changes between consecutive records.",
+    "answer": 7,
+    "reason": "Outputs in order are [2, 1, 0, -1, -2, -3, -4, -5]. Compare seven adjacent pairs."
+  },
+  {
+    "id": 685,
+    "lab": 70,
+    "ch": 27,
+    "skill": "Inverse problem",
+    "prompt": "At record 0, which smallest x yields the same output as x = 1?",
+    "answer": 1,
+    "reason": "In setting order the outputs are [2, 3, 4, 5, 6, 7, 8, 9]."
+  },
+  {
+    "id": 686,
+    "lab": 70,
+    "ch": 27,
+    "skill": "Ambiguity",
+    "prompt": "At record 0, how many settings give the output 2?",
+    "answer": 1,
+    "reason": "Across all settings the outputs are [2, 3, 4, 5, 6, 7, 8, 9]."
+  },
+  {
+    "id": 687,
+    "lab": 70,
+    "ch": 27,
+    "skill": "Reasoning",
+    "prompt": "Explain this result to someone who confuses the control with the stimulus. Compare x = 0 with x = 1. ",
+    "answer": null,
+    "reason": "At record 0, Payload (B) is 0 in both runs. Changing x from 0 to 1 changes Spare bytes from 2 to 3. This is the first differing output in record order."
+  },
+  {
+    "id": 688,
+    "lab": 70,
+    "ch": 27,
+    "skill": "Review",
+    "prompt": "Name a mistaken conclusion and design a counterexample for it.",
+    "answer": null,
+    "reason": "The last byte index differs from the number of bytes. Cite a record and the rule it tests."
+  },
+  {
+    "id": 689,
+    "lab": 70,
+    "ch": 27,
+    "skill": "Investigation",
+    "prompt": "Compare a four-byte payload with a five-byte payload at x = 2. Locate the boundary.",
+    "answer": null,
+    "reason": "The buffer holds 4 + x bytes. Subtract the payload and a two-byte trailer. Zero spare bytes is an exact fit. Submit two labeled settings and a boundary record. Check your conclusion against the complete sweep."
+  },
+  {
+    "id": 690,
+    "lab": 70,
+    "ch": 27,
+    "skill": "Oral defense",
+    "prompt": "What extra evidence would you request before using this result outside the classroom?",
+    "answer": null,
+    "reason": "The packet has no padding or optional fields. Propose a measurement and a condition that would change your decision."
+  },
+  {
+    "id": 691,
+    "lab": 71,
+    "ch": 27,
+    "skill": "Prediction",
+    "prompt": "At x = 0, predict Counter code at record 0.",
+    "answer": 0,
+    "reason": "Read inputs through record 0. Elapsed ticks there is 0. Add elapsed ticks to the starting count and reduce modulo eight. Each row advances one tick."
+  },
+  {
+    "id": 692,
+    "lab": 71,
+    "ch": 27,
+    "skill": "Prediction",
+    "prompt": "At x = 1, predict Counter code at record 0.",
+    "answer": 1,
+    "reason": "Read inputs through record 0. Elapsed ticks there is 0. Add elapsed ticks to the starting count and reduce modulo eight. Each row advances one tick."
+  },
+  {
+    "id": 693,
+    "lab": 71,
+    "ch": 27,
+    "skill": "Prediction",
+    "prompt": "At x = 3, predict Counter code at record 4.",
+    "answer": 7,
+    "reason": "Read inputs through record 4. Elapsed ticks there is 4. Add elapsed ticks to the starting count and reduce modulo eight. Each row advances one tick."
+  },
+  {
+    "id": 694,
+    "lab": 71,
+    "ch": 27,
+    "skill": "First difference",
+    "prompt": "Compare x = 0 with x = 1. Which record first gives different outputs?",
+    "answer": 0,
+    "reason": "At record 0, Elapsed ticks is 0 in both runs. Changing x from 0 to 1 changes Counter code from 0 to 1. This is the first differing output in record order."
+  },
+  {
+    "id": 695,
+    "lab": 71,
+    "ch": 27,
+    "skill": "Direction",
+    "prompt": "Compare x = 0 with x = 1. Give the second output minus the first at record 0.",
+    "answer": 1,
+    "reason": "At record 0, Elapsed ticks is 0 in both runs. Changing x from 0 to 1 changes Counter code from 0 to 1. This is the first differing output in record order."
+  },
+  {
+    "id": 696,
+    "lab": 71,
+    "ch": 27,
+    "skill": "Coverage",
+    "prompt": "Compare x = 0 with x = 1. How many records have equal outputs?",
+    "answer": 0,
+    "reason": "Count zeros in the differences [1, 1, 1, 1, 1, 1, 1, -7]."
+  },
+  {
+    "id": 697,
+    "lab": 71,
+    "ch": 27,
+    "skill": "Largest separation",
+    "prompt": "Compare x = 0 with x = 1. What is the largest absolute output difference?",
+    "answer": 7,
+    "reason": "Compare the magnitudes in [1, 1, 1, 1, 1, 1, 1, -7]."
+  },
+  {
+    "id": 698,
+    "lab": 71,
+    "ch": 27,
+    "skill": "Trace reading",
+    "prompt": "For Counter code at x = 0, give the earliest record at the maximum.",
+    "answer": 7,
+    "reason": "Outputs in order are [0, 1, 2, 3, 4, 5, 6, 7]. Count from zero."
+  },
+  {
+    "id": 699,
+    "lab": 71,
+    "ch": 27,
+    "skill": "Range",
+    "prompt": "For Counter code at x = 0, subtract the lowest value from the highest.",
+    "answer": 7,
+    "reason": "Outputs in order are [0, 1, 2, 3, 4, 5, 6, 7]."
+  },
+  {
+    "id": 700,
+    "lab": 71,
+    "ch": 27,
+    "skill": "Transitions",
+    "prompt": "For Counter code at x = 0, count changes between consecutive records.",
+    "answer": 7,
+    "reason": "Outputs in order are [0, 1, 2, 3, 4, 5, 6, 7]. Compare seven adjacent pairs."
+  },
+  {
+    "id": 701,
+    "lab": 71,
+    "ch": 27,
+    "skill": "Inverse problem",
+    "prompt": "At record 0, which smallest x yields the same output as x = 1?",
+    "answer": 1,
+    "reason": "In setting order the outputs are [0, 1, 2, 3, 4, 5, 6, 7]."
+  },
+  {
+    "id": 702,
+    "lab": 71,
+    "ch": 27,
+    "skill": "Ambiguity",
+    "prompt": "At record 0, how many settings give the output 0?",
+    "answer": 1,
+    "reason": "Across all settings the outputs are [0, 1, 2, 3, 4, 5, 6, 7]."
+  },
+  {
+    "id": 703,
+    "lab": 71,
+    "ch": 27,
+    "skill": "Reasoning",
+    "prompt": "Explain this result to someone who confuses the control with the stimulus. Compare x = 0 with x = 1. ",
+    "answer": null,
+    "reason": "At record 0, Elapsed ticks is 0 in both runs. Changing x from 0 to 1 changes Counter code from 0 to 1. This is the first differing output in record order."
+  },
+  {
+    "id": 704,
+    "lab": 71,
+    "ch": 27,
+    "skill": "Review",
+    "prompt": "Name a mistaken conclusion and design a counterexample for it.",
+    "answer": null,
+    "reason": "A smaller final code need not mean that time ran backward. Cite a record and the rule it tests."
+  },
+  {
+    "id": 705,
+    "lab": 71,
+    "ch": 27,
+    "skill": "Investigation",
+    "prompt": "Read records 1 and 4 with a start of 6. Recover their elapsed time given fewer than eight ticks.",
+    "answer": null,
+    "reason": "Add elapsed ticks to the starting count and reduce modulo eight. Each row advances one tick. Submit two labeled settings and a boundary record. Check your conclusion against the complete sweep."
+  },
+  {
+    "id": 706,
+    "lab": 71,
+    "ch": 27,
+    "skill": "Oral defense",
+    "prompt": "What extra evidence would you request before using this result outside the classroom?",
+    "answer": null,
+    "reason": "An unknown number of complete wraps makes elapsed time ambiguous. Propose a measurement and a condition that would change your decision."
+  },
+  {
+    "id": 707,
+    "lab": 72,
+    "ch": 27,
+    "skill": "Prediction",
+    "prompt": "At x = 0, predict Peak writes per page at record 1.",
+    "answer": 2,
+    "reason": "Read inputs through record 1. Writes completed there is 2. Rotate once through x + 1 pages before returning to the first page. Divide completed writes by the page count and round upward."
+  },
+  {
+    "id": 708,
+    "lab": 72,
+    "ch": 27,
+    "skill": "Prediction",
+    "prompt": "At x = 1, predict Peak writes per page at record 1.",
+    "answer": 1,
+    "reason": "Read inputs through record 1. Writes completed there is 2. Rotate once through x + 1 pages before returning to the first page. Divide completed writes by the page count and round upward."
+  },
+  {
+    "id": 709,
+    "lab": 72,
+    "ch": 27,
+    "skill": "Prediction",
+    "prompt": "At x = 3, predict Peak writes per page at record 5.",
+    "answer": 2,
+    "reason": "Read inputs through record 5. Writes completed there is 6. Rotate once through x + 1 pages before returning to the first page. Divide completed writes by the page count and round upward."
+  },
+  {
+    "id": 710,
+    "lab": 72,
+    "ch": 27,
+    "skill": "First difference",
+    "prompt": "Compare x = 0 with x = 1. Which record first gives different outputs?",
+    "answer": 1,
+    "reason": "At record 1, Writes completed is 2 in both runs. Changing x from 0 to 1 changes Peak writes per page from 2 to 1. This is the first differing output in record order."
+  },
+  {
+    "id": 711,
+    "lab": 72,
+    "ch": 27,
+    "skill": "Direction",
+    "prompt": "Compare x = 0 with x = 1. Give the second output minus the first at record 1.",
+    "answer": -1,
+    "reason": "At record 1, Writes completed is 2 in both runs. Changing x from 0 to 1 changes Peak writes per page from 2 to 1. This is the first differing output in record order."
+  },
+  {
+    "id": 712,
+    "lab": 72,
+    "ch": 27,
+    "skill": "Coverage",
+    "prompt": "Compare x = 0 with x = 1. How many records have equal outputs?",
+    "answer": 1,
+    "reason": "Count zeros in the differences [0, -1, -1, -2, -2, -3, -3, -4]."
+  },
+  {
+    "id": 713,
+    "lab": 72,
+    "ch": 27,
+    "skill": "Largest separation",
+    "prompt": "Compare x = 0 with x = 1. What is the largest absolute output difference?",
+    "answer": 4,
+    "reason": "Compare the magnitudes in [0, -1, -1, -2, -2, -3, -3, -4]."
+  },
+  {
+    "id": 714,
+    "lab": 72,
+    "ch": 27,
+    "skill": "Trace reading",
+    "prompt": "For Peak writes per page at x = 0, give the earliest record at the maximum.",
+    "answer": 7,
+    "reason": "Outputs in order are [1, 2, 3, 4, 5, 6, 7, 8]. Count from zero."
+  },
+  {
+    "id": 715,
+    "lab": 72,
+    "ch": 27,
+    "skill": "Range",
+    "prompt": "For Peak writes per page at x = 0, subtract the lowest value from the highest.",
+    "answer": 7,
+    "reason": "Outputs in order are [1, 2, 3, 4, 5, 6, 7, 8]."
+  },
+  {
+    "id": 716,
+    "lab": 72,
+    "ch": 27,
+    "skill": "Transitions",
+    "prompt": "For Peak writes per page at x = 0, count changes between consecutive records.",
+    "answer": 7,
+    "reason": "Outputs in order are [1, 2, 3, 4, 5, 6, 7, 8]. Compare seven adjacent pairs."
+  },
+  {
+    "id": 717,
+    "lab": 72,
+    "ch": 27,
+    "skill": "Inverse problem",
+    "prompt": "At record 1, which smallest x yields the same output as x = 1?",
+    "answer": 1,
+    "reason": "In setting order the outputs are [2, 1, 1, 1, 1, 1, 1, 1]."
+  },
+  {
+    "id": 718,
+    "lab": 72,
+    "ch": 27,
+    "skill": "Ambiguity",
+    "prompt": "At record 1, how many settings give the output 2?",
+    "answer": 1,
+    "reason": "Across all settings the outputs are [2, 1, 1, 1, 1, 1, 1, 1]."
+  },
+  {
+    "id": 719,
+    "lab": 72,
+    "ch": 27,
+    "skill": "Reasoning",
+    "prompt": "Explain this result to someone who confuses the control with the stimulus. Compare x = 0 with x = 1. ",
+    "answer": null,
+    "reason": "At record 1, Writes completed is 2 in both runs. Changing x from 0 to 1 changes Peak writes per page from 2 to 1. This is the first differing output in record order."
+  },
+  {
+    "id": 720,
+    "lab": 72,
+    "ch": 27,
+    "skill": "Review",
+    "prompt": "Name a mistaken conclusion and design a counterexample for it.",
+    "answer": null,
+    "reason": "The mean number of writes can be smaller than the busiest page count. Cite a record and the rule it tests."
+  },
+  {
+    "id": 721,
+    "lab": 72,
+    "ch": 27,
+    "skill": "Investigation",
+    "prompt": "Use the fewest pages that keep the peak at two or less after eight writes.",
+    "answer": null,
+    "reason": "Rotate once through x + 1 pages before returning to the first page. Divide completed writes by the page count and round upward. Submit two labeled settings and a boundary record. Check your conclusion against the complete sweep."
+  },
+  {
+    "id": 722,
+    "lab": 72,
+    "ch": 27,
+    "skill": "Oral defense",
+    "prompt": "What extra evidence would you request before using this result outside the classroom?",
+    "answer": null,
+    "reason": "Counts alone do not predict device lifetime. Propose a measurement and a condition that would change your decision."
+  },
+  {
+    "id": 723,
+    "lab": 73,
+    "ch": 28,
+    "skill": "Prediction",
+    "prompt": "At x = 0, predict Line bit at record 0.",
+    "answer": 1,
+    "reason": "Read inputs through record 0. Tick (ms) there is 0. At ticks x and x + 1 the line is high. Display only ticks zero through seven. Nothing wraps into this window."
+  },
+  {
+    "id": 724,
+    "lab": 73,
+    "ch": 28,
+    "skill": "Prediction",
+    "prompt": "At x = 2, predict Line bit at record 0.",
+    "answer": 0,
+    "reason": "Read inputs through record 0. Tick (ms) there is 0. At ticks x and x + 1 the line is high. Display only ticks zero through seven. Nothing wraps into this window."
+  },
+  {
+    "id": 725,
+    "lab": 73,
+    "ch": 28,
+    "skill": "Prediction",
+    "prompt": "At x = 3, predict Line bit at record 4.",
+    "answer": 1,
+    "reason": "Read inputs through record 4. Tick (ms) there is 4. At ticks x and x + 1 the line is high. Display only ticks zero through seven. Nothing wraps into this window."
+  },
+  {
+    "id": 726,
+    "lab": 73,
+    "ch": 28,
+    "skill": "First difference",
+    "prompt": "Compare x = 0 with x = 2. Which record first gives different outputs?",
+    "answer": 0,
+    "reason": "At record 0, Tick (ms) is 0 in both runs. Changing x from 0 to 2 changes Line bit from 1 to 0. This is the first differing output in record order."
+  },
+  {
+    "id": 727,
+    "lab": 73,
+    "ch": 28,
+    "skill": "Direction",
+    "prompt": "Compare x = 0 with x = 2. Give the second output minus the first at record 0.",
+    "answer": -1,
+    "reason": "At record 0, Tick (ms) is 0 in both runs. Changing x from 0 to 2 changes Line bit from 1 to 0. This is the first differing output in record order."
+  },
+  {
+    "id": 728,
+    "lab": 73,
+    "ch": 28,
+    "skill": "Coverage",
+    "prompt": "Compare x = 0 with x = 2. How many records have equal outputs?",
+    "answer": 4,
+    "reason": "Count zeros in the differences [-1, -1, 1, 1, 0, 0, 0, 0]."
+  },
+  {
+    "id": 729,
+    "lab": 73,
+    "ch": 28,
+    "skill": "Largest separation",
+    "prompt": "Compare x = 0 with x = 2. What is the largest absolute output difference?",
+    "answer": 1,
+    "reason": "Compare the magnitudes in [-1, -1, 1, 1, 0, 0, 0, 0]."
+  },
+  {
+    "id": 730,
+    "lab": 73,
+    "ch": 28,
+    "skill": "Trace reading",
+    "prompt": "For Line bit at x = 0, give the earliest record at the maximum.",
+    "answer": 0,
+    "reason": "Outputs in order are [1, 1, 0, 0, 0, 0, 0, 0]. Count from zero."
+  },
+  {
+    "id": 731,
+    "lab": 73,
+    "ch": 28,
+    "skill": "Range",
+    "prompt": "For Line bit at x = 0, subtract the lowest value from the highest.",
+    "answer": 1,
+    "reason": "Outputs in order are [1, 1, 0, 0, 0, 0, 0, 0]."
+  },
+  {
+    "id": 732,
+    "lab": 73,
+    "ch": 28,
+    "skill": "Transitions",
+    "prompt": "For Line bit at x = 0, count changes between consecutive records.",
+    "answer": 1,
+    "reason": "Outputs in order are [1, 1, 0, 0, 0, 0, 0, 0]. Compare seven adjacent pairs."
+  },
+  {
+    "id": 733,
+    "lab": 73,
+    "ch": 28,
+    "skill": "Inverse problem",
+    "prompt": "At record 0, which smallest x yields the same output as x = 2?",
+    "answer": 1,
+    "reason": "In setting order the outputs are [1, 0, 0, 0, 0, 0, 0, 0]."
+  },
+  {
+    "id": 734,
+    "lab": 73,
+    "ch": 28,
+    "skill": "Ambiguity",
+    "prompt": "At record 0, how many settings give the output 1?",
+    "answer": 1,
+    "reason": "Across all settings the outputs are [1, 0, 0, 0, 0, 0, 0, 0]."
+  },
+  {
+    "id": 735,
+    "lab": 73,
+    "ch": 28,
+    "skill": "Reasoning",
+    "prompt": "Explain this result to someone who confuses the control with the stimulus. Compare x = 0 with x = 2. ",
+    "answer": null,
+    "reason": "At record 0, Tick (ms) is 0 in both runs. Changing x from 0 to 2 changes Line bit from 1 to 0. This is the first differing output in record order."
+  },
+  {
+    "id": 736,
+    "lab": 73,
+    "ch": 28,
+    "skill": "Review",
+    "prompt": "Name a mistaken conclusion and design a counterexample for it.",
+    "answer": null,
+    "reason": "A clipped last pulse does not prove a shorter physical event. Cite a record and the rule it tests."
+  },
+  {
+    "id": 737,
+    "lab": 73,
+    "ch": 28,
+    "skill": "Investigation",
+    "prompt": "Compare even-only sampling against sampling once every four ticks for x = 1.",
+    "answer": null,
+    "reason": "At ticks x and x + 1 the line is high. Display only ticks zero through seven. Nothing wraps into this window. Submit two labeled settings and a boundary record. Check your conclusion against the complete sweep."
+  },
+  {
+    "id": 738,
+    "lab": 73,
+    "ch": 28,
+    "skill": "Oral defense",
+    "prompt": "What extra evidence would you request before using this result outside the classroom?",
+    "answer": null,
+    "reason": "The eight-tick window is a constructed observation interval. Propose a measurement and a condition that would change your decision."
+  },
+  {
+    "id": 739,
+    "lab": 74,
+    "ch": 28,
+    "skill": "Prediction",
+    "prompt": "At x = 1, predict Clock bit at record 2.",
+    "answer": 1,
+    "reason": "Read inputs through record 2. Tick (ms) there is 2. Start low and toggle every x + 1 ticks. One complete cycle occupies two such intervals."
+  },
+  {
+    "id": 740,
+    "lab": 74,
+    "ch": 28,
+    "skill": "Prediction",
+    "prompt": "At x = 2, predict Clock bit at record 2.",
+    "answer": 0,
+    "reason": "Read inputs through record 2. Tick (ms) there is 2. Start low and toggle every x + 1 ticks. One complete cycle occupies two such intervals."
+  },
+  {
+    "id": 741,
+    "lab": 74,
+    "ch": 28,
+    "skill": "Prediction",
+    "prompt": "At x = 4, predict Clock bit at record 6.",
+    "answer": 1,
+    "reason": "Read inputs through record 6. Tick (ms) there is 6. Start low and toggle every x + 1 ticks. One complete cycle occupies two such intervals."
+  },
+  {
+    "id": 742,
+    "lab": 74,
+    "ch": 28,
+    "skill": "First difference",
+    "prompt": "Compare x = 1 with x = 2. Which record first gives different outputs?",
+    "answer": 2,
+    "reason": "At record 2, Tick (ms) is 2 in both runs. Changing x from 1 to 2 changes Clock bit from 1 to 0. This is the first differing output in record order."
+  },
+  {
+    "id": 743,
+    "lab": 74,
+    "ch": 28,
+    "skill": "Direction",
+    "prompt": "Compare x = 1 with x = 2. Give the second output minus the first at record 2.",
+    "answer": -1,
+    "reason": "At record 2, Tick (ms) is 2 in both runs. Changing x from 1 to 2 changes Clock bit from 1 to 0. This is the first differing output in record order."
+  },
+  {
+    "id": 744,
+    "lab": 74,
+    "ch": 28,
+    "skill": "Coverage",
+    "prompt": "Compare x = 1 with x = 2. How many records have equal outputs?",
+    "answer": 3,
+    "reason": "Count zeros in the differences [0, 0, -1, 0, 1, 1, -1, -1]."
+  },
+  {
+    "id": 745,
+    "lab": 74,
+    "ch": 28,
+    "skill": "Largest separation",
+    "prompt": "Compare x = 1 with x = 2. What is the largest absolute output difference?",
+    "answer": 1,
+    "reason": "Compare the magnitudes in [0, 0, -1, 0, 1, 1, -1, -1]."
+  },
+  {
+    "id": 746,
+    "lab": 74,
+    "ch": 28,
+    "skill": "Trace reading",
+    "prompt": "For Clock bit at x = 1, give the earliest record at the maximum.",
+    "answer": 2,
+    "reason": "Outputs in order are [0, 0, 1, 1, 0, 0, 1, 1]. Count from zero."
+  },
+  {
+    "id": 747,
+    "lab": 74,
+    "ch": 28,
+    "skill": "Range",
+    "prompt": "For Clock bit at x = 1, subtract the lowest value from the highest.",
+    "answer": 1,
+    "reason": "Outputs in order are [0, 0, 1, 1, 0, 0, 1, 1]."
+  },
+  {
+    "id": 748,
+    "lab": 74,
+    "ch": 28,
+    "skill": "Transitions",
+    "prompt": "For Clock bit at x = 1, count changes between consecutive records.",
+    "answer": 3,
+    "reason": "Outputs in order are [0, 0, 1, 1, 0, 0, 1, 1]. Compare seven adjacent pairs."
+  },
+  {
+    "id": 749,
+    "lab": 74,
+    "ch": 28,
+    "skill": "Inverse problem",
+    "prompt": "At record 2, which smallest x yields the same output as x = 2?",
+    "answer": 0,
+    "reason": "In setting order the outputs are [0, 1, 0, 0, 0, 0, 0, 0]."
+  },
+  {
+    "id": 750,
+    "lab": 74,
+    "ch": 28,
+    "skill": "Ambiguity",
+    "prompt": "At record 2, how many settings give the output 1?",
+    "answer": 1,
+    "reason": "Across all settings the outputs are [0, 1, 0, 0, 0, 0, 0, 0]."
+  },
+  {
+    "id": 751,
+    "lab": 74,
+    "ch": 28,
+    "skill": "Reasoning",
+    "prompt": "Explain this result to someone who confuses the control with the stimulus. Compare x = 1 with x = 2. ",
+    "answer": null,
+    "reason": "At record 2, Tick (ms) is 2 in both runs. Changing x from 1 to 2 changes Clock bit from 1 to 0. This is the first differing output in record order."
+  },
+  {
+    "id": 752,
+    "lab": 74,
+    "ch": 28,
+    "skill": "Review",
+    "prompt": "Name a mistaken conclusion and design a counterexample for it.",
+    "answer": null,
+    "reason": "A single transition measures a half period, not a full cycle. Cite a record and the rule it tests."
+  },
+  {
+    "id": 753,
+    "lab": 74,
+    "ch": 28,
+    "skill": "Investigation",
+    "prompt": "At x = 1 measure two edges of the same direction. Derive the period in milliseconds.",
+    "answer": null,
+    "reason": "Start low and toggle every x + 1 ticks. One complete cycle occupies two such intervals. Submit two labeled settings and a boundary record. Check your conclusion against the complete sweep."
+  },
+  {
+    "id": 754,
+    "lab": 74,
+    "ch": 28,
+    "skill": "Oral defense",
+    "prompt": "What extra evidence would you request before using this result outside the classroom?",
+    "answer": null,
+    "reason": "Ticks are ideal and jitter is absent. Propose a measurement and a condition that would change your decision."
+  },
+  {
+    "id": 755,
+    "lab": 75,
+    "ch": 28,
+    "skill": "Prediction",
+    "prompt": "At x = 0, predict Captured bit at record 0.",
+    "answer": 1,
+    "reason": "Read inputs through record 0. Tick (ms) there is 0. Read the repeating pattern 1 0 1 1 0 0 1 0. At tick k, capture position k + x reduced modulo eight. Position zero is the first bit."
+  },
+  {
+    "id": 756,
+    "lab": 75,
+    "ch": 28,
+    "skill": "Prediction",
+    "prompt": "At x = 1, predict Captured bit at record 0.",
+    "answer": 0,
+    "reason": "Read inputs through record 0. Tick (ms) there is 0. Read the repeating pattern 1 0 1 1 0 0 1 0. At tick k, capture position k + x reduced modulo eight. Position zero is the first bit."
+  },
+  {
+    "id": 757,
+    "lab": 75,
+    "ch": 28,
+    "skill": "Prediction",
+    "prompt": "At x = 3, predict Captured bit at record 4.",
+    "answer": 0,
+    "reason": "Read inputs through record 4. Tick (ms) there is 4. Read the repeating pattern 1 0 1 1 0 0 1 0. At tick k, capture position k + x reduced modulo eight. Position zero is the first bit."
+  },
+  {
+    "id": 758,
+    "lab": 75,
+    "ch": 28,
+    "skill": "First difference",
+    "prompt": "Compare x = 0 with x = 1. Which record first gives different outputs?",
+    "answer": 0,
+    "reason": "At record 0, Tick (ms) is 0 in both runs. Changing x from 0 to 1 changes Captured bit from 1 to 0. This is the first differing output in record order."
+  },
+  {
+    "id": 759,
+    "lab": 75,
+    "ch": 28,
+    "skill": "Direction",
+    "prompt": "Compare x = 0 with x = 1. Give the second output minus the first at record 0.",
+    "answer": -1,
+    "reason": "At record 0, Tick (ms) is 0 in both runs. Changing x from 0 to 1 changes Captured bit from 1 to 0. This is the first differing output in record order."
+  },
+  {
+    "id": 760,
+    "lab": 75,
+    "ch": 28,
+    "skill": "Coverage",
+    "prompt": "Compare x = 0 with x = 1. How many records have equal outputs?",
+    "answer": 2,
+    "reason": "Count zeros in the differences [-1, 1, 0, -1, 0, 1, -1, 1]."
+  },
+  {
+    "id": 761,
+    "lab": 75,
+    "ch": 28,
+    "skill": "Largest separation",
+    "prompt": "Compare x = 0 with x = 1. What is the largest absolute output difference?",
+    "answer": 1,
+    "reason": "Compare the magnitudes in [-1, 1, 0, -1, 0, 1, -1, 1]."
+  },
+  {
+    "id": 762,
+    "lab": 75,
+    "ch": 28,
+    "skill": "Trace reading",
+    "prompt": "For Captured bit at x = 0, give the earliest record at the maximum.",
+    "answer": 0,
+    "reason": "Outputs in order are [1, 0, 1, 1, 0, 0, 1, 0]. Count from zero."
+  },
+  {
+    "id": 763,
+    "lab": 75,
+    "ch": 28,
+    "skill": "Range",
+    "prompt": "For Captured bit at x = 0, subtract the lowest value from the highest.",
+    "answer": 1,
+    "reason": "Outputs in order are [1, 0, 1, 1, 0, 0, 1, 0]."
+  },
+  {
+    "id": 764,
+    "lab": 75,
+    "ch": 28,
+    "skill": "Transitions",
+    "prompt": "For Captured bit at x = 0, count changes between consecutive records.",
+    "answer": 5,
+    "reason": "Outputs in order are [1, 0, 1, 1, 0, 0, 1, 0]. Compare seven adjacent pairs."
+  },
+  {
+    "id": 765,
+    "lab": 75,
+    "ch": 28,
+    "skill": "Inverse problem",
+    "prompt": "At record 0, which smallest x yields the same output as x = 1?",
+    "answer": 1,
+    "reason": "In setting order the outputs are [1, 0, 1, 1, 0, 0, 1, 0]."
+  },
+  {
+    "id": 766,
+    "lab": 75,
+    "ch": 28,
+    "skill": "Ambiguity",
+    "prompt": "At record 0, how many settings give the output 1?",
+    "answer": 4,
+    "reason": "Across all settings the outputs are [1, 0, 1, 1, 0, 0, 1, 0]."
+  },
+  {
+    "id": 767,
+    "lab": 75,
+    "ch": 28,
+    "skill": "Reasoning",
+    "prompt": "Explain this result to someone who confuses the control with the stimulus. Compare x = 0 with x = 1. ",
+    "answer": null,
+    "reason": "At record 0, Tick (ms) is 0 in both runs. Changing x from 0 to 1 changes Captured bit from 1 to 0. This is the first differing output in record order."
+  },
+  {
+    "id": 768,
+    "lab": 75,
+    "ch": 28,
+    "skill": "Review",
+    "prompt": "Name a mistaken conclusion and design a counterexample for it.",
+    "answer": null,
+    "reason": "The number of ones alone cannot identify a cyclic shift. Cite a record and the rule it tests."
+  },
+  {
+    "id": 769,
+    "lab": 75,
+    "ch": 28,
+    "skill": "Investigation",
+    "prompt": "Find two settings with the same count of ones and different first bits.",
+    "answer": null,
+    "reason": "Read the repeating pattern 1 0 1 1 0 0 1 0. At tick k, capture position k + x reduced modulo eight. Position zero is the first bit. Submit two labeled settings and a boundary record. Check your conclusion against the complete sweep."
+  },
+  {
+    "id": 770,
+    "lab": 75,
+    "ch": 28,
+    "skill": "Oral defense",
+    "prompt": "What extra evidence would you request before using this result outside the classroom?",
+    "answer": null,
+    "reason": "Framing and oscillator errors are omitted. Propose a measurement and a condition that would change your decision."
+  },
+  {
+    "id": 771,
+    "lab": 76,
+    "ch": 28,
+    "skill": "Prediction",
+    "prompt": "At x = 0, predict Finish tick at record 1.",
+    "answer": 18,
+    "reason": "Read inputs through record 1. Byte number there is 2. Each byte takes nine ticks. Before each byte except the first insert x idle ticks. Count bytes from one."
+  },
+  {
+    "id": 772,
+    "lab": 76,
+    "ch": 28,
+    "skill": "Prediction",
+    "prompt": "At x = 1, predict Finish tick at record 1.",
+    "answer": 19,
+    "reason": "Read inputs through record 1. Byte number there is 2. Each byte takes nine ticks. Before each byte except the first insert x idle ticks. Count bytes from one."
+  },
+  {
+    "id": 773,
+    "lab": 76,
+    "ch": 28,
+    "skill": "Prediction",
+    "prompt": "At x = 3, predict Finish tick at record 5.",
+    "answer": 69,
+    "reason": "Read inputs through record 5. Byte number there is 6. Each byte takes nine ticks. Before each byte except the first insert x idle ticks. Count bytes from one."
+  },
+  {
+    "id": 774,
+    "lab": 76,
+    "ch": 28,
+    "skill": "First difference",
+    "prompt": "Compare x = 0 with x = 1. Which record first gives different outputs?",
+    "answer": 1,
+    "reason": "At record 1, Byte number is 2 in both runs. Changing x from 0 to 1 changes Finish tick from 18 to 19. This is the first differing output in record order."
+  },
+  {
+    "id": 775,
+    "lab": 76,
+    "ch": 28,
+    "skill": "Direction",
+    "prompt": "Compare x = 0 with x = 1. Give the second output minus the first at record 1.",
+    "answer": 1,
+    "reason": "At record 1, Byte number is 2 in both runs. Changing x from 0 to 1 changes Finish tick from 18 to 19. This is the first differing output in record order."
+  },
+  {
+    "id": 776,
+    "lab": 76,
+    "ch": 28,
+    "skill": "Coverage",
+    "prompt": "Compare x = 0 with x = 1. How many records have equal outputs?",
+    "answer": 1,
+    "reason": "Count zeros in the differences [0, 1, 2, 3, 4, 5, 6, 7]."
+  },
+  {
+    "id": 777,
+    "lab": 76,
+    "ch": 28,
+    "skill": "Largest separation",
+    "prompt": "Compare x = 0 with x = 1. What is the largest absolute output difference?",
+    "answer": 7,
+    "reason": "Compare the magnitudes in [0, 1, 2, 3, 4, 5, 6, 7]."
+  },
+  {
+    "id": 778,
+    "lab": 76,
+    "ch": 28,
+    "skill": "Trace reading",
+    "prompt": "For Finish tick at x = 0, give the earliest record at the maximum.",
+    "answer": 7,
+    "reason": "Outputs in order are [9, 18, 27, 36, 45, 54, 63, 72]. Count from zero."
+  },
+  {
+    "id": 779,
+    "lab": 76,
+    "ch": 28,
+    "skill": "Range",
+    "prompt": "For Finish tick at x = 0, subtract the lowest value from the highest.",
+    "answer": 63,
+    "reason": "Outputs in order are [9, 18, 27, 36, 45, 54, 63, 72]."
+  },
+  {
+    "id": 780,
+    "lab": 76,
+    "ch": 28,
+    "skill": "Transitions",
+    "prompt": "For Finish tick at x = 0, count changes between consecutive records.",
+    "answer": 7,
+    "reason": "Outputs in order are [9, 18, 27, 36, 45, 54, 63, 72]. Compare seven adjacent pairs."
+  },
+  {
+    "id": 781,
+    "lab": 76,
+    "ch": 28,
+    "skill": "Inverse problem",
+    "prompt": "At record 1, which smallest x yields the same output as x = 1?",
+    "answer": 1,
+    "reason": "In setting order the outputs are [18, 19, 20, 21, 22, 23, 24, 25]."
+  },
+  {
+    "id": 782,
+    "lab": 76,
+    "ch": 28,
+    "skill": "Ambiguity",
+    "prompt": "At record 1, how many settings give the output 18?",
+    "answer": 1,
+    "reason": "Across all settings the outputs are [18, 19, 20, 21, 22, 23, 24, 25]."
+  },
+  {
+    "id": 783,
+    "lab": 76,
+    "ch": 28,
+    "skill": "Reasoning",
+    "prompt": "Explain this result to someone who confuses the control with the stimulus. Compare x = 0 with x = 1. ",
+    "answer": null,
+    "reason": "At record 1, Byte number is 2 in both runs. Changing x from 0 to 1 changes Finish tick from 18 to 19. This is the first differing output in record order."
+  },
+  {
+    "id": 784,
+    "lab": 76,
+    "ch": 28,
+    "skill": "Review",
+    "prompt": "Name a mistaken conclusion and design a counterexample for it.",
+    "answer": null,
+    "reason": "Eight transfers contain seven internal gaps. Cite a record and the rule it tests."
+  },
+  {
+    "id": 785,
+    "lab": 76,
+    "ch": 28,
+    "skill": "Investigation",
+    "prompt": "Find the largest pause that finishes eight bytes by tick 100.",
+    "answer": null,
+    "reason": "Each byte takes nine ticks. Before each byte except the first insert x idle ticks. Count bytes from one. Submit two labeled settings and a boundary record. Check your conclusion against the complete sweep."
+  },
+  {
+    "id": 786,
+    "lab": 76,
+    "ch": 28,
+    "skill": "Oral defense",
+    "prompt": "What extra evidence would you request before using this result outside the classroom?",
+    "answer": null,
+    "reason": "The calculation omits start and stop durations and arbitration. Propose a measurement and a condition that would change your decision."
+  },
+  {
+    "id": 787,
+    "lab": 77,
+    "ch": 28,
+    "skill": "Prediction",
+    "prompt": "At x = 0, predict Slack (ms) at record 0.",
+    "answer": 8,
+    "reason": "Read inputs through record 0. Monitor time (ms) there is 2. A frame lasts ten milliseconds. Deduct both tasks from ten. Negative slack means a deadline miss."
+  },
+  {
+    "id": 788,
+    "lab": 77,
+    "ch": 28,
+    "skill": "Prediction",
+    "prompt": "At x = 1, predict Slack (ms) at record 0.",
+    "answer": 7,
+    "reason": "Read inputs through record 0. Monitor time (ms) there is 2. A frame lasts ten milliseconds. Deduct both tasks from ten. Negative slack means a deadline miss."
+  },
+  {
+    "id": 789,
+    "lab": 77,
+    "ch": 28,
+    "skill": "Prediction",
+    "prompt": "At x = 3, predict Slack (ms) at record 4.",
+    "answer": 4,
+    "reason": "Read inputs through record 4. Monitor time (ms) there is 3. A frame lasts ten milliseconds. Deduct both tasks from ten. Negative slack means a deadline miss."
+  },
+  {
+    "id": 790,
+    "lab": 77,
+    "ch": 28,
+    "skill": "First difference",
+    "prompt": "Compare x = 0 with x = 1. Which record first gives different outputs?",
+    "answer": 0,
+    "reason": "At record 0, Monitor time (ms) is 2 in both runs. Changing x from 0 to 1 changes Slack (ms) from 8 to 7. This is the first differing output in record order."
+  },
+  {
+    "id": 791,
+    "lab": 77,
+    "ch": 28,
+    "skill": "Direction",
+    "prompt": "Compare x = 0 with x = 1. Give the second output minus the first at record 0.",
+    "answer": -1,
+    "reason": "At record 0, Monitor time (ms) is 2 in both runs. Changing x from 0 to 1 changes Slack (ms) from 8 to 7. This is the first differing output in record order."
+  },
+  {
+    "id": 792,
+    "lab": 77,
+    "ch": 28,
+    "skill": "Coverage",
+    "prompt": "Compare x = 0 with x = 1. How many records have equal outputs?",
+    "answer": 0,
+    "reason": "Count zeros in the differences [-1, -1, -1, -1, -1, -1, -1, -1]."
+  },
+  {
+    "id": 793,
+    "lab": 77,
+    "ch": 28,
+    "skill": "Largest separation",
+    "prompt": "Compare x = 0 with x = 1. What is the largest absolute output difference?",
+    "answer": 1,
+    "reason": "Compare the magnitudes in [-1, -1, -1, -1, -1, -1, -1, -1]."
+  },
+  {
+    "id": 794,
+    "lab": 77,
+    "ch": 28,
+    "skill": "Trace reading",
+    "prompt": "For Slack (ms) at x = 0, give the earliest record at the maximum.",
+    "answer": 0,
+    "reason": "Outputs in order are [8, 5, 6, 3, 7, 4, 7, 6]. Count from zero."
+  },
+  {
+    "id": 795,
+    "lab": 77,
+    "ch": 28,
+    "skill": "Range",
+    "prompt": "For Slack (ms) at x = 0, subtract the lowest value from the highest.",
+    "answer": 5,
+    "reason": "Outputs in order are [8, 5, 6, 3, 7, 4, 7, 6]."
+  },
+  {
+    "id": 796,
+    "lab": 77,
+    "ch": 28,
+    "skill": "Transitions",
+    "prompt": "For Slack (ms) at x = 0, count changes between consecutive records.",
+    "answer": 7,
+    "reason": "Outputs in order are [8, 5, 6, 3, 7, 4, 7, 6]. Compare seven adjacent pairs."
+  },
+  {
+    "id": 797,
+    "lab": 77,
+    "ch": 28,
+    "skill": "Inverse problem",
+    "prompt": "At record 0, which smallest x yields the same output as x = 1?",
+    "answer": 1,
+    "reason": "In setting order the outputs are [8, 7, 6, 5, 4, 3, 2, 1]."
+  },
+  {
+    "id": 798,
+    "lab": 77,
+    "ch": 28,
+    "skill": "Ambiguity",
+    "prompt": "At record 0, how many settings give the output 8?",
+    "answer": 1,
+    "reason": "Across all settings the outputs are [8, 7, 6, 5, 4, 3, 2, 1]."
+  },
+  {
+    "id": 799,
+    "lab": 77,
+    "ch": 28,
+    "skill": "Reasoning",
+    "prompt": "Explain this result to someone who confuses the control with the stimulus. Compare x = 0 with x = 1. ",
+    "answer": null,
+    "reason": "At record 0, Monitor time (ms) is 2 in both runs. Changing x from 0 to 1 changes Slack (ms) from 8 to 7. This is the first differing output in record order."
+  },
+  {
+    "id": 800,
+    "lab": 77,
+    "ch": 28,
+    "skill": "Review",
+    "prompt": "Name a mistaken conclusion and design a counterexample for it.",
+    "answer": null,
+    "reason": "An acceptable average can conceal a missed individual deadline. Cite a record and the rule it tests."
+  },
+  {
+    "id": 801,
+    "lab": 77,
+    "ch": 28,
+    "skill": "Investigation",
+    "prompt": "Locate every late frame for x = 5. Could any smaller setting eliminate all misses?",
+    "answer": null,
+    "reason": "A frame lasts ten milliseconds. Deduct both tasks from ten. Negative slack means a deadline miss. Submit two labeled settings and a boundary record. Check your conclusion against the complete sweep."
+  },
+  {
+    "id": 802,
+    "lab": 77,
+    "ch": 28,
+    "skill": "Oral defense",
+    "prompt": "What extra evidence would you request before using this result outside the classroom?",
+    "answer": null,
+    "reason": "The model omits preemption and interrupt costs. Propose a measurement and a condition that would change your decision."
+  },
+  {
+    "id": 803,
+    "lab": 78,
+    "ch": 28,
+    "skill": "Prediction",
+    "prompt": "At x = 0, predict Timeout bit at record 1.",
+    "answer": 1,
+    "reason": "Read inputs through record 1. Heartbeat bit there is 0. Begin with age zero. A received one resets age to zero. Every absent tick adds one. Flag ages strictly greater than x."
+  },
+  {
+    "id": 804,
+    "lab": 78,
+    "ch": 28,
+    "skill": "Prediction",
+    "prompt": "At x = 3, predict Timeout bit at record 1.",
+    "answer": 0,
+    "reason": "Read inputs through record 1. Heartbeat bit there is 0. Begin with age zero. A received one resets age to zero. Every absent tick adds one. Flag ages strictly greater than x."
+  },
+  {
+    "id": 805,
+    "lab": 78,
+    "ch": 28,
+    "skill": "Prediction",
+    "prompt": "At x = 3, predict Timeout bit at record 5.",
+    "answer": 0,
+    "reason": "Read inputs through record 5. Heartbeat bit there is 0. Begin with age zero. A received one resets age to zero. Every absent tick adds one. Flag ages strictly greater than x."
+  },
+  {
+    "id": 806,
+    "lab": 78,
+    "ch": 28,
+    "skill": "First difference",
+    "prompt": "Compare x = 0 with x = 3. Which record first gives different outputs?",
+    "answer": 1,
+    "reason": "At record 1, Heartbeat bit is 0 in both runs. Changing x from 0 to 3 changes Timeout bit from 1 to 0. This is the first differing output in record order."
+  },
+  {
+    "id": 807,
+    "lab": 78,
+    "ch": 28,
+    "skill": "Direction",
+    "prompt": "Compare x = 0 with x = 3. Give the second output minus the first at record 1.",
+    "answer": -1,
+    "reason": "At record 1, Heartbeat bit is 0 in both runs. Changing x from 0 to 3 changes Timeout bit from 1 to 0. This is the first differing output in record order."
+  },
+  {
+    "id": 808,
+    "lab": 78,
+    "ch": 28,
+    "skill": "Coverage",
+    "prompt": "Compare x = 0 with x = 3. How many records have equal outputs?",
+    "answer": 3,
+    "reason": "Count zeros in the differences [0, -1, -1, 0, -1, -1, -1, 0]."
+  },
+  {
+    "id": 809,
+    "lab": 78,
+    "ch": 28,
+    "skill": "Largest separation",
+    "prompt": "Compare x = 0 with x = 3. What is the largest absolute output difference?",
+    "answer": 1,
+    "reason": "Compare the magnitudes in [0, -1, -1, 0, -1, -1, -1, 0]."
+  },
+  {
+    "id": 810,
+    "lab": 78,
+    "ch": 28,
+    "skill": "Trace reading",
+    "prompt": "For Timeout bit at x = 0, give the earliest record at the maximum.",
+    "answer": 1,
+    "reason": "Outputs in order are [0, 1, 1, 0, 1, 1, 1, 0]. Count from zero."
+  },
+  {
+    "id": 811,
+    "lab": 78,
+    "ch": 28,
+    "skill": "Range",
+    "prompt": "For Timeout bit at x = 0, subtract the lowest value from the highest.",
+    "answer": 1,
+    "reason": "Outputs in order are [0, 1, 1, 0, 1, 1, 1, 0]."
+  },
+  {
+    "id": 812,
+    "lab": 78,
+    "ch": 28,
+    "skill": "Transitions",
+    "prompt": "For Timeout bit at x = 0, count changes between consecutive records.",
+    "answer": 4,
+    "reason": "Outputs in order are [0, 1, 1, 0, 1, 1, 1, 0]. Compare seven adjacent pairs."
+  },
+  {
+    "id": 813,
+    "lab": 78,
+    "ch": 28,
+    "skill": "Inverse problem",
+    "prompt": "At record 1, which smallest x yields the same output as x = 3?",
+    "answer": 1,
+    "reason": "In setting order the outputs are [1, 0, 0, 0, 0, 0, 0, 0]."
+  },
+  {
+    "id": 814,
+    "lab": 78,
+    "ch": 28,
+    "skill": "Ambiguity",
+    "prompt": "At record 1, how many settings give the output 1?",
+    "answer": 1,
+    "reason": "Across all settings the outputs are [1, 0, 0, 0, 0, 0, 0, 0]."
+  },
+  {
+    "id": 815,
+    "lab": 78,
+    "ch": 28,
+    "skill": "Reasoning",
+    "prompt": "Explain this result to someone who confuses the control with the stimulus. Compare x = 0 with x = 3. ",
+    "answer": null,
+    "reason": "At record 1, Heartbeat bit is 0 in both runs. Changing x from 0 to 3 changes Timeout bit from 1 to 0. This is the first differing output in record order."
+  },
+  {
+    "id": 816,
+    "lab": 78,
+    "ch": 28,
+    "skill": "Review",
+    "prompt": "Name a mistaken conclusion and design a counterexample for it.",
+    "answer": null,
+    "reason": "A gap equal to the allowance does not trigger a timeout. Cite a record and the rule it tests."
+  },
+  {
+    "id": 817,
+    "lab": 78,
+    "ch": 28,
+    "skill": "Investigation",
+    "prompt": "Distinguish allowances two and three using one record. Tell when the warning clears.",
+    "answer": null,
+    "reason": "Begin with age zero. A received one resets age to zero. Every absent tick adds one. Flag ages strictly greater than x. Submit two labeled settings and a boundary record. Check your conclusion against the complete sweep."
+  },
+  {
+    "id": 818,
+    "lab": 78,
+    "ch": 28,
+    "skill": "Oral defense",
+    "prompt": "What extra evidence would you request before using this result outside the classroom?",
+    "answer": null,
+    "reason": "A dropped link and a sleeping sender look identical here. Propose a measurement and a condition that would change your decision."
+  },
+  {
+    "id": 819,
+    "lab": 79,
+    "ch": 29,
+    "skill": "Prediction",
+    "prompt": "At x = 0, predict Durable records at record 1.",
+    "answer": 0,
+    "reason": "Read inputs through record 1. Tick there is 1. One record finishes at each odd tick. Include work at tick x. After x, hold the last durable count."
+  },
+  {
+    "id": 820,
+    "lab": 79,
+    "ch": 29,
+    "skill": "Prediction",
+    "prompt": "At x = 1, predict Durable records at record 1.",
+    "answer": 1,
+    "reason": "Read inputs through record 1. Tick there is 1. One record finishes at each odd tick. Include work at tick x. After x, hold the last durable count."
+  },
+  {
+    "id": 821,
+    "lab": 79,
+    "ch": 29,
+    "skill": "Prediction",
+    "prompt": "At x = 3, predict Durable records at record 5.",
+    "answer": 2,
+    "reason": "Read inputs through record 5. Tick there is 5. One record finishes at each odd tick. Include work at tick x. After x, hold the last durable count."
+  },
+  {
+    "id": 822,
+    "lab": 79,
+    "ch": 29,
+    "skill": "First difference",
+    "prompt": "Compare x = 0 with x = 1. Which record first gives different outputs?",
+    "answer": 1,
+    "reason": "At record 1, Tick is 1 in both runs. Changing x from 0 to 1 changes Durable records from 0 to 1. This is the first differing output in record order."
+  },
+  {
+    "id": 823,
+    "lab": 79,
+    "ch": 29,
+    "skill": "Direction",
+    "prompt": "Compare x = 0 with x = 1. Give the second output minus the first at record 1.",
+    "answer": 1,
+    "reason": "At record 1, Tick is 1 in both runs. Changing x from 0 to 1 changes Durable records from 0 to 1. This is the first differing output in record order."
+  },
+  {
+    "id": 824,
+    "lab": 79,
+    "ch": 29,
+    "skill": "Coverage",
+    "prompt": "Compare x = 0 with x = 1. How many records have equal outputs?",
+    "answer": 1,
+    "reason": "Count zeros in the differences [0, 1, 1, 1, 1, 1, 1, 1]."
+  },
+  {
+    "id": 825,
+    "lab": 79,
+    "ch": 29,
+    "skill": "Largest separation",
+    "prompt": "Compare x = 0 with x = 1. What is the largest absolute output difference?",
+    "answer": 1,
+    "reason": "Compare the magnitudes in [0, 1, 1, 1, 1, 1, 1, 1]."
+  },
+  {
+    "id": 826,
+    "lab": 79,
+    "ch": 29,
+    "skill": "Trace reading",
+    "prompt": "For Durable records at x = 0, give the earliest record at the maximum.",
+    "answer": 0,
+    "reason": "Outputs in order are [0, 0, 0, 0, 0, 0, 0, 0]. Count from zero."
+  },
+  {
+    "id": 827,
+    "lab": 79,
+    "ch": 29,
+    "skill": "Range",
+    "prompt": "For Durable records at x = 0, subtract the lowest value from the highest.",
+    "answer": 0,
+    "reason": "Outputs in order are [0, 0, 0, 0, 0, 0, 0, 0]."
+  },
+  {
+    "id": 828,
+    "lab": 79,
+    "ch": 29,
+    "skill": "Transitions",
+    "prompt": "For Durable records at x = 0, count changes between consecutive records.",
+    "answer": 0,
+    "reason": "Outputs in order are [0, 0, 0, 0, 0, 0, 0, 0]. Compare seven adjacent pairs."
+  },
+  {
+    "id": 829,
+    "lab": 79,
+    "ch": 29,
+    "skill": "Inverse problem",
+    "prompt": "At record 1, which smallest x yields the same output as x = 1?",
+    "answer": 1,
+    "reason": "In setting order the outputs are [0, 1, 1, 1, 1, 1, 1, 1]."
+  },
+  {
+    "id": 830,
+    "lab": 79,
+    "ch": 29,
+    "skill": "Ambiguity",
+    "prompt": "At record 1, how many settings give the output 0?",
+    "answer": 1,
+    "reason": "Across all settings the outputs are [0, 1, 1, 1, 1, 1, 1, 1]."
+  },
+  {
+    "id": 831,
+    "lab": 79,
+    "ch": 29,
+    "skill": "Reasoning",
+    "prompt": "Explain this result to someone who confuses the control with the stimulus. Compare x = 0 with x = 1. ",
+    "answer": null,
+    "reason": "At record 1, Tick is 1 in both runs. Changing x from 0 to 1 changes Durable records from 0 to 1. This is the first differing output in record order."
+  },
+  {
+    "id": 832,
+    "lab": 79,
+    "ch": 29,
+    "skill": "Review",
+    "prompt": "Name a mistaken conclusion and design a counterexample for it.",
+    "answer": null,
+    "reason": "Starting the next record does not make it durable. Cite a record and the rule it tests."
+  },
+  {
+    "id": 833,
+    "lab": 79,
+    "ch": 29,
+    "skill": "Investigation",
+    "prompt": "Find two cuts with equal durable count but different work in progress.",
+    "answer": null,
+    "reason": "One record finishes at each odd tick. Include work at tick x. After x, hold the last durable count. Submit two labeled settings and a boundary record. Check your conclusion against the complete sweep."
+  },
+  {
+    "id": 834,
+    "lab": 79,
+    "ch": 29,
+    "skill": "Oral defense",
+    "prompt": "What extra evidence would you request before using this result outside the classroom?",
+    "answer": null,
+    "reason": "Each completed record is assumed to commit atomically. Propose a measurement and a condition that would change your decision."
+  },
+  {
+    "id": 835,
+    "lab": 80,
+    "ch": 29,
+    "skill": "Prediction",
+    "prompt": "At x = 0, predict Service bit at record 2.",
+    "answer": 1,
+    "reason": "Read inputs through record 2. Tick there is 2. The primary serves ticks before 2. The backup begins at tick 2 + x. Output one when either controller serves."
+  },
+  {
+    "id": 836,
+    "lab": 80,
+    "ch": 29,
+    "skill": "Prediction",
+    "prompt": "At x = 6, predict Service bit at record 2.",
+    "answer": 0,
+    "reason": "Read inputs through record 2. Tick there is 2. The primary serves ticks before 2. The backup begins at tick 2 + x. Output one when either controller serves."
+  },
+  {
+    "id": 837,
+    "lab": 80,
+    "ch": 29,
+    "skill": "Prediction",
+    "prompt": "At x = 3, predict Service bit at record 6.",
+    "answer": 1,
+    "reason": "Read inputs through record 6. Tick there is 6. The primary serves ticks before 2. The backup begins at tick 2 + x. Output one when either controller serves."
+  },
+  {
+    "id": 838,
+    "lab": 80,
+    "ch": 29,
+    "skill": "First difference",
+    "prompt": "Compare x = 0 with x = 6. Which record first gives different outputs?",
+    "answer": 2,
+    "reason": "At record 2, Tick is 2 in both runs. Changing x from 0 to 6 changes Service bit from 1 to 0. This is the first differing output in record order."
+  },
+  {
+    "id": 839,
+    "lab": 80,
+    "ch": 29,
+    "skill": "Direction",
+    "prompt": "Compare x = 0 with x = 6. Give the second output minus the first at record 2.",
+    "answer": -1,
+    "reason": "At record 2, Tick is 2 in both runs. Changing x from 0 to 6 changes Service bit from 1 to 0. This is the first differing output in record order."
+  },
+  {
+    "id": 840,
+    "lab": 80,
+    "ch": 29,
+    "skill": "Coverage",
+    "prompt": "Compare x = 0 with x = 6. How many records have equal outputs?",
+    "answer": 2,
+    "reason": "Count zeros in the differences [0, 0, -1, -1, -1, -1, -1, -1]."
+  },
+  {
+    "id": 841,
+    "lab": 80,
+    "ch": 29,
+    "skill": "Largest separation",
+    "prompt": "Compare x = 0 with x = 6. What is the largest absolute output difference?",
+    "answer": 1,
+    "reason": "Compare the magnitudes in [0, 0, -1, -1, -1, -1, -1, -1]."
+  },
+  {
+    "id": 842,
+    "lab": 80,
+    "ch": 29,
+    "skill": "Trace reading",
+    "prompt": "For Service bit at x = 0, give the earliest record at the maximum.",
+    "answer": 0,
+    "reason": "Outputs in order are [1, 1, 1, 1, 1, 1, 1, 1]. Count from zero."
+  },
+  {
+    "id": 843,
+    "lab": 80,
+    "ch": 29,
+    "skill": "Range",
+    "prompt": "For Service bit at x = 0, subtract the lowest value from the highest.",
+    "answer": 0,
+    "reason": "Outputs in order are [1, 1, 1, 1, 1, 1, 1, 1]."
+  },
+  {
+    "id": 844,
+    "lab": 80,
+    "ch": 29,
+    "skill": "Transitions",
+    "prompt": "For Service bit at x = 0, count changes between consecutive records.",
+    "answer": 0,
+    "reason": "Outputs in order are [1, 1, 1, 1, 1, 1, 1, 1]. Compare seven adjacent pairs."
+  },
+  {
+    "id": 845,
+    "lab": 80,
+    "ch": 29,
+    "skill": "Inverse problem",
+    "prompt": "At record 2, which smallest x yields the same output as x = 6?",
+    "answer": 1,
+    "reason": "In setting order the outputs are [1, 0, 0, 0, 0, 0, 0, 0]."
+  },
+  {
+    "id": 846,
+    "lab": 80,
+    "ch": 29,
+    "skill": "Ambiguity",
+    "prompt": "At record 2, how many settings give the output 1?",
+    "answer": 1,
+    "reason": "Across all settings the outputs are [1, 0, 0, 0, 0, 0, 0, 0]."
+  },
+  {
+    "id": 847,
+    "lab": 80,
+    "ch": 29,
+    "skill": "Reasoning",
+    "prompt": "Explain this result to someone who confuses the control with the stimulus. Compare x = 0 with x = 6. ",
+    "answer": null,
+    "reason": "At record 2, Tick is 2 in both runs. Changing x from 0 to 6 changes Service bit from 1 to 0. This is the first differing output in record order."
+  },
+  {
+    "id": 848,
+    "lab": 80,
+    "ch": 29,
+    "skill": "Review",
+    "prompt": "Name a mistaken conclusion and design a counterexample for it.",
+    "answer": null,
+    "reason": "An eight-tick observation can end before handover. Cite a record and the rule it tests."
+  },
+  {
+    "id": 849,
+    "lab": 80,
+    "ch": 29,
+    "skill": "Investigation",
+    "prompt": "Find the longest delay that still shows recovery here. Distinguish it from a later recovery.",
+    "answer": null,
+    "reason": "The primary serves ticks before 2. The backup begins at tick 2 + x. Output one when either controller serves. Submit two labeled settings and a boundary record. Check your conclusion against the complete sweep."
+  },
+  {
+    "id": 850,
+    "lab": 80,
+    "ch": 29,
+    "skill": "Oral defense",
+    "prompt": "What extra evidence would you request before using this result outside the classroom?",
+    "answer": null,
+    "reason": "No common power failure is modeled. Propose a measurement and a condition that would change your decision."
+  },
+  {
+    "id": 851,
+    "lab": 81,
+    "ch": 29,
+    "skill": "Prediction",
+    "prompt": "At x = 0, predict Reset bit at record 1.",
+    "answer": 1,
+    "reason": "Read inputs through record 1. Task duration there is 2. Timeout occurs for durations strictly longer than x + 1 ticks. Each task begins with a fresh timer."
+  },
+  {
+    "id": 852,
+    "lab": 81,
+    "ch": 29,
+    "skill": "Prediction",
+    "prompt": "At x = 7, predict Reset bit at record 1.",
+    "answer": 0,
+    "reason": "Read inputs through record 1. Task duration there is 2. Timeout occurs for durations strictly longer than x + 1 ticks. Each task begins with a fresh timer."
+  },
+  {
+    "id": 853,
+    "lab": 81,
+    "ch": 29,
+    "skill": "Prediction",
+    "prompt": "At x = 3, predict Reset bit at record 5.",
+    "answer": 1,
+    "reason": "Read inputs through record 5. Task duration there is 6. Timeout occurs for durations strictly longer than x + 1 ticks. Each task begins with a fresh timer."
+  },
+  {
+    "id": 854,
+    "lab": 81,
+    "ch": 29,
+    "skill": "First difference",
+    "prompt": "Compare x = 0 with x = 7. Which record first gives different outputs?",
+    "answer": 1,
+    "reason": "At record 1, Task duration is 2 in both runs. Changing x from 0 to 7 changes Reset bit from 1 to 0. This is the first differing output in record order."
+  },
+  {
+    "id": 855,
+    "lab": 81,
+    "ch": 29,
+    "skill": "Direction",
+    "prompt": "Compare x = 0 with x = 7. Give the second output minus the first at record 1.",
+    "answer": -1,
+    "reason": "At record 1, Task duration is 2 in both runs. Changing x from 0 to 7 changes Reset bit from 1 to 0. This is the first differing output in record order."
+  },
+  {
+    "id": 856,
+    "lab": 81,
+    "ch": 29,
+    "skill": "Coverage",
+    "prompt": "Compare x = 0 with x = 7. How many records have equal outputs?",
+    "answer": 1,
+    "reason": "Count zeros in the differences [0, -1, -1, -1, -1, -1, -1, -1]."
+  },
+  {
+    "id": 857,
+    "lab": 81,
+    "ch": 29,
+    "skill": "Largest separation",
+    "prompt": "Compare x = 0 with x = 7. What is the largest absolute output difference?",
+    "answer": 1,
+    "reason": "Compare the magnitudes in [0, -1, -1, -1, -1, -1, -1, -1]."
+  },
+  {
+    "id": 858,
+    "lab": 81,
+    "ch": 29,
+    "skill": "Trace reading",
+    "prompt": "For Reset bit at x = 0, give the earliest record at the maximum.",
+    "answer": 1,
+    "reason": "Outputs in order are [0, 1, 1, 1, 1, 1, 1, 1]. Count from zero."
+  },
+  {
+    "id": 859,
+    "lab": 81,
+    "ch": 29,
+    "skill": "Range",
+    "prompt": "For Reset bit at x = 0, subtract the lowest value from the highest.",
+    "answer": 1,
+    "reason": "Outputs in order are [0, 1, 1, 1, 1, 1, 1, 1]."
+  },
+  {
+    "id": 860,
+    "lab": 81,
+    "ch": 29,
+    "skill": "Transitions",
+    "prompt": "For Reset bit at x = 0, count changes between consecutive records.",
+    "answer": 1,
+    "reason": "Outputs in order are [0, 1, 1, 1, 1, 1, 1, 1]. Compare seven adjacent pairs."
+  },
+  {
+    "id": 861,
+    "lab": 81,
+    "ch": 29,
+    "skill": "Inverse problem",
+    "prompt": "At record 1, which smallest x yields the same output as x = 7?",
+    "answer": 1,
+    "reason": "In setting order the outputs are [1, 0, 0, 0, 0, 0, 0, 0]."
+  },
+  {
+    "id": 862,
+    "lab": 81,
+    "ch": 29,
+    "skill": "Ambiguity",
+    "prompt": "At record 1, how many settings give the output 1?",
+    "answer": 1,
+    "reason": "Across all settings the outputs are [1, 0, 0, 0, 0, 0, 0, 0]."
+  },
+  {
+    "id": 863,
+    "lab": 81,
+    "ch": 29,
+    "skill": "Reasoning",
+    "prompt": "Explain this result to someone who confuses the control with the stimulus. Compare x = 0 with x = 7. ",
+    "answer": null,
+    "reason": "At record 1, Task duration is 2 in both runs. Changing x from 0 to 7 changes Reset bit from 1 to 0. This is the first differing output in record order."
+  },
+  {
+    "id": 864,
+    "lab": 81,
+    "ch": 29,
+    "skill": "Review",
+    "prompt": "Name a mistaken conclusion and design a counterexample for it.",
+    "answer": null,
+    "reason": "Equality is an on-time finish under this convention. Cite a record and the rule it tests."
+  },
+  {
+    "id": 865,
+    "lab": 81,
+    "ch": 29,
+    "skill": "Investigation",
+    "prompt": "Which shortest timeout admits a five-tick task but resets on six?",
+    "answer": null,
+    "reason": "Timeout occurs for durations strictly longer than x + 1 ticks. Each task begins with a fresh timer. Submit two labeled settings and a boundary record. Check your conclusion against the complete sweep."
+  },
+  {
+    "id": 866,
+    "lab": 81,
+    "ch": 29,
+    "skill": "Oral defense",
+    "prompt": "What extra evidence would you request before using this result outside the classroom?",
+    "answer": null,
+    "reason": "A real watchdog has clock variation and servicing behavior. Propose a measurement and a condition that would change your decision."
+  },
+  {
+    "id": 867,
+    "lab": 82,
+    "ch": 29,
+    "skill": "Prediction",
+    "prompt": "At x = 0, predict Disagree bit at record 0.",
+    "answer": 1,
+    "reason": "Read inputs through record 0. Probe B code there is 0. Probe A reads four. Compare the absolute difference from probe B with x. Raise a flag only for a larger difference."
+  },
+  {
+    "id": 868,
+    "lab": 82,
+    "ch": 29,
+    "skill": "Prediction",
+    "prompt": "At x = 4, predict Disagree bit at record 0.",
+    "answer": 0,
+    "reason": "Read inputs through record 0. Probe B code there is 0. Probe A reads four. Compare the absolute difference from probe B with x. Raise a flag only for a larger difference."
+  },
+  {
+    "id": 869,
+    "lab": 82,
+    "ch": 29,
+    "skill": "Prediction",
+    "prompt": "At x = 3, predict Disagree bit at record 4.",
+    "answer": 0,
+    "reason": "Read inputs through record 4. Probe B code there is 4. Probe A reads four. Compare the absolute difference from probe B with x. Raise a flag only for a larger difference."
+  },
+  {
+    "id": 870,
+    "lab": 82,
+    "ch": 29,
+    "skill": "First difference",
+    "prompt": "Compare x = 0 with x = 4. Which record first gives different outputs?",
+    "answer": 0,
+    "reason": "At record 0, Probe B code is 0 in both runs. Changing x from 0 to 4 changes Disagree bit from 1 to 0. This is the first differing output in record order."
+  },
+  {
+    "id": 871,
+    "lab": 82,
+    "ch": 29,
+    "skill": "Direction",
+    "prompt": "Compare x = 0 with x = 4. Give the second output minus the first at record 0.",
+    "answer": -1,
+    "reason": "At record 0, Probe B code is 0 in both runs. Changing x from 0 to 4 changes Disagree bit from 1 to 0. This is the first differing output in record order."
+  },
+  {
+    "id": 872,
+    "lab": 82,
+    "ch": 29,
+    "skill": "Coverage",
+    "prompt": "Compare x = 0 with x = 4. How many records have equal outputs?",
+    "answer": 1,
+    "reason": "Count zeros in the differences [-1, -1, -1, -1, 0, -1, -1, -1]."
+  },
+  {
+    "id": 873,
+    "lab": 82,
+    "ch": 29,
+    "skill": "Largest separation",
+    "prompt": "Compare x = 0 with x = 4. What is the largest absolute output difference?",
+    "answer": 1,
+    "reason": "Compare the magnitudes in [-1, -1, -1, -1, 0, -1, -1, -1]."
+  },
+  {
+    "id": 874,
+    "lab": 82,
+    "ch": 29,
+    "skill": "Trace reading",
+    "prompt": "For Disagree bit at x = 0, give the earliest record at the maximum.",
+    "answer": 0,
+    "reason": "Outputs in order are [1, 1, 1, 1, 0, 1, 1, 1]. Count from zero."
+  },
+  {
+    "id": 875,
+    "lab": 82,
+    "ch": 29,
+    "skill": "Range",
+    "prompt": "For Disagree bit at x = 0, subtract the lowest value from the highest.",
+    "answer": 1,
+    "reason": "Outputs in order are [1, 1, 1, 1, 0, 1, 1, 1]."
+  },
+  {
+    "id": 876,
+    "lab": 82,
+    "ch": 29,
+    "skill": "Transitions",
+    "prompt": "For Disagree bit at x = 0, count changes between consecutive records.",
+    "answer": 2,
+    "reason": "Outputs in order are [1, 1, 1, 1, 0, 1, 1, 1]. Compare seven adjacent pairs."
+  },
+  {
+    "id": 877,
+    "lab": 82,
+    "ch": 29,
+    "skill": "Inverse problem",
+    "prompt": "At record 0, which smallest x yields the same output as x = 4?",
+    "answer": 4,
+    "reason": "In setting order the outputs are [1, 1, 1, 1, 0, 0, 0, 0]."
+  },
+  {
+    "id": 878,
+    "lab": 82,
+    "ch": 29,
+    "skill": "Ambiguity",
+    "prompt": "At record 0, how many settings give the output 1?",
+    "answer": 4,
+    "reason": "Across all settings the outputs are [1, 1, 1, 1, 0, 0, 0, 0]."
+  },
+  {
+    "id": 879,
+    "lab": 82,
+    "ch": 29,
+    "skill": "Reasoning",
+    "prompt": "Explain this result to someone who confuses the control with the stimulus. Compare x = 0 with x = 4. ",
+    "answer": null,
+    "reason": "At record 0, Probe B code is 0 in both runs. Changing x from 0 to 4 changes Disagree bit from 1 to 0. This is the first differing output in record order."
+  },
+  {
+    "id": 880,
+    "lab": 82,
+    "ch": 29,
+    "skill": "Review",
+    "prompt": "Name a mistaken conclusion and design a counterexample for it.",
+    "answer": null,
+    "reason": "Agreement within tolerance gives no information about a shared bias. Cite a record and the rule it tests."
+  },
+  {
+    "id": 881,
+    "lab": 82,
+    "ch": 29,
+    "skill": "Investigation",
+    "prompt": "Choose the smallest tolerance accepting both 3 and 5. What happens at 6?",
+    "answer": null,
+    "reason": "Probe A reads four. Compare the absolute difference from probe B with x. Raise a flag only for a larger difference. Submit two labeled settings and a boundary record. Check your conclusion against the complete sweep."
+  },
+  {
+    "id": 882,
+    "lab": 82,
+    "ch": 29,
+    "skill": "Oral defense",
+    "prompt": "What extra evidence would you request before using this result outside the classroom?",
+    "answer": null,
+    "reason": "Neither probe is a reference standard. Propose a measurement and a condition that would change your decision."
+  },
+  {
+    "id": 883,
+    "lab": 83,
+    "ch": 29,
+    "skill": "Prediction",
+    "prompt": "At x = 0, predict Voted bit at record 0.",
+    "answer": 0,
+    "reason": "Read inputs through record 0. Reference bit there is 0. Weights 4, 2 and 1 invert the corresponding channel. Report one when at least two resulting channels are one."
+  },
+  {
+    "id": 884,
+    "lab": 83,
+    "ch": 29,
+    "skill": "Prediction",
+    "prompt": "At x = 3, predict Voted bit at record 0.",
+    "answer": 1,
+    "reason": "Read inputs through record 0. Reference bit there is 0. Weights 4, 2 and 1 invert the corresponding channel. Report one when at least two resulting channels are one."
+  },
+  {
+    "id": 885,
+    "lab": 83,
+    "ch": 29,
+    "skill": "Prediction",
+    "prompt": "At x = 3, predict Voted bit at record 4.",
+    "answer": 1,
+    "reason": "Read inputs through record 4. Reference bit there is 0. Weights 4, 2 and 1 invert the corresponding channel. Report one when at least two resulting channels are one."
+  },
+  {
+    "id": 886,
+    "lab": 83,
+    "ch": 29,
+    "skill": "First difference",
+    "prompt": "Compare x = 0 with x = 3. Which record first gives different outputs?",
+    "answer": 0,
+    "reason": "At record 0, Reference bit is 0 in both runs. Changing x from 0 to 3 changes Voted bit from 0 to 1. This is the first differing output in record order."
+  },
+  {
+    "id": 887,
+    "lab": 83,
+    "ch": 29,
+    "skill": "Direction",
+    "prompt": "Compare x = 0 with x = 3. Give the second output minus the first at record 0.",
+    "answer": 1,
+    "reason": "At record 0, Reference bit is 0 in both runs. Changing x from 0 to 3 changes Voted bit from 0 to 1. This is the first differing output in record order."
+  },
+  {
+    "id": 888,
+    "lab": 83,
+    "ch": 29,
+    "skill": "Coverage",
+    "prompt": "Compare x = 0 with x = 3. How many records have equal outputs?",
+    "answer": 0,
+    "reason": "Count zeros in the differences [1, -1, 1, -1, 1, -1, 1, -1]."
+  },
+  {
+    "id": 889,
+    "lab": 83,
+    "ch": 29,
+    "skill": "Largest separation",
+    "prompt": "Compare x = 0 with x = 3. What is the largest absolute output difference?",
+    "answer": 1,
+    "reason": "Compare the magnitudes in [1, -1, 1, -1, 1, -1, 1, -1]."
+  },
+  {
+    "id": 890,
+    "lab": 83,
+    "ch": 29,
+    "skill": "Trace reading",
+    "prompt": "For Voted bit at x = 0, give the earliest record at the maximum.",
+    "answer": 1,
+    "reason": "Outputs in order are [0, 1, 0, 1, 0, 1, 0, 1]. Count from zero."
+  },
+  {
+    "id": 891,
+    "lab": 83,
+    "ch": 29,
+    "skill": "Range",
+    "prompt": "For Voted bit at x = 0, subtract the lowest value from the highest.",
+    "answer": 1,
+    "reason": "Outputs in order are [0, 1, 0, 1, 0, 1, 0, 1]."
+  },
+  {
+    "id": 892,
+    "lab": 83,
+    "ch": 29,
+    "skill": "Transitions",
+    "prompt": "For Voted bit at x = 0, count changes between consecutive records.",
+    "answer": 7,
+    "reason": "Outputs in order are [0, 1, 0, 1, 0, 1, 0, 1]. Compare seven adjacent pairs."
+  },
+  {
+    "id": 893,
+    "lab": 83,
+    "ch": 29,
+    "skill": "Inverse problem",
+    "prompt": "At record 0, which smallest x yields the same output as x = 3?",
+    "answer": 3,
+    "reason": "In setting order the outputs are [0, 0, 0, 1, 0, 1, 1, 1]."
+  },
+  {
+    "id": 894,
+    "lab": 83,
+    "ch": 29,
+    "skill": "Ambiguity",
+    "prompt": "At record 0, how many settings give the output 0?",
+    "answer": 4,
+    "reason": "Across all settings the outputs are [0, 0, 0, 1, 0, 1, 1, 1]."
+  },
+  {
+    "id": 895,
+    "lab": 83,
+    "ch": 29,
+    "skill": "Reasoning",
+    "prompt": "Explain this result to someone who confuses the control with the stimulus. Compare x = 0 with x = 3. ",
+    "answer": null,
+    "reason": "At record 0, Reference bit is 0 in both runs. Changing x from 0 to 3 changes Voted bit from 0 to 1. This is the first differing output in record order."
+  },
+  {
+    "id": 896,
+    "lab": 83,
+    "ch": 29,
+    "skill": "Review",
+    "prompt": "Name a mistaken conclusion and design a counterexample for it.",
+    "answer": null,
+    "reason": "Three unanimous channels can agree on a wrong result. Cite a record and the rule it tests."
+  },
+  {
+    "id": 897,
+    "lab": 83,
+    "ch": 29,
+    "skill": "Investigation",
+    "prompt": "Compare masks 1, 3 and 7. In which case can unanimity be misleading?",
+    "answer": null,
+    "reason": "Weights 4, 2 and 1 invert the corresponding channel. Report one when at least two resulting channels are one. Submit two labeled settings and a boundary record. Check your conclusion against the complete sweep."
+  },
+  {
+    "id": 898,
+    "lab": 83,
+    "ch": 29,
+    "skill": "Oral defense",
+    "prompt": "What extra evidence would you request before using this result outside the classroom?",
+    "answer": null,
+    "reason": "The chosen inversion mask persists for the full frame. Propose a measurement and a condition that would change your decision."
+  },
+  {
+    "id": 899,
+    "lab": 84,
+    "ch": 29,
+    "skill": "Prediction",
+    "prompt": "At x = 0, predict Energy left at record 0.",
+    "answer": 6,
+    "reason": "Read inputs through record 0. Attempts there is 1. Begin with 8 + x units and spend two per attempt. A negative balance is an unmet requirement."
+  },
+  {
+    "id": 900,
+    "lab": 84,
+    "ch": 29,
+    "skill": "Prediction",
+    "prompt": "At x = 1, predict Energy left at record 0.",
+    "answer": 7,
+    "reason": "Read inputs through record 0. Attempts there is 1. Begin with 8 + x units and spend two per attempt. A negative balance is an unmet requirement."
+  },
+  {
+    "id": 901,
+    "lab": 84,
+    "ch": 29,
+    "skill": "Prediction",
+    "prompt": "At x = 3, predict Energy left at record 4.",
+    "answer": 1,
+    "reason": "Read inputs through record 4. Attempts there is 5. Begin with 8 + x units and spend two per attempt. A negative balance is an unmet requirement."
+  },
+  {
+    "id": 902,
+    "lab": 84,
+    "ch": 29,
+    "skill": "First difference",
+    "prompt": "Compare x = 0 with x = 1. Which record first gives different outputs?",
+    "answer": 0,
+    "reason": "At record 0, Attempts is 1 in both runs. Changing x from 0 to 1 changes Energy left from 6 to 7. This is the first differing output in record order."
+  },
+  {
+    "id": 903,
+    "lab": 84,
+    "ch": 29,
+    "skill": "Direction",
+    "prompt": "Compare x = 0 with x = 1. Give the second output minus the first at record 0.",
+    "answer": 1,
+    "reason": "At record 0, Attempts is 1 in both runs. Changing x from 0 to 1 changes Energy left from 6 to 7. This is the first differing output in record order."
+  },
+  {
+    "id": 904,
+    "lab": 84,
+    "ch": 29,
+    "skill": "Coverage",
+    "prompt": "Compare x = 0 with x = 1. How many records have equal outputs?",
+    "answer": 0,
+    "reason": "Count zeros in the differences [1, 1, 1, 1, 1, 1, 1, 1]."
+  },
+  {
+    "id": 905,
+    "lab": 84,
+    "ch": 29,
+    "skill": "Largest separation",
+    "prompt": "Compare x = 0 with x = 1. What is the largest absolute output difference?",
+    "answer": 1,
+    "reason": "Compare the magnitudes in [1, 1, 1, 1, 1, 1, 1, 1]."
+  },
+  {
+    "id": 906,
+    "lab": 84,
+    "ch": 29,
+    "skill": "Trace reading",
+    "prompt": "For Energy left at x = 0, give the earliest record at the maximum.",
+    "answer": 0,
+    "reason": "Outputs in order are [6, 4, 2, 0, -2, -4, -6, -8]. Count from zero."
+  },
+  {
+    "id": 907,
+    "lab": 84,
+    "ch": 29,
+    "skill": "Range",
+    "prompt": "For Energy left at x = 0, subtract the lowest value from the highest.",
+    "answer": 14,
+    "reason": "Outputs in order are [6, 4, 2, 0, -2, -4, -6, -8]."
+  },
+  {
+    "id": 908,
+    "lab": 84,
+    "ch": 29,
+    "skill": "Transitions",
+    "prompt": "For Energy left at x = 0, count changes between consecutive records.",
+    "answer": 7,
+    "reason": "Outputs in order are [6, 4, 2, 0, -2, -4, -6, -8]. Compare seven adjacent pairs."
+  },
+  {
+    "id": 909,
+    "lab": 84,
+    "ch": 29,
+    "skill": "Inverse problem",
+    "prompt": "At record 0, which smallest x yields the same output as x = 1?",
+    "answer": 1,
+    "reason": "In setting order the outputs are [6, 7, 8, 9, 10, 11, 12, 13]."
+  },
+  {
+    "id": 910,
+    "lab": 84,
+    "ch": 29,
+    "skill": "Ambiguity",
+    "prompt": "At record 0, how many settings give the output 6?",
+    "answer": 1,
+    "reason": "Across all settings the outputs are [6, 7, 8, 9, 10, 11, 12, 13]."
+  },
+  {
+    "id": 911,
+    "lab": 84,
+    "ch": 29,
+    "skill": "Reasoning",
+    "prompt": "Explain this result to someone who confuses the control with the stimulus. Compare x = 0 with x = 1. ",
+    "answer": null,
+    "reason": "At record 0, Attempts is 1 in both runs. Changing x from 0 to 1 changes Energy left from 6 to 7. This is the first differing output in record order."
+  },
+  {
+    "id": 912,
+    "lab": 84,
+    "ch": 29,
+    "skill": "Review",
+    "prompt": "Name a mistaken conclusion and design a counterexample for it.",
+    "answer": null,
+    "reason": "An unsuccessful attempt costs energy too. Cite a record and the rule it tests."
+  },
+  {
+    "id": 913,
+    "lab": 84,
+    "ch": 29,
+    "skill": "Investigation",
+    "prompt": "At x = 3, determine the last feasible attempt and the first infeasible one.",
+    "answer": null,
+    "reason": "Begin with 8 + x units and spend two per attempt. A negative balance is an unmet requirement. Submit two labeled settings and a boundary record. Check your conclusion against the complete sweep."
+  },
+  {
+    "id": 914,
+    "lab": 84,
+    "ch": 29,
+    "skill": "Oral defense",
+    "prompt": "What extra evidence would you request before using this result outside the classroom?",
+    "answer": null,
+    "reason": "The budget excludes sleep current and battery aging. Propose a measurement and a condition that would change your decision."
+  },
+  {
+    "id": 915,
+    "lab": 85,
+    "ch": 30,
+    "skill": "Prediction",
+    "prompt": "At x = 0, predict Covered bit at record 1.",
+    "answer": 0,
+    "reason": "Read inputs through record 1. Input class there is 1. Test classes zero through x inclusive. Each row denotes one class. Return one if the class was visited."
+  },
+  {
+    "id": 916,
+    "lab": 85,
+    "ch": 30,
+    "skill": "Prediction",
+    "prompt": "At x = 7, predict Covered bit at record 1.",
+    "answer": 1,
+    "reason": "Read inputs through record 1. Input class there is 1. Test classes zero through x inclusive. Each row denotes one class. Return one if the class was visited."
+  },
+  {
+    "id": 917,
+    "lab": 85,
+    "ch": 30,
+    "skill": "Prediction",
+    "prompt": "At x = 3, predict Covered bit at record 5.",
+    "answer": 0,
+    "reason": "Read inputs through record 5. Input class there is 5. Test classes zero through x inclusive. Each row denotes one class. Return one if the class was visited."
+  },
+  {
+    "id": 918,
+    "lab": 85,
+    "ch": 30,
+    "skill": "First difference",
+    "prompt": "Compare x = 0 with x = 7. Which record first gives different outputs?",
+    "answer": 1,
+    "reason": "At record 1, Input class is 1 in both runs. Changing x from 0 to 7 changes Covered bit from 0 to 1. This is the first differing output in record order."
+  },
+  {
+    "id": 919,
+    "lab": 85,
+    "ch": 30,
+    "skill": "Direction",
+    "prompt": "Compare x = 0 with x = 7. Give the second output minus the first at record 1.",
+    "answer": 1,
+    "reason": "At record 1, Input class is 1 in both runs. Changing x from 0 to 7 changes Covered bit from 0 to 1. This is the first differing output in record order."
+  },
+  {
+    "id": 920,
+    "lab": 85,
+    "ch": 30,
+    "skill": "Coverage",
+    "prompt": "Compare x = 0 with x = 7. How many records have equal outputs?",
+    "answer": 1,
+    "reason": "Count zeros in the differences [0, 1, 1, 1, 1, 1, 1, 1]."
+  },
+  {
+    "id": 921,
+    "lab": 85,
+    "ch": 30,
+    "skill": "Largest separation",
+    "prompt": "Compare x = 0 with x = 7. What is the largest absolute output difference?",
+    "answer": 1,
+    "reason": "Compare the magnitudes in [0, 1, 1, 1, 1, 1, 1, 1]."
+  },
+  {
+    "id": 922,
+    "lab": 85,
+    "ch": 30,
+    "skill": "Trace reading",
+    "prompt": "For Covered bit at x = 0, give the earliest record at the maximum.",
+    "answer": 0,
+    "reason": "Outputs in order are [1, 0, 0, 0, 0, 0, 0, 0]. Count from zero."
+  },
+  {
+    "id": 923,
+    "lab": 85,
+    "ch": 30,
+    "skill": "Range",
+    "prompt": "For Covered bit at x = 0, subtract the lowest value from the highest.",
+    "answer": 1,
+    "reason": "Outputs in order are [1, 0, 0, 0, 0, 0, 0, 0]."
+  },
+  {
+    "id": 924,
+    "lab": 85,
+    "ch": 30,
+    "skill": "Transitions",
+    "prompt": "For Covered bit at x = 0, count changes between consecutive records.",
+    "answer": 1,
+    "reason": "Outputs in order are [1, 0, 0, 0, 0, 0, 0, 0]. Compare seven adjacent pairs."
+  },
+  {
+    "id": 925,
+    "lab": 85,
+    "ch": 30,
+    "skill": "Inverse problem",
+    "prompt": "At record 1, which smallest x yields the same output as x = 7?",
+    "answer": 1,
+    "reason": "In setting order the outputs are [0, 1, 1, 1, 1, 1, 1, 1]."
+  },
+  {
+    "id": 926,
+    "lab": 85,
+    "ch": 30,
+    "skill": "Ambiguity",
+    "prompt": "At record 1, how many settings give the output 0?",
+    "answer": 1,
+    "reason": "Across all settings the outputs are [0, 1, 1, 1, 1, 1, 1, 1]."
+  },
+  {
+    "id": 927,
+    "lab": 85,
+    "ch": 30,
+    "skill": "Reasoning",
+    "prompt": "Explain this result to someone who confuses the control with the stimulus. Compare x = 0 with x = 7. ",
+    "answer": null,
+    "reason": "At record 1, Input class is 1 in both runs. Changing x from 0 to 7 changes Covered bit from 0 to 1. This is the first differing output in record order."
+  },
+  {
+    "id": 928,
+    "lab": 85,
+    "ch": 30,
+    "skill": "Review",
+    "prompt": "Name a mistaken conclusion and design a counterexample for it.",
+    "answer": null,
+    "reason": "A green result for every executed test says nothing about the omitted classes. Cite a record and the rule it tests."
+  },
+  {
+    "id": 929,
+    "lab": 85,
+    "ch": 30,
+    "skill": "Investigation",
+    "prompt": "If class 6 is essential, find the shortest prefix that covers it. Name a remaining blind spot.",
+    "answer": null,
+    "reason": "Test classes zero through x inclusive. Each row denotes one class. Return one if the class was visited. Submit two labeled settings and a boundary record. Check your conclusion against the complete sweep."
+  },
+  {
+    "id": 930,
+    "lab": 85,
+    "ch": 30,
+    "skill": "Oral defense",
+    "prompt": "What extra evidence would you request before using this result outside the classroom?",
+    "answer": null,
+    "reason": "Coverage of an input class does not establish output correctness. Propose a measurement and a condition that would change your decision."
+  },
+  {
+    "id": 931,
+    "lab": 86,
+    "ch": 30,
+    "skill": "Prediction",
+    "prompt": "At x = 0, predict Slack (min) at record 0.",
+    "answer": 11,
+    "reason": "Read inputs through record 0. Work duration (min) there is 1. The window ends at minute twelve. Deduct the start minute and the operation duration from twelve."
+  },
+  {
+    "id": 932,
+    "lab": 86,
+    "ch": 30,
+    "skill": "Prediction",
+    "prompt": "At x = 1, predict Slack (min) at record 0.",
+    "answer": 10,
+    "reason": "Read inputs through record 0. Work duration (min) there is 1. The window ends at minute twelve. Deduct the start minute and the operation duration from twelve."
+  },
+  {
+    "id": 933,
+    "lab": 86,
+    "ch": 30,
+    "skill": "Prediction",
+    "prompt": "At x = 3, predict Slack (min) at record 4.",
+    "answer": 4,
+    "reason": "Read inputs through record 4. Work duration (min) there is 5. The window ends at minute twelve. Deduct the start minute and the operation duration from twelve."
+  },
+  {
+    "id": 934,
+    "lab": 86,
+    "ch": 30,
+    "skill": "First difference",
+    "prompt": "Compare x = 0 with x = 1. Which record first gives different outputs?",
+    "answer": 0,
+    "reason": "At record 0, Work duration (min) is 1 in both runs. Changing x from 0 to 1 changes Slack (min) from 11 to 10. This is the first differing output in record order."
+  },
+  {
+    "id": 935,
+    "lab": 86,
+    "ch": 30,
+    "skill": "Direction",
+    "prompt": "Compare x = 0 with x = 1. Give the second output minus the first at record 0.",
+    "answer": -1,
+    "reason": "At record 0, Work duration (min) is 1 in both runs. Changing x from 0 to 1 changes Slack (min) from 11 to 10. This is the first differing output in record order."
+  },
+  {
+    "id": 936,
+    "lab": 86,
+    "ch": 30,
+    "skill": "Coverage",
+    "prompt": "Compare x = 0 with x = 1. How many records have equal outputs?",
+    "answer": 0,
+    "reason": "Count zeros in the differences [-1, -1, -1, -1, -1, -1, -1, -1]."
+  },
+  {
+    "id": 937,
+    "lab": 86,
+    "ch": 30,
+    "skill": "Largest separation",
+    "prompt": "Compare x = 0 with x = 1. What is the largest absolute output difference?",
+    "answer": 1,
+    "reason": "Compare the magnitudes in [-1, -1, -1, -1, -1, -1, -1, -1]."
+  },
+  {
+    "id": 938,
+    "lab": 86,
+    "ch": 30,
+    "skill": "Trace reading",
+    "prompt": "For Slack (min) at x = 0, give the earliest record at the maximum.",
+    "answer": 0,
+    "reason": "Outputs in order are [11, 10, 9, 8, 7, 6, 5, 4]. Count from zero."
+  },
+  {
+    "id": 939,
+    "lab": 86,
+    "ch": 30,
+    "skill": "Range",
+    "prompt": "For Slack (min) at x = 0, subtract the lowest value from the highest.",
+    "answer": 7,
+    "reason": "Outputs in order are [11, 10, 9, 8, 7, 6, 5, 4]."
+  },
+  {
+    "id": 940,
+    "lab": 86,
+    "ch": 30,
+    "skill": "Transitions",
+    "prompt": "For Slack (min) at x = 0, count changes between consecutive records.",
+    "answer": 7,
+    "reason": "Outputs in order are [11, 10, 9, 8, 7, 6, 5, 4]. Compare seven adjacent pairs."
+  },
+  {
+    "id": 941,
+    "lab": 86,
+    "ch": 30,
+    "skill": "Inverse problem",
+    "prompt": "At record 0, which smallest x yields the same output as x = 1?",
+    "answer": 1,
+    "reason": "In setting order the outputs are [11, 10, 9, 8, 7, 6, 5, 4]."
+  },
+  {
+    "id": 942,
+    "lab": 86,
+    "ch": 30,
+    "skill": "Ambiguity",
+    "prompt": "At record 0, how many settings give the output 11?",
+    "answer": 1,
+    "reason": "Across all settings the outputs are [11, 10, 9, 8, 7, 6, 5, 4]."
+  },
+  {
+    "id": 943,
+    "lab": 86,
+    "ch": 30,
+    "skill": "Reasoning",
+    "prompt": "Explain this result to someone who confuses the control with the stimulus. Compare x = 0 with x = 1. ",
+    "answer": null,
+    "reason": "At record 0, Work duration (min) is 1 in both runs. Changing x from 0 to 1 changes Slack (min) from 11 to 10. This is the first differing output in record order."
+  },
+  {
+    "id": 944,
+    "lab": 86,
+    "ch": 30,
+    "skill": "Review",
+    "prompt": "Name a mistaken conclusion and design a counterexample for it.",
+    "answer": null,
+    "reason": "Finishing exactly on the boundary leaves no contingency time. Cite a record and the rule it tests."
+  },
+  {
+    "id": 945,
+    "lab": 86,
+    "ch": 30,
+    "skill": "Investigation",
+    "prompt": "Choose the latest start that fits an eight-minute job with two minutes spare.",
+    "answer": null,
+    "reason": "The window ends at minute twelve. Deduct the start minute and the operation duration from twelve. Submit two labeled settings and a boundary record. Check your conclusion against the complete sweep."
+  },
+  {
+    "id": 946,
+    "lab": 86,
+    "ch": 30,
+    "skill": "Oral defense",
+    "prompt": "What extra evidence would you request before using this result outside the classroom?",
+    "answer": null,
+    "reason": "No recovery time is included unless explicitly reserved. Propose a measurement and a condition that would change your decision."
+  },
+  {
+    "id": 947,
+    "lab": 87,
+    "ch": 30,
+    "skill": "Prediction",
+    "prompt": "At x = 0, predict Exceedances so far at record 0.",
+    "answer": 1,
+    "reason": "Read inputs through record 0. Sensor code there is 2. Start with zero exceedances. For each value strictly above x, increment the count by one. Otherwise retain the count."
+  },
+  {
+    "id": 948,
+    "lab": 87,
+    "ch": 30,
+    "skill": "Prediction",
+    "prompt": "At x = 2, predict Exceedances so far at record 0.",
+    "answer": 0,
+    "reason": "Read inputs through record 0. Sensor code there is 2. Start with zero exceedances. For each value strictly above x, increment the count by one. Otherwise retain the count."
+  },
+  {
+    "id": 949,
+    "lab": 87,
+    "ch": 30,
+    "skill": "Prediction",
+    "prompt": "At x = 3, predict Exceedances so far at record 4.",
+    "answer": 2,
+    "reason": "Read inputs through record 4. Sensor code there is 3. Start with zero exceedances. For each value strictly above x, increment the count by one. Otherwise retain the count."
+  },
+  {
+    "id": 950,
+    "lab": 87,
+    "ch": 30,
+    "skill": "First difference",
+    "prompt": "Compare x = 0 with x = 2. Which record first gives different outputs?",
+    "answer": 0,
+    "reason": "At record 0, Sensor code is 2 in both runs. Changing x from 0 to 2 changes Exceedances so far from 1 to 0. This is the first differing output in record order."
+  },
+  {
+    "id": 951,
+    "lab": 87,
+    "ch": 30,
+    "skill": "Direction",
+    "prompt": "Compare x = 0 with x = 2. Give the second output minus the first at record 0.",
+    "answer": -1,
+    "reason": "At record 0, Sensor code is 2 in both runs. Changing x from 0 to 2 changes Exceedances so far from 1 to 0. This is the first differing output in record order."
+  },
+  {
+    "id": 952,
+    "lab": 87,
+    "ch": 30,
+    "skill": "Coverage",
+    "prompt": "Compare x = 0 with x = 2. How many records have equal outputs?",
+    "answer": 0,
+    "reason": "Count zeros in the differences [-1, -1, -1, -1, -1, -1, -1, -2]."
+  },
+  {
+    "id": 953,
+    "lab": 87,
+    "ch": 30,
+    "skill": "Largest separation",
+    "prompt": "Compare x = 0 with x = 2. What is the largest absolute output difference?",
+    "answer": 2,
+    "reason": "Compare the magnitudes in [-1, -1, -1, -1, -1, -1, -1, -2]."
+  },
+  {
+    "id": 954,
+    "lab": 87,
+    "ch": 30,
+    "skill": "Trace reading",
+    "prompt": "For Exceedances so far at x = 0, give the earliest record at the maximum.",
+    "answer": 7,
+    "reason": "Outputs in order are [1, 2, 3, 4, 5, 6, 7, 8]. Count from zero."
+  },
+  {
+    "id": 955,
+    "lab": 87,
+    "ch": 30,
+    "skill": "Range",
+    "prompt": "For Exceedances so far at x = 0, subtract the lowest value from the highest.",
+    "answer": 7,
+    "reason": "Outputs in order are [1, 2, 3, 4, 5, 6, 7, 8]."
+  },
+  {
+    "id": 956,
+    "lab": 87,
+    "ch": 30,
+    "skill": "Transitions",
+    "prompt": "For Exceedances so far at x = 0, count changes between consecutive records.",
+    "answer": 7,
+    "reason": "Outputs in order are [1, 2, 3, 4, 5, 6, 7, 8]. Compare seven adjacent pairs."
+  },
+  {
+    "id": 957,
+    "lab": 87,
+    "ch": 30,
+    "skill": "Inverse problem",
+    "prompt": "At record 0, which smallest x yields the same output as x = 2?",
+    "answer": 2,
+    "reason": "In setting order the outputs are [1, 1, 0, 0, 0, 0, 0, 0]."
+  },
+  {
+    "id": 958,
+    "lab": 87,
+    "ch": 30,
+    "skill": "Ambiguity",
+    "prompt": "At record 0, how many settings give the output 1?",
+    "answer": 2,
+    "reason": "Across all settings the outputs are [1, 1, 0, 0, 0, 0, 0, 0]."
+  },
+  {
+    "id": 959,
+    "lab": 87,
+    "ch": 30,
+    "skill": "Reasoning",
+    "prompt": "Explain this result to someone who confuses the control with the stimulus. Compare x = 0 with x = 2. ",
+    "answer": null,
+    "reason": "At record 0, Sensor code is 2 in both runs. Changing x from 0 to 2 changes Exceedances so far from 1 to 0. This is the first differing output in record order."
+  },
+  {
+    "id": 960,
+    "lab": 87,
+    "ch": 30,
+    "skill": "Review",
+    "prompt": "Name a mistaken conclusion and design a counterexample for it.",
+    "answer": null,
+    "reason": "A cumulative count can stay high after the sensor returns to normal. Cite a record and the rule it tests."
+  },
+  {
+    "id": 961,
+    "lab": 87,
+    "ch": 30,
+    "skill": "Investigation",
+    "prompt": "Find a limit that isolates one peak. Identify the first record that proves it.",
+    "answer": null,
+    "reason": "Start with zero exceedances. For each value strictly above x, increment the count by one. Otherwise retain the count. Submit two labeled settings and a boundary record. Check your conclusion against the complete sweep."
+  },
+  {
+    "id": 962,
+    "lab": 87,
+    "ch": 30,
+    "skill": "Oral defense",
+    "prompt": "What extra evidence would you request before using this result outside the classroom?",
+    "answer": null,
+    "reason": "The count does not tell how long a between-sample peak lasted. Propose a measurement and a condition that would change your decision."
+  },
+  {
+    "id": 963,
+    "lab": 88,
+    "ch": 30,
+    "skill": "Prediction",
+    "prompt": "At x = 0, predict Accepted so far at record 0.",
+    "answer": 0,
+    "reason": "Read inputs through record 0. Gauge code there is 2. Count every gauge whose absolute deviation from four is no greater than x. Begin at zero."
+  },
+  {
+    "id": 964,
+    "lab": 88,
+    "ch": 30,
+    "skill": "Prediction",
+    "prompt": "At x = 2, predict Accepted so far at record 0.",
+    "answer": 1,
+    "reason": "Read inputs through record 0. Gauge code there is 2. Count every gauge whose absolute deviation from four is no greater than x. Begin at zero."
+  },
+  {
+    "id": 965,
+    "lab": 88,
+    "ch": 30,
+    "skill": "Prediction",
+    "prompt": "At x = 3, predict Accepted so far at record 4.",
+    "answer": 5,
+    "reason": "Read inputs through record 4. Gauge code there is 5. Count every gauge whose absolute deviation from four is no greater than x. Begin at zero."
+  },
+  {
+    "id": 966,
+    "lab": 88,
+    "ch": 30,
+    "skill": "First difference",
+    "prompt": "Compare x = 0 with x = 2. Which record first gives different outputs?",
+    "answer": 0,
+    "reason": "At record 0, Gauge code is 2 in both runs. Changing x from 0 to 2 changes Accepted so far from 0 to 1. This is the first differing output in record order."
+  },
+  {
+    "id": 967,
+    "lab": 88,
+    "ch": 30,
+    "skill": "Direction",
+    "prompt": "Compare x = 0 with x = 2. Give the second output minus the first at record 0.",
+    "answer": 1,
+    "reason": "At record 0, Gauge code is 2 in both runs. Changing x from 0 to 2 changes Accepted so far from 0 to 1. This is the first differing output in record order."
+  },
+  {
+    "id": 968,
+    "lab": 88,
+    "ch": 30,
+    "skill": "Coverage",
+    "prompt": "Compare x = 0 with x = 2. How many records have equal outputs?",
+    "answer": 0,
+    "reason": "Count zeros in the differences [1, 2, 2, 2, 3, 4, 5, 5]."
+  },
+  {
+    "id": 969,
+    "lab": 88,
+    "ch": 30,
+    "skill": "Largest separation",
+    "prompt": "Compare x = 0 with x = 2. What is the largest absolute output difference?",
+    "answer": 5,
+    "reason": "Compare the magnitudes in [1, 2, 2, 2, 3, 4, 5, 5]."
+  },
+  {
+    "id": 970,
+    "lab": 88,
+    "ch": 30,
+    "skill": "Trace reading",
+    "prompt": "For Accepted so far at x = 0, give the earliest record at the maximum.",
+    "answer": 7,
+    "reason": "Outputs in order are [0, 0, 1, 1, 1, 1, 1, 2]. Count from zero."
+  },
+  {
+    "id": 971,
+    "lab": 88,
+    "ch": 30,
+    "skill": "Range",
+    "prompt": "For Accepted so far at x = 0, subtract the lowest value from the highest.",
+    "answer": 2,
+    "reason": "Outputs in order are [0, 0, 1, 1, 1, 1, 1, 2]."
+  },
+  {
+    "id": 972,
+    "lab": 88,
+    "ch": 30,
+    "skill": "Transitions",
+    "prompt": "For Accepted so far at x = 0, count changes between consecutive records.",
+    "answer": 2,
+    "reason": "Outputs in order are [0, 0, 1, 1, 1, 1, 1, 2]. Compare seven adjacent pairs."
+  },
+  {
+    "id": 973,
+    "lab": 88,
+    "ch": 30,
+    "skill": "Inverse problem",
+    "prompt": "At record 0, which smallest x yields the same output as x = 2?",
+    "answer": 2,
+    "reason": "In setting order the outputs are [0, 0, 1, 1, 1, 1, 1, 1]."
+  },
+  {
+    "id": 974,
+    "lab": 88,
+    "ch": 30,
+    "skill": "Ambiguity",
+    "prompt": "At record 0, how many settings give the output 0?",
+    "answer": 2,
+    "reason": "Across all settings the outputs are [0, 0, 1, 1, 1, 1, 1, 1]."
+  },
+  {
+    "id": 975,
+    "lab": 88,
+    "ch": 30,
+    "skill": "Reasoning",
+    "prompt": "Explain this result to someone who confuses the control with the stimulus. Compare x = 0 with x = 2. ",
+    "answer": null,
+    "reason": "At record 0, Gauge code is 2 in both runs. Changing x from 0 to 2 changes Accepted so far from 0 to 1. This is the first differing output in record order."
+  },
+  {
+    "id": 976,
+    "lab": 88,
+    "ch": 30,
+    "skill": "Review",
+    "prompt": "Name a mistaken conclusion and design a counterexample for it.",
+    "answer": null,
+    "reason": "An inclusive tolerance accepts both endpoints. Cite a record and the rule it tests."
+  },
+  {
+    "id": 977,
+    "lab": 88,
+    "ch": 30,
+    "skill": "Investigation",
+    "prompt": "For x = 1, separate the rejected codes from the accepted endpoints. Decide what to retest.",
+    "answer": null,
+    "reason": "Count every gauge whose absolute deviation from four is no greater than x. Begin at zero. Submit two labeled settings and a boundary record. Check your conclusion against the complete sweep."
+  },
+  {
+    "id": 978,
+    "lab": 88,
+    "ch": 30,
+    "skill": "Oral defense",
+    "prompt": "What extra evidence would you request before using this result outside the classroom?",
+    "answer": null,
+    "reason": "This small chosen lot cannot establish a population failure rate. Propose a measurement and a condition that would change your decision."
+  },
+  {
+    "id": 979,
+    "lab": 89,
+    "ch": 30,
+    "skill": "Prediction",
+    "prompt": "At x = 0, predict Oldest record at record 1.",
+    "answer": 1,
+    "reason": "Read inputs through record 1. Newest record there is 1. Capacity equals x + 1. Subtract x from the newest index and clamp negative indices to zero."
+  },
+  {
+    "id": 980,
+    "lab": 89,
+    "ch": 30,
+    "skill": "Prediction",
+    "prompt": "At x = 1, predict Oldest record at record 1.",
+    "answer": 0,
+    "reason": "Read inputs through record 1. Newest record there is 1. Capacity equals x + 1. Subtract x from the newest index and clamp negative indices to zero."
+  },
+  {
+    "id": 981,
+    "lab": 89,
+    "ch": 30,
+    "skill": "Prediction",
+    "prompt": "At x = 3, predict Oldest record at record 5.",
+    "answer": 2,
+    "reason": "Read inputs through record 5. Newest record there is 5. Capacity equals x + 1. Subtract x from the newest index and clamp negative indices to zero."
+  },
+  {
+    "id": 982,
+    "lab": 89,
+    "ch": 30,
+    "skill": "First difference",
+    "prompt": "Compare x = 0 with x = 1. Which record first gives different outputs?",
+    "answer": 1,
+    "reason": "At record 1, Newest record is 1 in both runs. Changing x from 0 to 1 changes Oldest record from 1 to 0. This is the first differing output in record order."
+  },
+  {
+    "id": 983,
+    "lab": 89,
+    "ch": 30,
+    "skill": "Direction",
+    "prompt": "Compare x = 0 with x = 1. Give the second output minus the first at record 1.",
+    "answer": -1,
+    "reason": "At record 1, Newest record is 1 in both runs. Changing x from 0 to 1 changes Oldest record from 1 to 0. This is the first differing output in record order."
+  },
+  {
+    "id": 984,
+    "lab": 89,
+    "ch": 30,
+    "skill": "Coverage",
+    "prompt": "Compare x = 0 with x = 1. How many records have equal outputs?",
+    "answer": 1,
+    "reason": "Count zeros in the differences [0, -1, -1, -1, -1, -1, -1, -1]."
+  },
+  {
+    "id": 985,
+    "lab": 89,
+    "ch": 30,
+    "skill": "Largest separation",
+    "prompt": "Compare x = 0 with x = 1. What is the largest absolute output difference?",
+    "answer": 1,
+    "reason": "Compare the magnitudes in [0, -1, -1, -1, -1, -1, -1, -1]."
+  },
+  {
+    "id": 986,
+    "lab": 89,
+    "ch": 30,
+    "skill": "Trace reading",
+    "prompt": "For Oldest record at x = 0, give the earliest record at the maximum.",
+    "answer": 7,
+    "reason": "Outputs in order are [0, 1, 2, 3, 4, 5, 6, 7]. Count from zero."
+  },
+  {
+    "id": 987,
+    "lab": 89,
+    "ch": 30,
+    "skill": "Range",
+    "prompt": "For Oldest record at x = 0, subtract the lowest value from the highest.",
+    "answer": 7,
+    "reason": "Outputs in order are [0, 1, 2, 3, 4, 5, 6, 7]."
+  },
+  {
+    "id": 988,
+    "lab": 89,
+    "ch": 30,
+    "skill": "Transitions",
+    "prompt": "For Oldest record at x = 0, count changes between consecutive records.",
+    "answer": 7,
+    "reason": "Outputs in order are [0, 1, 2, 3, 4, 5, 6, 7]. Compare seven adjacent pairs."
+  },
+  {
+    "id": 989,
+    "lab": 89,
+    "ch": 30,
+    "skill": "Inverse problem",
+    "prompt": "At record 1, which smallest x yields the same output as x = 1?",
+    "answer": 1,
+    "reason": "In setting order the outputs are [1, 0, 0, 0, 0, 0, 0, 0]."
+  },
+  {
+    "id": 990,
+    "lab": 89,
+    "ch": 30,
+    "skill": "Ambiguity",
+    "prompt": "At record 1, how many settings give the output 1?",
+    "answer": 1,
+    "reason": "Across all settings the outputs are [1, 0, 0, 0, 0, 0, 0, 0]."
+  },
+  {
+    "id": 991,
+    "lab": 89,
+    "ch": 30,
+    "skill": "Reasoning",
+    "prompt": "Explain this result to someone who confuses the control with the stimulus. Compare x = 0 with x = 1. ",
+    "answer": null,
+    "reason": "At record 1, Newest record is 1 in both runs. Changing x from 0 to 1 changes Oldest record from 1 to 0. This is the first differing output in record order."
+  },
+  {
+    "id": 992,
+    "lab": 89,
+    "ch": 30,
+    "skill": "Review",
+    "prompt": "Name a mistaken conclusion and design a counterexample for it.",
+    "answer": null,
+    "reason": "A full window can accept another sample by discarding the oldest. Cite a record and the rule it tests."
+  },
+  {
+    "id": 993,
+    "lab": 89,
+    "ch": 30,
+    "skill": "Investigation",
+    "prompt": "Preserve record 2 through the arrival of record 7 with the smallest possible capacity.",
+    "answer": null,
+    "reason": "Capacity equals x + 1. Subtract x from the newest index and clamp negative indices to zero. Submit two labeled settings and a boundary record. Check your conclusion against the complete sweep."
+  },
+  {
+    "id": 994,
+    "lab": 89,
+    "ch": 30,
+    "skill": "Oral defense",
+    "prompt": "What extra evidence would you request before using this result outside the classroom?",
+    "answer": null,
+    "reason": "The model assumes uninterrupted writes and no export. Propose a measurement and a condition that would change your decision."
+  },
+  {
+    "id": 995,
+    "lab": 90,
+    "ch": 30,
+    "skill": "Prediction",
+    "prompt": "At x = 0, predict Pass bit at record 3.",
+    "answer": 1,
+    "reason": "Read inputs through record 3. Evidence set there is 3. Assign review weight 4, execution weight 2 and recovery weight 1. Count the required checks that are also present. Pass only when every required check and at least two checks overall are present."
+  },
+  {
+    "id": 996,
+    "lab": 90,
+    "ch": 30,
+    "skill": "Prediction",
+    "prompt": "At x = 7, predict Pass bit at record 3.",
+    "answer": 0,
+    "reason": "Read inputs through record 3. Evidence set there is 3. Assign review weight 4, execution weight 2 and recovery weight 1. Count the required checks that are also present. Pass only when every required check and at least two checks overall are present."
+  },
+  {
+    "id": 997,
+    "lab": 90,
+    "ch": 30,
+    "skill": "Prediction",
+    "prompt": "At x = 3, predict Pass bit at record 7.",
+    "answer": 1,
+    "reason": "Read inputs through record 7. Evidence set there is 7. Assign review weight 4, execution weight 2 and recovery weight 1. Count the required checks that are also present. Pass only when every required check and at least two checks overall are present."
+  },
+  {
+    "id": 998,
+    "lab": 90,
+    "ch": 30,
+    "skill": "First difference",
+    "prompt": "Compare x = 0 with x = 7. Which record first gives different outputs?",
+    "answer": 3,
+    "reason": "At record 3, Evidence set is 3 in both runs. Changing x from 0 to 7 changes Pass bit from 1 to 0. This is the first differing output in record order."
+  },
+  {
+    "id": 999,
+    "lab": 90,
+    "ch": 30,
+    "skill": "Direction",
+    "prompt": "Compare x = 0 with x = 7. Give the second output minus the first at record 3.",
+    "answer": -1,
+    "reason": "At record 3, Evidence set is 3 in both runs. Changing x from 0 to 7 changes Pass bit from 1 to 0. This is the first differing output in record order."
+  },
+  {
+    "id": 1000,
+    "lab": 90,
+    "ch": 30,
+    "skill": "Coverage",
+    "prompt": "Compare x = 0 with x = 7. How many records have equal outputs?",
+    "answer": 5,
+    "reason": "Count zeros in the differences [0, 0, 0, -1, 0, -1, -1, 0]."
+  },
+  {
+    "id": 1001,
+    "lab": 90,
+    "ch": 30,
+    "skill": "Largest separation",
+    "prompt": "Compare x = 0 with x = 7. What is the largest absolute output difference?",
+    "answer": 1,
+    "reason": "Compare the magnitudes in [0, 0, 0, -1, 0, -1, -1, 0]."
+  },
+  {
+    "id": 1002,
+    "lab": 90,
+    "ch": 30,
+    "skill": "Trace reading",
+    "prompt": "For Pass bit at x = 0, give the earliest record at the maximum.",
+    "answer": 3,
+    "reason": "Outputs in order are [0, 0, 0, 1, 0, 1, 1, 1]. Count from zero."
+  },
+  {
+    "id": 1003,
+    "lab": 90,
+    "ch": 30,
+    "skill": "Range",
+    "prompt": "For Pass bit at x = 0, subtract the lowest value from the highest.",
+    "answer": 1,
+    "reason": "Outputs in order are [0, 0, 0, 1, 0, 1, 1, 1]."
+  },
+  {
+    "id": 1004,
+    "lab": 90,
+    "ch": 30,
+    "skill": "Transitions",
+    "prompt": "For Pass bit at x = 0, count changes between consecutive records.",
+    "answer": 3,
+    "reason": "Outputs in order are [0, 0, 0, 1, 0, 1, 1, 1]. Compare seven adjacent pairs."
+  },
+  {
+    "id": 1005,
+    "lab": 90,
+    "ch": 30,
+    "skill": "Inverse problem",
+    "prompt": "At record 3, which smallest x yields the same output as x = 7?",
+    "answer": 4,
+    "reason": "In setting order the outputs are [1, 1, 1, 1, 0, 0, 0, 0]."
+  },
+  {
+    "id": 1006,
+    "lab": 90,
+    "ch": 30,
+    "skill": "Ambiguity",
+    "prompt": "At record 3, how many settings give the output 1?",
+    "answer": 4,
+    "reason": "Across all settings the outputs are [1, 1, 1, 1, 0, 0, 0, 0]."
+  },
+  {
+    "id": 1007,
+    "lab": 90,
+    "ch": 30,
+    "skill": "Reasoning",
+    "prompt": "Explain this result to someone who confuses the control with the stimulus. Compare x = 0 with x = 7. ",
+    "answer": null,
+    "reason": "At record 3, Evidence set is 3 in both runs. Changing x from 0 to 7 changes Pass bit from 1 to 0. This is the first differing output in record order."
+  },
+  {
+    "id": 1008,
+    "lab": 90,
+    "ch": 30,
+    "skill": "Review",
+    "prompt": "Name a mistaken conclusion and design a counterexample for it.",
+    "answer": null,
+    "reason": "A passing policy is only as strong as its evidence definitions. Cite a record and the rule it tests."
+  },
+  {
+    "id": 1009,
+    "lab": 90,
+    "ch": 30,
+    "skill": "Investigation",
+    "prompt": "At mask 1 find two different pairs that pass. Which missing check distinguishes them?",
+    "answer": null,
+    "reason": "Assign review weight 4, execution weight 2 and recovery weight 1. Count the required checks that are also present. Pass only when every required check and at least two checks overall are present. Submit two labeled settings and a boundary record. Check your conclusion against the complete sweep."
+  },
+  {
+    "id": 1010,
+    "lab": 90,
+    "ch": 30,
+    "skill": "Oral defense",
+    "prompt": "What extra evidence would you request before using this result outside the classroom?",
+    "answer": null,
+    "reason": "Presence of a report is not a judgment of its quality. Propose a measurement and a condition that would change your decision."
+  }
+]

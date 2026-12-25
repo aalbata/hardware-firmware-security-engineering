@@ -178,7 +178,7 @@ def write_browser(cases, prompts, results):
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Student workbook · {TITLE}</title><meta name="author" content="{escape(AUTHOR)}">
 <link rel="icon" href="data:,"><link rel="stylesheet" href="../webapp/workbook.css">
-<script defer src="../webapp/display.js"></script><script defer src="../webapp/workbook.js"></script></head>
+<script defer src="../webapp/display.js"></script><script defer src="../webapp/study.js"></script><script defer src="../webapp/workbook.js"></script></head>
 <body><a class="skip" href="#sheets">Skip to exercises</a>
 <header><div class="wrap"><a href="../index.html">← Course home</a>
 <a href="book.html" target="_blank" rel="noopener">Textbook ↗</a>
@@ -187,7 +187,7 @@ def write_browser(cases, prompts, results):
 <p class="byline">{escape(AUTHOR)}</p>
 <p>Choose a problem and make a prediction. Use the lab records to test it. Open the textbook to check your reasoning.</p>
 <div id="controls" hidden><label for="choose">Choose a sheet</label><select id="choose">{''.join(options)}</select>
-<p id="hint">Answers stay in this tab. Save a text file before reloading or leaving. Nothing is sent to a server.</p>
+<p id="hint"><label><input type="checkbox" id="remember"> Save drafts in this browser</label> Choose this on a personal device. Export answers before changing devices. <a href="../studio.html#worksheets">Sheets 31–60</a></p>
 <button type="button" id="save" aria-describedby="hint">Save my answers (.txt)</button>
 <output id="message" aria-live="polite"></output></div>
 <noscript>All sheets appear below. Copy your notes before leaving or print the PDF. Saving a text file requires JavaScript.</noscript>

@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "Please cite this educational software and its accompanying laboratory textbook."
 type: software
 title: "Hardware and Firmware Security Engineering"
-version: "1.5.0"
+version: "2.0.0"
 license: MIT
 authors:
   - family-names: "Al Bataineh"

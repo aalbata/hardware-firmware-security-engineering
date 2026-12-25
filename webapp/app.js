@@ -109,6 +109,7 @@ function setup(){
   if(location.hash==="#main")loadLab(1);else window.onhashchange();
 }
 function loadLab(id){
+  ++serial;
   const navigating=!!lab;
   mode="normal";
   stop();question=null;deck=[];trace=null;previous=null;lab=labs[id]||labs[1];
@@ -123,6 +124,7 @@ function loadLab(id){
   text("limit",lab.limit);text("solution",lab.calculation+" "+lab.answer+" "+lab.worked+" "+lab.reason);$("notes").value=state.notes[lab.id]||"";
   $("prev").disabled=lab.id===1;$("next").disabled=lab.id===60;
   text("explain",lab.code_note);
+  text("source","Run a setting in Experiment to view the supporting code.");
   $("qselect").replaceChildren(...bank.filter(q=>q.ch===lab.ch).map(q=>new Option(q.id+" · Lab "+num(q.lab)+" · "+q.type,q.id)));
   $("guide").replaceChildren(el("h2","Before you begin"),el("p",c.prepare),el("p",c.goal),el("h2",lab.predict));
   if(navigating)$("title").focus({preventScroll:true});
@@ -140,7 +142,37 @@ function loadLab(id){
   for(const line of c.lesson.split("\n"))$("guide").append(el(line.startsWith("## ")?"h2":"p",line.replace(/^## /,"")));
   $("guide").append(el("h2","Chapter summary"),el("p",c.summary));
   document.querySelectorAll(".panel details").forEach(d=>d.open=false);
-  $("data").open=false;progress();view("bench");window.scrollTo(0,0);execute(lab.pair[0]);
+  $("data").open=false;progress();view("bench");window.scrollTo(0,0);
+  $("before").hidden=false;$("investigate").hidden=true;
+  $("fast").checked=study.read("hfse-skip",false)===true;
+  $("fast").onchange=()=>study.write("hfse-skip",$("fast").checked);
+  text("proposal",lab.predict+" Start with "+lab.control+" set to "+lab.pair[0]+".");
+  const entry=study.data().notes?.[lab.id];
+  $("forecast").value=entry?.prediction||"";
+  const note=study.notebook($("journal"),lab.id,lab.title,()=>trace&&({
+    label:lab.control+" = "+trace.x+" · "+(trace.details.scenario||"normal")+" · "+trace.metric+" = "+trace.summary,
+    columns:trace.columns,rows:trace.rows}));
+  const decide=()=>{
+    if(!$("forecast").value.trim()){text("error","Write your prediction, or choose Explore freely.");$("forecast").focus();return}
+    note("prediction",$("forecast").value);execute(lab.pair[0]);
+  };
+  $("notes").oninput=()=>{state.notes[lab.id]=$("notes").value;persist();note("observation",$("notes").value)};
+  $("commitPrediction").onclick=decide;
+  $("freely").onclick=()=>execute(lab.pair[0]);
+  $("restartPrediction").onclick=()=>{stop();$("before").hidden=false;$("investigate").hidden=true;$("forecast").focus()};
+  $("backFrame").onclick=()=>{stop();if(trace)displayFrame(Math.max(0,+$("frame").value-1))};
+  $("aheadFrame").onclick=()=>{stop();if(trace)displayFrame(Math.min(trace.rows.length-1,+$("frame").value+1))};
+  text("missionText","");text("error","");
+  $("mission").onclick=()=>{stop();text("missionText","Challenge · "+lab.exercise+" Try x = "+lab.extra+". "+lab.trial);
+    $("before").hidden=false;$("investigate").hidden=true;text("proposal",$("missionText").textContent);
+    $("forecast").value="";$("forecast").focus();
+    $("commitPrediction").onclick=()=>{
+      if(!$("forecast").value.trim()){text("error","Give a prediction before running the challenge.");return}
+      note("prediction",$("forecast").value);$("commitPrediction").onclick=decide;execute(lab.extra);
+    };
+  };
+  study.update("recent","lab",lab.id);
+  if($("fast").checked)execute(lab.pair[0]);
 }
 function displayFrame(i){
   if(!trace)return;
@@ -197,6 +229,20 @@ async function execute(x){
   }
   if(ticket!==serial)return;
   previous=trace;trace=bundle.result;plot=bundle.svg;busy(false);
+  $("before").hidden=true;$("investigate").hidden=false;
+  $("comparePanel").hidden=!previous;
+  if(previous){
+    const labels=[previous,trace].map(r=>"x = "+r.x+" "+(r.details.scenario||""));
+    const pair=rows($("diff"),["Record","Channel",...labels],[]);
+    pair.setAttribute("aria-label","Previous and current runs. Changed values are marked.");
+    for(let i=0;i<Math.max(trace.rows.length,previous.rows.length);i++){
+      for(const [j,col] of trace.columns.entries()){
+        const a=previous.rows[i]?.[j]??"—",b=trace.rows[i]?.[j]??"—";
+        const row=pair.insertRow();[i+1,col,a,a===b?b:b+" • changed"].forEach(v=>row.insertCell().textContent=v);
+        if(a!==b)row.cells[3].classList.add("focus");
+      }
+    }
+  }
   text("swap","Compare x = "+(x===lab.pair[0]?lab.pair[1]:lab.pair[0]));
   text("result","x = "+x+"   •   "+trace.metric+" = "+trace.summary+(previous?"   |   Previous ("+(lab.id===37?(previous.details.scenario||"normal")+", ":"")+previous.x+") = "+previous.summary+([9,14,37].includes(lab.id)?"":"   |   Change "+Number((trace.summary-previous.summary).toFixed(6))):""));
   text("source",bundle.source);$("chart").innerHTML=plot;
@@ -244,7 +290,8 @@ function quiz(id){
     const help=check?check[Math.min(1,misses-1)]:(misses===1?method:guide.help);
     coach.textContent=(misses===1?"First hint. ":"Second hint. ")+help+
        (misses===1?"":" Compare "+guide.control+" at "+pairs+" in Lab "+num(q.lab)+".");
-    if(misses>=2)$("hint").disabled=true;
+    if(misses===3)coach.textContent="Worked example. "+guide.worked;
+    if(misses>=3)$("hint").disabled=true;
   }
   $("hint").disabled=false;
   $("hint").onclick=assist;
@@ -253,7 +300,8 @@ function quiz(id){
   $("reveal").onclick=()=>reveal(null);
   function reveal(choice){
     const correct=choice===q.answer;
-    if(choice!==null&&!correct&&$("guided").checked&&misses<2) {
+    if(choice!==null&&q.choices.length)study.attempt(q.id,q.lab,correct);
+    if(choice!==null&&!correct&&$("guided").checked&&misses<3) {
       assist();text("feedback","Review this step. Try another choice or use Show answer.");return;
     }
     $("hint").disabled=$("reveal").disabled=true;
